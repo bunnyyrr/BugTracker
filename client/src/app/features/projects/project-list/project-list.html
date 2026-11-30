@@ -7,12 +7,11 @@
       }
     </div>
     @if (hasProjects()) {
-      <button type="button" class="new-project">+ Новый проект</button>
+      <button type="button" class="btn-primary new-project" (click)="openCreate()">+ Новый проект</button>
     }
   </header>
 
   @if (loading()) {
-    <p class="message">Загрузка…</p>
   } @else if (error(); as message) {
     <p class="message">{{ message }}</p>
   } @else if (!hasProjects()) {
@@ -32,7 +31,7 @@
           Создайте первый проект — вы автоматически станете его тимлидом. Или попросите коллегу добавить вас в существующий.
         </p>
       </div>
-      <button type="button" class="new-project">+ Новый проект</button>
+      <button type="button" class="btn-primary new-project" (click)="openCreate()">+ Новый проект</button>
     </section>
   } @else {
     <section class="grid">
@@ -42,3 +41,7 @@
     </section>
   }
 </div>
+
+@if (creating()) {
+  <app-project-create-modal (closed)="closeCreate()" (created)="onCreated()" />
+}
