@@ -61,6 +61,10 @@
   --overlay: #1717171A;
   --modal-glow: #7C5CFF1F;
   --modal-shadow: #00000080;
+  --close-border: #7C5CFFB3;
+  --close-icon: #FFFFFFCC;
+
+  --autofill: #2A2645;
 }
 
 * {
@@ -75,5 +79,102 @@ body {
     radial-gradient(59.48% 117.62% at 79.1% -8.01%, var(--rad-grad-from) 0%, var(--rad-grad-to) 62%);
   font-family: 'Arimo', Arial, sans-serif;
   color: var(--white);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field label {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.25rem;
+  color: var(--text-muted);
+}
+
+.field input,
+.field textarea {
+  padding: 1.125rem;
+  border-radius: 0.625rem;
+  background: transparent;
+  border: 2px solid var(--field-border);
+  font-family: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.25rem;
+  color: var(--white);
+  outline: none;
+}
+
+.field textarea {
+  resize: none;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--placeholder);
+}
+
+.field input:focus,
+.field textarea:focus {
+  background: var(--field-bg-focus);
+  border-color: var(--accent);
+}
+
+.field input.invalid,
+.field textarea.invalid {
+  background: var(--field-bg-error);
+  border-color: var(--field-border-error);
+}
+
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--autofill) inset !important;
+  -webkit-text-fill-color: var(--white) !important;
+}
+
+.star {
+  color: var(--danger);
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.5rem;
+  color: var(--danger);
+  font-size: 1.0625rem;
+  line-height: 1.25rem;
+  border-radius: 0.625rem;
+}
+
+.alert-icon {
+  width: 1.25rem;
+}
+
+.btn-primary {
+  background: linear-gradient(93deg, var(--button-from), var(--button-to));
+  border: none;
+  border-radius: 0.625rem;
+  box-shadow: 0 0.25rem 1rem -0.5rem var(--button-shadow), inset 0 1px 0 0 var(--button-shadow-inset);
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.modal-submit {
+  align-self: flex-end;
+  padding: 0.75rem 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.25rem;
 }
 
