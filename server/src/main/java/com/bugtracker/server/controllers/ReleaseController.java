@@ -1,11 +1,13 @@
 package com.bugtracker.server.controllers;
 
 import com.bugtracker.server.api.release.ReleaseResponses;
+import com.bugtracker.server.dto.BugIdsRequest;
 import com.bugtracker.server.dto.BugPage;
 import com.bugtracker.server.dto.ChangeDateRequest;
 import com.bugtracker.server.dto.CreateRequest;
 import com.bugtracker.server.exception.ValidationException;
 import com.bugtracker.server.service.i.IReleaseService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -64,6 +66,18 @@ public class ReleaseController {
     @Transactional(readOnly = true)
     public List<BugPage.Card> availableBugs(@AuthenticationPrincipal Long actorId, @PathVariable Long releaseId) {
         return releaseService.getAvailableBugs(actorId, releaseId).stream().map(BugPage.Card::from).toList();
+    }
+
+    @PostMapping("/releases/{releaseId}/bugs")
+    public ReleaseResponses.Item addBugs(@AuthenticationPrincipal Long actorId, @PathVariable Long releaseId,
+                                         @Valid @RequestBody BugIdsRequest request) {
+        return ReleaseResponses.Item.from(releaseService.addBugs(actorId, releaseId, request.bugIds()));
+    }
+
+    @PostMapping("/releases/{releaseId}/bugs/remove")
+    public ReleaseResponses.Item removeBugs(@AuthenticationPrincipal Long actorId, @PathVariable Long releaseId,
+                                            @Valid @RequestBody BugIdsRequest request) {
+        return ReleaseResponses.Item.from(releaseService.removeBugs(actorId, releaseId, request.bugIds()));
     }
 
     @GetMapping("/releases/{releaseId}/publish-preview")
