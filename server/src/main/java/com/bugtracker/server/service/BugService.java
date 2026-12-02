@@ -198,8 +198,7 @@ public class BugService implements IBugService {
             String storageKey = fileStorage.save(file);
             comment.addAttachment(new Attachment(file.fileName(), file.contentType(), file.getSize(), storageKey));
         }
-        bugRepository.saveAndFlush(bug);
-        return comment;
+        return bugRepository.saveAndFlush(bug).getComments().getLast();
     }
 
     @Override
