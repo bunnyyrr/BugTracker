@@ -17,6 +17,7 @@ export class ProfileModal implements OnInit {
   private userService = inject(UserService);
 
   closed = output<void>();
+  deleteRequested = output<void>();
 
   form = this.fb.nonNullable.group({
     username: ['', [Validators.required, Validators.pattern(/\S/)]],
@@ -63,33 +64,32 @@ export class ProfileModal implements OnInit {
       this.error.set('Заполните все обязательные поля');
       return;
     }
-
     this.saving.set(true);
     this.error.set(null);
     this.fieldError.set(null);
 
     const raw = this.form.getRawValue();
-    const payload = {
-      username: raw.username.trim(),
-      email: raw.email.trim(),
-      newPassword: raw.newPassword.trim() || undefined,
-    };
-
-    this.userService.updateProfile(payload).subscribe({
-      next: () => {
-        this.saving.set(false);
-        this.closed.emit();
-      },
-      error: (e: HttpErrorResponse) => {
-        this.saving.set(false);
-        const api = e.error as ApiError | null;
-        this.error.set(api?.message ?? 'Не удалось сохранить изменения');
-        this.fieldError.set(api?.field ?? null);
-      },
-    });
+    this.userService
+      .updateProfile({
+        username: raw.username.trim(),
+        email: raw.email.trim(),
+        newPassword: raw.newPassword.trim() || undefined,
+      })
+      .subscribe({
+        next: () => {
+          this.saving.set(false);
+          this.closed.emit();
+        },
+        error: (e: HttpErrorResponse) => {
+          this.saving.set(false);
+          const api = e.error as ApiError | null;
+          this.error.set(api?.message ?? 'Не удалось сохранить изменения');
+          this.fieldError.set(api?.field ?? null);
+        },
+      });
   }
 
   openDeleteConfirm(): void {
-    console.log('Удаление профиля');
+    this.deleteRequested.emit();
   }
 }

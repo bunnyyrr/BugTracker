@@ -9,7 +9,7 @@ import { Component, OnDestroy, OnInit, input, output } from '@angular/core';
   },
 })
 export class Modal implements OnInit, OnDestroy {
-  title = input.required<string>();
+  title = input<string>();
   closable = input(true);
   closed = output<void>();
 

@@ -22,5 +22,19 @@
 </header>
 
 @if (isProfileOpen()) {
-  <app-profile-modal (closed)="closeProfile()" />
+  <app-profile-modal
+    (closed)="closeProfile()"
+    (deleteRequested)="onDeleteRequested()"
+  />
+}
+
+@if (isDeleteConfirmOpen()) {
+  <app-confirm-modal
+    title="Удалить профиль?"
+    text="Вы будете исключены из всех проектов. Созданные вами баги, комментарии и записи истории сохранятся, но ваше имя будет отображаться как «Удалённый пользователь». Баги, которые у вас в работе, вернутся в статус «Новый». Имя пользователя освободится. Это действие отменить нельзя."
+    confirmText="Удалить профиль"
+    cancelText="Отмена"
+    (confirmed)="onDeleteConfirmed()"
+    (canceled)="onDeleteCanceled()"
+  />
 }
