@@ -11,6 +11,9 @@
   line-height: 1.25rem;
   font-weight: 700;
   border-radius: 6.25rem;
+}
+
+.badge[data-role='TEAM_LEAD'] {
   color: var(--badge-tl);
   background-color: var(--badge-tl-bg);
   border: 1px solid var(--badge-tl-border);
