@@ -67,3 +67,50 @@ svg {
   width: 1.125rem;
   height: 1.125rem;
 }
+
+.blocked-projects-list {
+  display: flex;
+  flex-direction: column;
+  background: var(--btn-secondary-bg);
+  border: 3px solid var(--card-border);
+  border-radius: 0.75rem;
+  margin-top: 0.5rem;
+
+  max-height: 12.2rem;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 0.5rem;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--card-border);
+    border-radius: 1rem;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
+  }
+}
+
+.blocked-project-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 3px solid var(--card-border);
+}
+
+.blocked-project-item:last-child {
+  border-bottom: none;
+}
+
+.project-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+}

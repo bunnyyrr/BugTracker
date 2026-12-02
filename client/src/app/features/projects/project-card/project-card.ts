@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { ProjectSummary } from '../../../core/models/project';
 import { RoleBadge } from '../../../shared/role-badge/role-badge';
 
@@ -10,4 +10,5 @@ import { RoleBadge } from '../../../shared/role-badge/role-badge';
 })
 export class ProjectCard {
   project = input.required<ProjectSummary>();
+  cardClick = output<void>();
 }

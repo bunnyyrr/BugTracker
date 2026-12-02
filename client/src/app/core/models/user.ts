@@ -3,3 +3,9 @@ export interface User {
   username: string;
   email?: string | null;
 }
+
+export interface UpdateProfileRequest {
+  username: string;
+  email: string;
+  newPassword?: string;
+}

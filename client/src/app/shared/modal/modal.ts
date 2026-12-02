@@ -4,10 +4,12 @@ import { Component, OnDestroy, OnInit, input, output } from '@angular/core';
   selector: 'app-modal',
   templateUrl: './modal.html',
   styleUrl: './modal.scss',
-  host: { '(document:keydown.escape)': 'closed.emit()' },
+  host: {
+    '[attr.title]': 'null',
+  },
 })
 export class Modal implements OnInit, OnDestroy {
-  title = input.required<string>();
+  title = input<string>();
   closable = input(true);
   closed = output<void>();
 

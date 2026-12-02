@@ -7,7 +7,7 @@
       }
     </div>
     @if (hasProjects()) {
-      <button type="button" class="btn-primary new-project" (click)="openCreate()">+ Новый проект</button>
+      <button type="button" class="btn-primary btn-sm" (click)="openCreate()">+ Новый проект</button>
     }
   </header>
 
@@ -31,7 +31,7 @@
           Создайте первый проект — вы автоматически станете его тимлидом. Или попросите коллегу добавить вас в существующий.
         </p>
       </div>
-      <button type="button" class="btn-primary new-project" (click)="openCreate()">+ Новый проект</button>
+      <button type="button" class="btn-primary btn-sm" (click)="openCreate()">+ Новый проект</button>
     </section>
   } @else {
     <section class="grid">

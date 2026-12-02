@@ -20,10 +20,6 @@ export class AuthService {
       .pipe(tap((response) => localStorage.setItem(TOKEN_KEY, response.token)));
   }
 
-  getMe(): Observable<User> {
-    return this.http.get<User>('/api/me');
-  }
-
   logout(): void {
     localStorage.removeItem(TOKEN_KEY);
   }
