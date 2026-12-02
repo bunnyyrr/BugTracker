@@ -4,6 +4,9 @@ import { Component, OnDestroy, OnInit, input, output } from '@angular/core';
   selector: 'app-modal',
   templateUrl: './modal.html',
   styleUrl: './modal.scss',
+  host: {
+    '[attr.title]': 'null',
+  },
 })
 export class Modal implements OnInit, OnDestroy {
   title = input.required<string>();
