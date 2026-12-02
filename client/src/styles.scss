@@ -140,6 +140,21 @@ body {
   line-height: 1.25rem;
 }
 
+.btn-danger-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--field-bg-error);
+  border: 1px solid var(--field-border-error);
+  color: var(--danger);
+  border-radius: 0.625rem;
+  padding: 0.5rem 1.25rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  cursor: pointer;
+}
+
 .align-right {
   align-self: flex-end;
 }
