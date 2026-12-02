@@ -1,5 +1,6 @@
 package com.bugtracker.server.service;
 
+import com.bugtracker.server.dto.BugPage;
 import com.bugtracker.server.dto.BugQuery;
 import com.bugtracker.server.dto.FileDownload;
 import com.bugtracker.server.dto.FileUpload;
@@ -19,6 +20,7 @@ import com.bugtracker.server.storage.FileStorage;
 import com.bugtracker.server.service.i.IBugService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -83,6 +85,18 @@ public class BugService implements IBugService {
     public List<Bug> searchBugs(Long actorId, Long projectId, BugQuery query) {
         accessChecker.requireMember(projectId, actorId);
         return bugRepository.search(projectId, actorId, query);
+    }
+
+    @Override
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public BugPage searchBugPage(Long actorId, Long projectId, BugQuery query) {
+        if (query.page() < 1) {
+            throw new ValidationException("Номер страницы должен быть не меньше 1", "page");
+        }
+        accessChecker.requireMember(projectId, actorId);
+        var page = bugRepository.searchPage(projectId, actorId, query);
+        return new BugPage(page.getContent().stream().map(BugPage.Card::from).toList(),
+                query.page(), query.pageSize(), page.getTotalElements());
     }
 
     @Override
@@ -154,7 +168,13 @@ public class BugService implements IBugService {
         Bug bug = bugRepository.findById(bugId).orElseThrow(() -> new NotFoundException("Баг не найден"));
         accessChecker.requireReviewer(bug, actorId);
         User actor = userRepository.findById(actorId).orElseThrow(() -> new NotFoundException("Пользователь не найден"));
-        bug.returnToWork(actor, commentText);
+        User assignee = bug.getAssignee();
+        boolean keepAssignee = assignee != null && !assignee.isDeleted()
+                && bug.getProject().getMembership(assignee.getId())
+                        .map(Membership::getRole)
+                        .filter(role -> role == Role.DEVELOPER || role == Role.TEAM_LEAD)
+                        .isPresent();
+        bug.returnToWork(actor, commentText, keepAssignee);
         return bugRepository.save(bug);
     }
 

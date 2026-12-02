@@ -88,12 +88,18 @@ public class Project {
     }
 
     public int countTeamLeads() {
-        return (int) memberships.stream().filter(Membership::isTeamLead).count();
+        return (int) memberships.stream()
+                .filter(Membership::isTeamLead)
+                .filter(membership -> !membership.getUser().isDeleted())
+                .count();
     }
 
     public boolean isOnlyTeamLead(Long userId) {
         return countTeamLeads() == 1
-                && getMembership(userId).map(Membership::isTeamLead).orElse(false);
+                && getMembership(userId)
+                        .filter(membership -> !membership.getUser().isDeleted())
+                        .map(Membership::isTeamLead)
+                        .orElse(false);
     }
 
     public List<Membership> getMemberships() {
