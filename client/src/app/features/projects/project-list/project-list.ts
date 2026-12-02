@@ -2,10 +2,11 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ProjectService } from '../../../core/project.service';
 import { ProjectSummary } from '../../../core/models/project';
 import { ProjectCard } from '../project-card/project-card';
+import { ProjectCreateModal } from '../project-create-modal/project-create-modal';
 
 @Component({
   selector: 'app-project-list',
-  imports: [ProjectCard],
+  imports: [ProjectCard, ProjectCreateModal],
   templateUrl: './project-list.html',
   styleUrl: './project-list.scss',
 })
@@ -15,6 +16,7 @@ export class ProjectList implements OnInit {
   projects = signal<ProjectSummary[]>([]);
   loading = signal(true);
   error = signal<string | null>(null);
+  creating = signal(false);
 
   countLabel = computed(() => {
     const n = this.projects().length;
@@ -33,6 +35,23 @@ export class ProjectList implements OnInit {
   hasProjects = computed(() => !this.loading() && !this.error() && this.projects().length > 0);
 
   ngOnInit(): void {
+    this.loadProjects();
+  }
+
+  openCreate(): void {
+    this.creating.set(true);
+  }
+
+  closeCreate(): void {
+    this.creating.set(false);
+  }
+
+  onCreated(): void {
+    this.closeCreate();
+    this.loadProjects();
+  }
+
+  private loadProjects(): void {
     this.projectService.getProjects().subscribe({
       next: (projects) => {
         this.projects.set(projects);

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, output } from '@angular/core';
+import { Component, OnDestroy, OnInit, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-modal',
@@ -7,6 +7,8 @@ import { Component, OnDestroy, OnInit, output } from '@angular/core';
   host: { '(document:keydown.escape)': 'closed.emit()' },
 })
 export class Modal implements OnInit, OnDestroy {
+  title = input.required<string>();
+  closable = input(true);
   closed = output<void>();
 
   ngOnInit(): void {
