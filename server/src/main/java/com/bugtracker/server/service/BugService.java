@@ -154,7 +154,13 @@ public class BugService implements IBugService {
         Bug bug = bugRepository.findById(bugId).orElseThrow(() -> new NotFoundException("Баг не найден"));
         accessChecker.requireReviewer(bug, actorId);
         User actor = userRepository.findById(actorId).orElseThrow(() -> new NotFoundException("Пользователь не найден"));
-        bug.returnToWork(actor, commentText);
+        User assignee = bug.getAssignee();
+        boolean keepAssignee = assignee != null && !assignee.isDeleted()
+                && bug.getProject().getMembership(assignee.getId())
+                        .map(Membership::getRole)
+                        .filter(role -> role == Role.DEVELOPER || role == Role.TEAM_LEAD)
+                        .isPresent();
+        bug.returnToWork(actor, commentText, keepAssignee);
         return bugRepository.save(bug);
     }
 
