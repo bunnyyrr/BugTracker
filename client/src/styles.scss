@@ -70,6 +70,38 @@
 
   --btn-secondary-bg: #FFFFFF0B;
   --btn-secondary-border: #FFFFFF26;
+
+  --prio-low: #A6A3C0;
+  --prio-low-bg: #A6A3C026;
+  --prio-low-border: #A6A3C052;
+
+  --prio-medium: #4CC9F0;
+  --prio-medium-bg: #4CC9F026;
+  --prio-medium-border: #4CC9F052;
+
+  --prio-high: #F59E0B;
+  --prio-high-bg: #F59E0B26;
+  --prio-high-border: #F59E0B52;
+
+  --prio-critical: #FF5D7A;
+  --prio-critical-bg: #FF5D7A26;
+  --prio-critical-border: #FF5D7A52;
+
+  --status-new: #A78BFA;
+  --status-new-bg: #A78BFA26;
+  --status-new-border: #A78BFA52;
+
+  --status-in-progress: #FBBF24;
+  --status-in-progress-bg: #FBBF2426;
+  --status-in-progress-border: #FBBF2452;
+
+  --status-in-review: #F472B6;
+  --status-in-review-bg: #F472B626;
+  --status-in-review-border: #F472B652;
+
+  --status-closed: #10B981;
+  --status-closed-bg: #10B98126;
+  --status-closed-border: #10B98152;
 }
 
 * {
