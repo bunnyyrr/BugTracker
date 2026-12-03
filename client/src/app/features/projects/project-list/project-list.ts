@@ -3,6 +3,7 @@ import { ProjectService } from '../../../core/project.service';
 import { ProjectSummary } from '../../../core/models/project';
 import { ProjectCard } from '../project-card/project-card';
 import { ProjectCreateModal } from '../project-create-modal/project-create-modal';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-project-list',
@@ -12,11 +13,16 @@ import { ProjectCreateModal } from '../project-create-modal/project-create-modal
 })
 export class ProjectList implements OnInit {
   private readonly projectService = inject(ProjectService);
+  private readonly router = inject(Router);
 
   projects = signal<ProjectSummary[]>([]);
   loading = signal(true);
   error = signal<string | null>(null);
   creating = signal(false);
+
+  openProject(id: number): void {
+    this.router.navigate(['/projects', id]);
+  }
 
   countLabel = computed(() => {
     const n = this.projects().length;

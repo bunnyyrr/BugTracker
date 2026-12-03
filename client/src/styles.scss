@@ -70,6 +70,38 @@
 
   --btn-secondary-bg: #FFFFFF0B;
   --btn-secondary-border: #FFFFFF26;
+
+  --prio-low: #A6A3C0;
+  --prio-low-bg: #A6A3C026;
+  --prio-low-border: #A6A3C052;
+
+  --prio-medium: #4CC9F0;
+  --prio-medium-bg: #4CC9F026;
+  --prio-medium-border: #4CC9F052;
+
+  --prio-high: #F59E0B;
+  --prio-high-bg: #F59E0B26;
+  --prio-high-border: #F59E0B52;
+
+  --prio-critical: #FF5D7A;
+  --prio-critical-bg: #FF5D7A26;
+  --prio-critical-border: #FF5D7A52;
+
+  --status-new: #A78BFA;
+  --status-new-bg: #A78BFA26;
+  --status-new-border: #A78BFA52;
+
+  --status-in-progress: #FBBF24;
+  --status-in-progress-bg: #FBBF2426;
+  --status-in-progress-border: #FBBF2452;
+
+  --status-in-review: #F472B6;
+  --status-in-review-bg: #F472B626;
+  --status-in-review-border: #F472B652;
+
+  --status-closed: #10B981;
+  --status-closed-bg: #10B98126;
+  --status-closed-border: #10B98152;
 }
 
 * {
@@ -138,6 +170,21 @@ body {
   box-shadow: 0 0.25rem 1rem -0.5rem var(--danger-shadow), inset 0 1px 0 0 var(--button-shadow-inset);
   font-size: 1.0625rem;
   line-height: 1.25rem;
+}
+
+.btn-danger-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--field-bg-error);
+  border: 1px solid var(--field-border-error);
+  color: var(--danger);
+  border-radius: 0.625rem;
+  padding: 0.5rem 1.25rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  cursor: pointer;
 }
 
 .align-right {
