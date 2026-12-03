@@ -93,6 +93,9 @@ public class ReleaseService implements IReleaseService {
     public Release addBugs(Long actorId, Long releaseId, List<Long> bugIds) {
         Release release = releaseRepository.findById(releaseId).orElseThrow(() -> new NotFoundException("Релиз не найден"));
         accessChecker.requireRole(release.getProject().getId(), actorId, List.of(Role.TEAM_LEAD));
+        if (!release.isPlanned()) {
+            throw new ConflictException("Релиз уже выпущен");
+        }
         User actor = userRepository.findById(actorId).orElseThrow(() -> new NotFoundException("Пользователь не найден"));
         List<Bug> bugs = bugRepository.findByIds(bugIds);
         if (bugs.size() != new HashSet<>(bugIds).size()) {
@@ -109,6 +112,9 @@ public class ReleaseService implements IReleaseService {
     public Release removeBugs(Long actorId, Long releaseId, List<Long> bugIds) {
         Release release = releaseRepository.findById(releaseId).orElseThrow(() -> new NotFoundException("Релиз не найден"));
         accessChecker.requireRole(release.getProject().getId(), actorId, List.of(Role.TEAM_LEAD));
+        if (!release.isPlanned()) {
+            throw new ConflictException("Релиз уже выпущен");
+        }
         User actor = userRepository.findById(actorId).orElseThrow(() -> new NotFoundException("Пользователь не найден"));
         List<Bug> bugs = bugRepository.findByIds(bugIds);
         if (bugs.size() != new HashSet<>(bugIds).size()) {
