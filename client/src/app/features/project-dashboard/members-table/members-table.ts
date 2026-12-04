@@ -1,0 +1,47 @@
+import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { MemberService } from '../../../core/member.service';
+import { UserService } from '../../../core/user.service';
+import { Member } from '../../../core/models/member';
+import { RoleBadge } from '../../../shared/role-badge/role-badge';
+import { getHue, getInitials } from '../../../shared/avatar';
+
+@Component({
+  selector: 'app-members-table',
+  standalone: true,
+  imports: [RoleBadge],
+  templateUrl: './members-table.html',
+  styleUrl: './members-table.scss',
+})
+export class MembersTable implements OnInit {
+  private memberService = inject(MemberService);
+  private userService = inject(UserService);
+
+  projectId = input.required<number>();
+  canManage = input(false);
+
+  members = signal<Member[]>([]);
+  myId = signal<number | null>(null);
+  loading = signal(true);
+  error = signal<string | null>(null);
+
+  ngOnInit(): void {
+    this.memberService.getMembers(this.projectId()).subscribe({
+      next: (members) => {
+        this.members.set(members);
+        this.loading.set(false);
+      },
+      error: (e) => {
+        this.error.set(e.error?.message ?? 'Не удалось загрузить участников');
+        this.loading.set(false);
+      },
+    });
+
+    this.userService.getMe().subscribe({
+      next: (user) => this.myId.set(user.id),
+      error: () => {},
+    });
+  }
+
+  readonly initials = getInitials;
+  readonly hue = getHue;
+}

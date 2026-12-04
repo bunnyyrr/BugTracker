@@ -2,6 +2,7 @@ import { Component, computed, input, output } from '@angular/core';
 import { BugCard as BugCardData } from '../../../core/models/bug';
 import { PriorityBadge } from '../../../shared/priority-badge/priority-badge';
 import { StatusBadge } from '../../../shared/status-badge/status-badge';
+import { getHue, getInitials } from '../../../shared/avatar';
 
 @Component({
   selector: 'app-bug-card',
@@ -15,25 +16,8 @@ export class BugCard {
 
   readonly hasFooter = computed(() => !!this.bug().assignee || !!this.bug().deadline);
 
-  readonly assigneeInitials = computed(() => {
-    const username = this.bug().assignee?.username;
-    if (!username) return '';
-    return username
-      .split(/[_\s.]+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0].toUpperCase())
-      .join('');
-  });
-
-  readonly assigneeHue = computed(() => {
-    const username = this.bug().assignee?.username ?? '';
-    let hash = 0;
-    for (let i = 0; i < username.length; i++) {
-      hash = username.charCodeAt(i) + ((hash << 5) - hash);
-    }
-    return Math.abs(hash) % 360;
-  });
+  readonly assigneeInitials = computed(() => getInitials(this.bug().assignee?.username ?? ''));
+  readonly assigneeHue = computed(() => getHue(this.bug().assignee?.username ?? ''));
 
   readonly formattedDeadline = computed(() => {
     const deadline = this.bug().deadline;

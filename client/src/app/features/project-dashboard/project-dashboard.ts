@@ -9,6 +9,7 @@ import { BugCard } from './bug-card/bug-card';
 import { ConfirmModal } from '../../shared/confirm-modal/confirm-modal';
 import { ProjectEditModal } from './project-edit-modal/project-edit-modal';
 import { EmptyState } from '../../shared/empty-state/empty-state';
+import { MembersTable } from './members-table/members-table';
 
 interface EmptyView {
   icon: 'folder' | 'search';
@@ -19,7 +20,7 @@ interface EmptyView {
 @Component({
   selector: 'app-project-dashboard',
   standalone: true,
-  imports: [RouterLink, BugCard, ConfirmModal, ProjectEditModal, EmptyState],
+  imports: [RouterLink, BugCard, ConfirmModal, ProjectEditModal, EmptyState, MembersTable],
   templateUrl: './project-dashboard.html',
   styleUrl: './project-dashboard.scss',
 })

@@ -150,7 +150,7 @@
     }
 
     @if (activeTab() === 'members') {
-      <div class="tab-placeholder">Вкладка Участники</div>
+      <app-members-table [projectId]="p.id" [canManage]="isTeamLead()" />
     }
 
     @if (activeTab() === 'releases') {
