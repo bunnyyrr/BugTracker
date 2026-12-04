@@ -1,21 +1,23 @@
 import { Component, OnInit, OnDestroy, inject, signal, computed } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Router, ActivatedRoute, RouterLink } from '@angular/router';
+import { Subscription, finalize } from 'rxjs';
 import { BugService } from '../../core/bug.service';
 import { BugFilter, BugCard as BugCardData } from '../../core/models/bug';
 import { ProjectService } from '../../core/project.service';
 import { Project } from '../../core/models/project';
 import { BugCard } from './bug-card/bug-card';
+import { ConfirmModal } from '../../shared/confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-project-dashboard',
   standalone: true,
-  imports: [RouterLink, BugCard],
+  imports: [RouterLink, BugCard, ConfirmModal],
   templateUrl: './project-dashboard.html',
   styleUrl: './project-dashboard.scss',
 })
 export class ProjectDashboard implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private projectService = inject(ProjectService);
   private bugService = inject(BugService);
   private projectId = Number(this.route.snapshot.paramMap.get('id'));
@@ -41,6 +43,8 @@ export class ProjectDashboard implements OnInit, OnDestroy {
   total = signal(0);
   pageSize = signal(1);
   totalPages = computed(() => Math.max(1, Math.ceil(this.total() / this.pageSize())));
+  isDeleteConfirmOpen = signal(false);
+  deleting = signal(false);
 
   ngOnInit(): void {
     this.projectService.getProject(this.projectId).subscribe({
@@ -108,6 +112,32 @@ export class ProjectDashboard implements OnInit, OnDestroy {
         error: (e) => {
           this.bugsError.set(e.error?.message ?? 'Не удалось загрузить баги');
           this.bugsLoading.set(false);
+        },
+      });
+  }
+
+  openDeleteConfirm(): void {
+    this.isDeleteConfirmOpen.set(true);
+  }
+
+  closeDeleteConfirm(): void {
+    if (this.deleting()) return;
+    this.isDeleteConfirmOpen.set(false);
+  }
+
+  confirmDelete(): void {
+    if (this.deleting()) return;
+    this.deleting.set(true);
+
+    this.projectService
+      .deleteProject(this.projectId)
+      .pipe(finalize(() => this.deleting.set(false)))
+      .subscribe({
+        next: () => {
+          this.isDeleteConfirmOpen.set(false);
+          this.router.navigateByUrl('/projects');
+        },
+        error: (e) => {
         },
       });
   }

@@ -14,8 +14,12 @@ import { Modal } from '../modal/modal';
 export class ConfirmModal {
   title = input.required<string>();
   text = input.required<string>();
+  highlight = input<string>('');
+  textAfter = input<string>('');
+  icon = input<'user' | 'trash'>('user');
   confirmText = input('Удалить');
   cancelText = input('Отмена');
+  pending = input(false);
 
   confirmed = output<void>();
   canceled = output<void>();

@@ -1,6 +1,19 @@
 <div class="dashboard-container">
   @if (loading()) {
   } @else if (project(); as p) {
+    @if (isDeleteConfirmOpen()) {
+      <app-confirm-modal
+        icon="trash"
+        title="Удалить проект?"
+        text="Это действие отменить нельзя. Вместе с проектом"
+        [highlight]="p.name"
+        textAfter="будут удалены все баги, релизы и состав участников."
+        confirmText="Удалить проект"
+        [pending]="deleting()"
+        (confirmed)="confirmDelete()"
+        (canceled)="closeDeleteConfirm()"
+      />
+    }
 
     <div class="breadcrumbs">
       <a routerLink="/projects" class="crumb-link">
@@ -26,7 +39,7 @@
             </svg>
             <span class="btn-text">Редактировать</span>
           </button>
-          <button class="btn-danger-outline btn-icon" type="button" aria-label="Удалить проект">
+          <button class="btn-danger-outline btn-icon" type="button" aria-label="Удалить проект" (click)="openDeleteConfirm()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
               <path d="M3 6h18" />
               <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
