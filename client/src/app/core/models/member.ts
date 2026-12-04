@@ -5,3 +5,8 @@ export interface Member {
   username: string;
   role: Role;
 }
+
+export interface AddMemberRequest {
+  username: string;
+  role: Role;
+}

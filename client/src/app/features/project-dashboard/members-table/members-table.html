@@ -2,6 +2,11 @@
 } @else if (error(); as message) {
   <p class="message">{{ message }}</p>
 } @else {
+  @if (canManage()) {
+    <div class="toolbar">
+      <button class="btn-primary" type="button" (click)="addOpen.set(true)">+ Добавить</button>
+    </div>
+  }
   <div class="table-wrap">
     <table class="members" [class.with-actions]="canManage()">
       <thead>
@@ -65,4 +70,12 @@
       </tbody>
     </table>
   </div>
+}
+
+@if (addOpen()) {
+  <app-add-member-modal
+    [projectId]="projectId()"
+    (closed)="addOpen.set(false)"
+    (added)="onAdded($event)"
+  />
 }

@@ -1,3 +1,9 @@
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.25rem;
+}
+
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--card-border);

@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Member } from './models/member';
+import { Member, AddMemberRequest } from './models/member';
+import { User } from './models/user';
 
 @Injectable({ providedIn: 'root' })
 export class MemberService {
@@ -9,5 +10,15 @@ export class MemberService {
 
   getMembers(projectId: number): Observable<Member[]> {
     return this.http.get<Member[]>(`/api/projects/${projectId}/members`);
+  }
+
+  findCandidate(projectId: number, username: string): Observable<User> {
+    return this.http.get<User>(`/api/projects/${projectId}/candidates`, {
+      params: { username },
+    });
+  }
+
+  addMember(projectId: number, data: AddMemberRequest): Observable<Member> {
+    return this.http.post<Member>(`/api/projects/${projectId}/members`, data);
   }
 }

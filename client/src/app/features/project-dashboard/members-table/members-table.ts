@@ -4,11 +4,12 @@ import { UserService } from '../../../core/user.service';
 import { Member } from '../../../core/models/member';
 import { RoleBadge } from '../../../shared/role-badge/role-badge';
 import { getHue, getInitials } from '../../../shared/avatar';
+import { AddMemberModal } from '../add-member-modal/add-member-modal';
 
 @Component({
   selector: 'app-members-table',
   standalone: true,
-  imports: [RoleBadge],
+  imports: [RoleBadge, AddMemberModal],
   templateUrl: './members-table.html',
   styleUrl: './members-table.scss',
 })
@@ -23,6 +24,12 @@ export class MembersTable implements OnInit {
   myId = signal<number | null>(null);
   loading = signal(true);
   error = signal<string | null>(null);
+
+  addOpen = signal(false);
+
+  onAdded(member: Member): void {
+    this.members.update((list) => [...list, member]);
+  }
 
   ngOnInit(): void {
     this.memberService.getMembers(this.projectId()).subscribe({
