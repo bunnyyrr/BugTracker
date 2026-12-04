@@ -34,7 +34,9 @@
     <header class="project-header">
       <div class="info">
         <h1 class="title">{{ p.name }}</h1>
-        <p class="description">{{ p.description || 'Нет описания' }}</p>
+        @if (p.description) {
+          <p class="description">{{ p.description }}</p>
+        }
       </div>
 
       @if (isTeamLead()) {
@@ -111,20 +113,22 @@
           />
         </div>
 
-        @if (canCreateBug()) {
+        @if (canCreateBug() && !showEmptyCreate()) {
           <button class="btn-primary create-btn" type="button">
             + Создать баг
           </button>
         }
 
-        <div class="pagination">
-          <button class="page-btn" type="button" [disabled]="page() <= 1" (click)="prevPage()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <button class="page-btn" type="button" [disabled]="page() >= totalPages()" (click)="nextPage()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-        </div>
+        @if (totalPages() > 1 || page() > 1) {
+          <div class="pagination">
+            <button class="page-btn" type="button" [disabled]="page() <= 1" (click)="prevPage()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="page-btn" type="button" [disabled]="page() >= totalPages()" (click)="nextPage()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        }
       </div>
 
       @if (bugsError(); as message) {
@@ -135,8 +139,13 @@
             <app-bug-card [bug]="bug" />
           }
         </section>
-      } @else if (!bugsLoading()) {
-        <p class="tab-placeholder">Багов не найдено</p>
+      } @else if (isEmpty()) {
+        @let view = emptyView();
+        <app-empty-state [icon]="view.icon" [title]="view.title" [text]="view.text">
+          @if (showEmptyCreate()) {
+            <button class="btn-primary btn-sm" type="button">+ Создать баг</button>
+          }
+        </app-empty-state>
       }
     }
 

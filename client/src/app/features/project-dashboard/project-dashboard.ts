@@ -8,11 +8,18 @@ import { Project } from '../../core/models/project';
 import { BugCard } from './bug-card/bug-card';
 import { ConfirmModal } from '../../shared/confirm-modal/confirm-modal';
 import { ProjectEditModal } from './project-edit-modal/project-edit-modal';
+import { EmptyState } from '../../shared/empty-state/empty-state';
+
+interface EmptyView {
+  icon: 'folder' | 'search';
+  title: string;
+  text: string;
+}
 
 @Component({
   selector: 'app-project-dashboard',
   standalone: true,
-  imports: [RouterLink, BugCard, ConfirmModal, ProjectEditModal],
+  imports: [RouterLink, BugCard, ConfirmModal, ProjectEditModal, EmptyState],
   templateUrl: './project-dashboard.html',
   styleUrl: './project-dashboard.scss',
 })
@@ -47,6 +54,66 @@ export class ProjectDashboard implements OnInit, OnDestroy {
   isDeleteConfirmOpen = signal(false);
   deleting = signal(false);
   isEditOpen = signal(false);
+
+  appliedSearch = signal('');
+
+  isEmpty = computed(() => !this.bugsLoading() && !this.bugsError() && this.bugs().length === 0);
+
+  emptyView = computed<EmptyView>(() => {
+    const query = this.appliedSearch();
+    if (query) {
+      return {
+        icon: 'search',
+        title: 'Ничего не найдено',
+        text: `По запросу «${query}» багов нет. Попробуйте изменить запрос.`,
+      };
+    }
+    switch (this.activeFilter()) {
+      case 'MINE': {
+        const role = this.project()?.myRole;
+
+        if (role === 'TESTER') {
+          return {
+            icon: 'folder',
+            title: 'Вы пока не создали багов',
+            text: 'Баги, которые вы создадите, появятся здесь.',
+          };
+        }
+        if (role === 'TEAM_LEAD') {
+          return {
+            icon: 'folder',
+            title: 'У вас пока нет багов',
+            text: 'Создайте баг или возьмите в работу один из списка «Актуальные» — он появится здесь.',
+          };
+        }
+        return {
+          icon: 'folder',
+          title: 'У вас пока нет багов',
+          text: 'Возьмите в работу новый баг из списка «Актуальные» — он появится здесь.',
+        };
+      }
+      case 'CLOSED':
+        return {
+          icon: 'folder',
+          title: 'Закрытых багов нет',
+          text: 'Здесь появятся баги после того, как их закроют.',
+        };
+      default:
+        return {
+          icon: 'folder',
+          title: 'Актуальных багов нет',
+          text: 'Все баги закрыты — или в проекте ещё не создано ни одного бага.',
+        };
+    }
+  });
+
+  showEmptyCreate = computed(
+    () =>
+      this.isEmpty() &&
+      this.canCreateBug() &&
+      !this.appliedSearch() &&
+      this.activeFilter() === 'ACTUAL',
+  );
 
   ngOnInit(): void {
     this.projectService.getProject(this.projectId).subscribe({
@@ -102,8 +169,11 @@ export class ProjectDashboard implements OnInit, OnDestroy {
     this.bugsLoading.set(true);
     this.bugsError.set(null);
 
+    const query = this.searchText().trim();
+    this.appliedSearch.set(query);
+
     this.bugsSub = this.bugService
-      .getBugs(this.projectId, this.activeFilter(), this.searchText().trim(), this.page())
+      .getBugs(this.projectId, this.activeFilter(), query, this.page())
       .subscribe({
         next: (res) => {
           this.bugs.set(res.items);
