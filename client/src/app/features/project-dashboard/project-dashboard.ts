@@ -137,7 +137,7 @@ export class ProjectDashboard implements OnInit, OnDestroy {
           this.isDeleteConfirmOpen.set(false);
           this.router.navigateByUrl('/projects');
         },
-        error: (e) => {
+        error: () => {
         },
       });
   }
