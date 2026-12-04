@@ -7,11 +7,12 @@ import { ProjectService } from '../../core/project.service';
 import { Project } from '../../core/models/project';
 import { BugCard } from './bug-card/bug-card';
 import { ConfirmModal } from '../../shared/confirm-modal/confirm-modal';
+import { ProjectEditModal } from './project-edit-modal/project-edit-modal';
 
 @Component({
   selector: 'app-project-dashboard',
   standalone: true,
-  imports: [RouterLink, BugCard, ConfirmModal],
+  imports: [RouterLink, BugCard, ConfirmModal, ProjectEditModal],
   templateUrl: './project-dashboard.html',
   styleUrl: './project-dashboard.scss',
 })
@@ -45,6 +46,7 @@ export class ProjectDashboard implements OnInit, OnDestroy {
   totalPages = computed(() => Math.max(1, Math.ceil(this.total() / this.pageSize())));
   isDeleteConfirmOpen = signal(false);
   deleting = signal(false);
+  isEditOpen = signal(false);
 
   ngOnInit(): void {
     this.projectService.getProject(this.projectId).subscribe({
@@ -116,6 +118,19 @@ export class ProjectDashboard implements OnInit, OnDestroy {
       });
   }
 
+  openEdit(): void {
+    this.isEditOpen.set(true);
+  }
+
+  closeEdit(): void {
+    this.isEditOpen.set(false);
+  }
+
+  onProjectSaved(updated: Project): void {
+    this.project.set(updated);
+    this.isEditOpen.set(false);
+  }
+
   openDeleteConfirm(): void {
     this.isDeleteConfirmOpen.set(true);
   }
@@ -137,8 +152,7 @@ export class ProjectDashboard implements OnInit, OnDestroy {
           this.isDeleteConfirmOpen.set(false);
           this.router.navigateByUrl('/projects');
         },
-        error: () => {
-        },
+        error: () => {},
       });
   }
 }

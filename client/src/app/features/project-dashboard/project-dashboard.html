@@ -14,6 +14,13 @@
         (canceled)="closeDeleteConfirm()"
       />
     }
+    @if (isEditOpen()) {
+      <app-project-edit-modal
+        [project]="p"
+        (closed)="closeEdit()"
+        (saved)="onProjectSaved($event)"
+      />
+    }
 
     <div class="breadcrumbs">
       <a routerLink="/projects" class="crumb-link">
@@ -32,7 +39,7 @@
 
       @if (isTeamLead()) {
         <div class="actions">
-          <button class="btn-secondary btn-icon" type="button" aria-label="Редактировать">
+          <button class="btn-secondary btn-icon" type="button" aria-label="Редактировать" (click)="openEdit()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
