@@ -19,14 +19,14 @@
 
       @if (isTeamLead()) {
         <div class="actions">
-          <button class="btn-secondary btn-icon" type="button">
+          <button class="btn-secondary btn-icon" type="button" aria-label="Редактировать">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
             </svg>
-            Редактировать
+            <span class="btn-text">Редактировать</span>
           </button>
-          <button class="btn-danger-outline btn-icon" type="button">
+          <button class="btn-danger-outline btn-icon" type="button" aria-label="Удалить проект">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
               <path d="M3 6h18" />
               <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
@@ -34,7 +34,7 @@
               <line x1="10" y1="11" x2="10" y2="17" />
               <line x1="14" y1="11" x2="14" y2="17" />
             </svg>
-            Удалить проект
+            <span class="btn-text">Удалить проект</span>
           </button>
         </div>
       }
@@ -98,17 +98,26 @@
         }
 
         <div class="pagination">
-          <button class="page-btn" disabled>
+          <button class="page-btn" type="button" [disabled]="page() <= 1" (click)="prevPage()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
-          <button class="page-btn" disabled>
+          <button class="page-btn" type="button" [disabled]="page() >= totalPages()" (click)="nextPage()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         </div>
       </div>
 
-      <div class="bugs-grid-placeholder">
-      </div>
+      @if (bugsError(); as message) {
+        <p class="tab-placeholder">{{ message }}</p>
+      } @else if (bugs().length > 0) {
+        <section class="bugs-grid">
+          @for (bug of bugs(); track bug.id) {
+            <app-bug-card [bug]="bug" />
+          }
+        </section>
+      } @else if (!bugsLoading()) {
+        <p class="tab-placeholder">Багов не найдено</p>
+      }
     }
 
     @if (activeTab() === 'members') {
