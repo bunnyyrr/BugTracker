@@ -1,0 +1,41 @@
+<app-modal title="Редактирование проекта" (closed)="onClosed()">
+  <form class="modal-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="edit-project-name">Название <span class="star" aria-hidden="true">*</span></label>
+      <input
+        id="edit-project-name"
+        type="text"
+        formControlName="name"
+        placeholder="Название проекта"
+        autocomplete="off"
+        required
+        [class.invalid]="isInvalid()"
+        [attr.aria-invalid]="isInvalid()"
+        (input)="clearErrors()"
+      />
+    </div>
+
+    <div class="field">
+      <label for="edit-project-description">Описание</label>
+      <textarea
+        id="edit-project-description"
+        formControlName="description"
+        rows="3"
+        placeholder="Необязательно"
+      ></textarea>
+    </div>
+
+    @if (error()) {
+      <div class="alert" role="alert">
+        <svg class="alert-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="9" cy="9" r="7.5" />
+          <path d="M9 5v5" stroke-linecap="round" />
+          <circle cx="9" cy="12.5" r="0.6" fill="currentColor" />
+        </svg>
+        <span>{{ error() }}</span>
+      </div>
+    }
+
+    <button class="btn-primary align-right" type="submit" [disabled]="saving()">Сохранить</button>
+  </form>
+</app-modal>
