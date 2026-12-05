@@ -10,11 +10,22 @@ import { BugCard } from '../project-dashboard/bug-card/bug-card';
 import { ReleaseStatusBadge } from '../../shared/release-status-badge/release-status-badge';
 import { EmptyState } from '../../shared/empty-state/empty-state';
 import { ChangeDateModal } from './change-date-modal/change-date-modal';
+import { AddBugsModal } from './add-bugs-modal/add-bugs-modal';
+import { RemoveBugsModal } from './remove-bugs-modal/remove-bugs-modal';
 
 @Component({
   selector: 'app-release-page',
   standalone: true,
-  imports: [DatePipe, RouterLink, BugCard, ReleaseStatusBadge, EmptyState, ChangeDateModal],
+  imports: [
+    DatePipe,
+    RouterLink,
+    BugCard,
+    ReleaseStatusBadge,
+    EmptyState,
+    ChangeDateModal,
+    AddBugsModal,
+    RemoveBugsModal,
+  ],
   templateUrl: './release-page.html',
   styleUrl: './release-page.scss',
 })
@@ -31,9 +42,12 @@ export class ReleasePage implements OnInit {
   error = signal<string | null>(null);
 
   selected = signal<ReadonlySet<number>>(new Set());
-  removing = signal(false);
   actionError = signal<string | null>(null);
   dateOpen = signal(false);
+  addOpen = signal(false);
+  removeOpen = signal(false);
+
+  readonly selectedBugs = computed(() => this.bugs().filter((b) => this.selected().has(b.id)));
 
   readonly isReleased = computed(() => this.release()?.status === 'RELEASED');
   readonly canEdit = computed(
@@ -76,35 +90,19 @@ export class ReleasePage implements OnInit {
     });
   }
 
-  removeSelected(): void {
-    const ids = [...this.selected()];
-    if (!ids.length || this.removing()) return;
-
-    this.removing.set(true);
-    this.actionError.set(null);
-
-    this.releaseService.removeBugs(this.releaseId, ids).subscribe({
-      next: () => {
-        this.selected.set(new Set());
-        this.reloadRelease();
-      },
-      error: (e) => {
-        this.actionError.set(e.error?.message ?? 'Не удалось убрать баги из релиза');
-        this.removing.set(false);
-      },
-    });
-  }
-
   reloadRelease(): void {
     this.releaseService.getRelease(this.releaseId).subscribe({
       next: (release) => {
         this.release.set(release);
-        this.removing.set(false);
       },
       error: (e) => {
         this.actionError.set(e.error?.message ?? 'Не удалось обновить релиз');
-        this.removing.set(false);
       },
     });
+  }
+
+  onRemoved(): void {
+    this.selected.set(new Set());
+    this.reloadRelease();
   }
 }

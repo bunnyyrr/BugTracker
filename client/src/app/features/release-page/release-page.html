@@ -12,6 +12,23 @@
         (changed)="reloadRelease()"
       />
     }
+    @if (addOpen()) {
+      <app-add-bugs-modal
+        [releaseId]="r.id"
+        [releaseName]="r.name"
+        (closed)="addOpen.set(false)"
+        (added)="reloadRelease()"
+      />
+    }
+    @if (removeOpen()) {
+      <app-remove-bugs-modal
+        [releaseId]="r.id"
+        [releaseName]="r.name"
+        [bugs]="selectedBugs()"
+        (closed)="removeOpen.set(false)"
+        (removed)="onRemoved()"
+      />
+    }
     <div class="breadcrumbs">
       <a class="crumb-link" [routerLink]="['/projects', r.projectId]" [queryParams]="{ tab: 'releases' }">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="crumb-icon" aria-hidden="true">
@@ -49,7 +66,7 @@
             <span class="label">Дата</span>
           </button>
 
-          <button class="btn-secondary action" type="button" aria-label="Добавить баг">
+          <button class="btn-secondary action" type="button" aria-label="Добавить баг" (click)="addOpen.set(true)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
@@ -96,8 +113,8 @@
         <button
           class="btn-secondary remove-btn"
           type="button"
-          [disabled]="selected().size === 0 || removing()"
-          (click)="removeSelected()"
+          [disabled]="selected().size === 0"
+          (click)="removeOpen.set(true)"
         >
           Убрать из релиза{{ selected().size ? ' (' + selected().size + ')' : '' }}
         </button>
