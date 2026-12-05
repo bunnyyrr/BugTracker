@@ -1,3 +1,5 @@
+import { BugCard } from './bug';
+
 export type ReleaseStatus = 'PLANNED' | 'RELEASED';
 
 export interface Release {
@@ -17,7 +19,24 @@ export interface ReleaseSummary {
   closedBugCount: number;
 }
 
+export interface ReleaseDetails extends Release {
+  bugs: BugCard[];
+}
+
+export interface PublishPreview {
+  unclosedBugs: BugCard[];
+  nextRelease: Release | null;
+}
+
 export interface CreateReleaseRequest {
   name: string;
   plannedDate: string;
+}
+
+export interface ChangePlannedDateRequest {
+  plannedDate: string;
+}
+
+export interface ReleaseBugsRequest {
+  bugIds: number[];
 }
