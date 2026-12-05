@@ -4,7 +4,7 @@
 } @else {
   @if (canManage()) {
     <div class="toolbar">
-      <button class="btn-primary" type="button">+ Новый релиз</button>
+      <button class="btn-primary" type="button" (click)="createOpen.set(true)">+ Новый релиз</button>
     </div>
   }
 
@@ -68,4 +68,12 @@
       </table>
     </div>
   }
+}
+
+@if (createOpen()) {
+  <app-create-release-modal
+    [projectId]="projectId()"
+    (closed)="createOpen.set(false)"
+    (created)="reload()"
+  />
 }

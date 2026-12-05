@@ -4,11 +4,12 @@ import { ReleaseService } from '../../../core/release.service';
 import { ReleaseSummary } from '../../../core/models/release';
 import { ReleaseStatusBadge } from '../../../shared/release-status-badge/release-status-badge';
 import { EmptyState } from '../../../shared/empty-state/empty-state';
+import { CreateReleaseModal } from '../create-release-modal/create-release-modal';
 
 @Component({
   selector: 'app-releases-table',
   standalone: true,
-  imports: [DatePipe, ReleaseStatusBadge, EmptyState],
+  imports: [DatePipe, ReleaseStatusBadge, EmptyState, CreateReleaseModal],
   templateUrl: './releases-table.html',
   styleUrl: './releases-table.scss',
 })
@@ -21,6 +22,15 @@ export class ReleasesTable implements OnInit {
   releases = signal<ReleaseSummary[]>([]);
   loading = signal(true);
   error = signal<string | null>(null);
+
+  createOpen = signal(false);
+
+  reload(): void {
+    this.releaseService.getReleases(this.projectId()).subscribe({
+      next: (releases) => this.releases.set(releases),
+      error: (e) => this.error.set(e.error?.message ?? 'Не удалось обновить список релизов'),
+    });
+  }
 
   ngOnInit(): void {
     this.releaseService.getReleases(this.projectId()).subscribe({

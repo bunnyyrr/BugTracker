@@ -1,0 +1,45 @@
+<app-modal title="Новый релиз" (closed)="closed.emit()">
+  <form class="modal-form" (submit)="submit($event)" novalidate>
+
+    <div class="field">
+      <label for="release-name">Название / версия <span class="star" aria-hidden="true">*</span></label>
+      <input
+        #nameInput
+        id="release-name"
+        type="text"
+        placeholder="Например 1.2.1"
+        autocomplete="off"
+        [class.invalid]="invalid().name"
+        [attr.aria-invalid]="invalid().name"
+        (input)="onName($event)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="release-date">Плановая дата <span class="star" aria-hidden="true">*</span></label>
+      <input
+        id="release-date"
+        type="date"
+        [class.empty]="!date()"
+        [class.invalid]="invalid().plannedDate"
+        [attr.aria-invalid]="invalid().plannedDate"
+        (input)="onDate($event)"
+      />
+    </div>
+
+    @if (error()) {
+      <div class="alert" role="alert">
+        <svg class="alert-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="9" cy="9" r="7.5" />
+          <path d="M9 5v5" stroke-linecap="round" />
+          <circle cx="9" cy="12.5" r="0.6" fill="currentColor" />
+        </svg>
+        <span>{{ error() }}</span>
+      </div>
+    }
+
+    <button class="btn-primary align-right" type="submit" [disabled]="saving()">
+      Создать
+    </button>
+  </form>
+</app-modal>
