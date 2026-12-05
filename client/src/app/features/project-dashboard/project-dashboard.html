@@ -154,7 +154,7 @@
     }
 
     @if (activeTab() === 'releases') {
-      <div class="tab-placeholder">Вкладка Релизы</div>
+      <app-releases-table [projectId]="p.id" [canManage]="isTeamLead()" />
     }
   }
 </div>
