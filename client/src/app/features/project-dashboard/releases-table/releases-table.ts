@@ -3,11 +3,12 @@ import { DatePipe } from '@angular/common';
 import { ReleaseService } from '../../../core/release.service';
 import { ReleaseSummary } from '../../../core/models/release';
 import { ReleaseStatusBadge } from '../../../shared/release-status-badge/release-status-badge';
+import { EmptyState } from '../../../shared/empty-state/empty-state';
 
 @Component({
   selector: 'app-releases-table',
   standalone: true,
-  imports: [DatePipe, ReleaseStatusBadge],
+  imports: [DatePipe, ReleaseStatusBadge, EmptyState],
   templateUrl: './releases-table.html',
   styleUrl: './releases-table.scss',
 })
