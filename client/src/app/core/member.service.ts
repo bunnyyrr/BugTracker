@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Member, AddMemberRequest } from './models/member';
+import { Member, AddMemberRequest, ChangeRoleRequest  } from './models/member';
 import { User } from './models/user';
 
 @Injectable({ providedIn: 'root' })
@@ -20,5 +20,9 @@ export class MemberService {
 
   addMember(projectId: number, data: AddMemberRequest): Observable<Member> {
     return this.http.post<Member>(`/api/projects/${projectId}/members`, data);
+  }
+
+  changeRole(projectId: number, userId: number, data: ChangeRoleRequest): Observable<Member> {
+    return this.http.put<Member>(`/api/projects/${projectId}/members/${userId}`, data);
   }
 }

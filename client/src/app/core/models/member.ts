@@ -10,3 +10,7 @@ export interface AddMemberRequest {
   username: string;
   role: Role;
 }
+
+export interface ChangeRoleRequest {
+  role: Role;
+}
