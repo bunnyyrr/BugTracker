@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { MemberService } from '../../../core/member.service';
 import { UserService } from '../../../core/user.service';
 import { Member } from '../../../core/models/member';
@@ -6,11 +7,13 @@ import { RoleBadge } from '../../../shared/role-badge/role-badge';
 import { getHue, getInitials } from '../../../shared/avatar';
 import { AddMemberModal } from '../add-member-modal/add-member-modal';
 import { ChangeRoleModal } from '../change-role-modal/change-role-modal';
+import { AlertModal } from '../../../shared/alert-modal/alert-modal';
+import { ConfirmModal } from '../../../shared/confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-members-table',
   standalone: true,
-  imports: [RoleBadge, AddMemberModal, ChangeRoleModal],
+  imports: [RoleBadge, AddMemberModal, ChangeRoleModal, AlertModal, ConfirmModal],
   templateUrl: './members-table.html',
   styleUrl: './members-table.scss',
 })
@@ -28,6 +31,40 @@ export class MembersTable implements OnInit {
 
   addOpen = signal(false);
   roleTarget = signal<Member | null>(null);
+  deleteTarget = signal<Member | null>(null);
+  deleting = signal(false);
+  notice = signal<{ title: string; text: string; highlight?: string } | null>(null);
+
+  confirmDelete(): void {
+    const target = this.deleteTarget();
+    if (!target) return;
+
+    this.deleting.set(true);
+    this.memberService.removeMember(this.projectId(), target.userId).subscribe({
+      next: () => {
+        this.members.update((list) => list.filter((m) => m.userId !== target.userId));
+        this.deleting.set(false);
+        this.deleteTarget.set(null);
+      },
+      error: (e: HttpErrorResponse) => {
+        this.deleting.set(false);
+        this.deleteTarget.set(null);
+
+        if (e.status === 409) {
+          this.notice.set({
+            title: 'Удалить участника нельзя',
+            highlight: target.username,
+            text: '- единственный тимлид проекта. Сначала назначьте тимлидом другого участника.',
+          });
+        } else {
+          this.notice.set({
+            title: 'Не удалось удалить участника',
+            text: e.error?.message ?? 'Попробуйте ещё раз',
+          });
+        }
+      },
+    });
+  }
 
   onRoleChanged(updated: Member): void {
     this.members.update((list) => list.map((m) => (m.userId === updated.userId ? updated : m)));

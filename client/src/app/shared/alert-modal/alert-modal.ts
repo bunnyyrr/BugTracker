@@ -14,6 +14,7 @@ import { Modal } from '../modal/modal';
 export class AlertModal {
   title = input.required<string>();
   text = input.required<string>();
+  highlight = input<string>('');
   buttonText = input('Понятно');
 
   closed = output<void>();

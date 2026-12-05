@@ -25,4 +25,8 @@ export class MemberService {
   changeRole(projectId: number, userId: number, data: ChangeRoleRequest): Observable<Member> {
     return this.http.put<Member>(`/api/projects/${projectId}/members/${userId}`, data);
   }
+
+  removeMember(projectId: number, userId: number): Observable<void> {
+    return this.http.delete<void>(`/api/projects/${projectId}/members/${userId}`);
+  }
 }

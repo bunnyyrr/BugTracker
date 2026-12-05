@@ -52,7 +52,7 @@
                     </svg>
                     <span class="btn-label">Изменить роль</span>
                   </button>
-                  <button class="btn-danger-outline" type="button" aria-label="Удалить" title="Удалить">
+                  <button class="btn-danger-outline" type="button" aria-label="Удалить" title="Удалить" (click)="deleteTarget.set(m)">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="trash-icon" aria-hidden="true">
                       <path d="M3 6h18" />
                       <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
@@ -87,4 +87,19 @@
     (closed)="roleTarget.set(null)"
     (changed)="onRoleChanged($event)"
   />
+}
+
+@if (deleteTarget(); as target) {
+  <app-confirm-modal
+    icon="user"
+    [title]="'Удалить участника ' + target.username + '?'"
+    text="Участник будет исключён из проекта. Баги, которые у него в работе, вернутся в статус «Новый»."
+    [pending]="deleting()"
+    (confirmed)="confirmDelete()"
+    (canceled)="deleteTarget.set(null)"
+  />
+}
+
+@if (notice(); as n) {
+  <app-alert-modal [title]="n.title" [highlight]="n.highlight ?? ''" [text]="n.text" (closed)="notice.set(null)" />
 }
