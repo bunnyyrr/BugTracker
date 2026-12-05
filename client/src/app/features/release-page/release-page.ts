@@ -9,11 +9,12 @@ import { Project } from '../../core/models/project';
 import { BugCard } from '../project-dashboard/bug-card/bug-card';
 import { ReleaseStatusBadge } from '../../shared/release-status-badge/release-status-badge';
 import { EmptyState } from '../../shared/empty-state/empty-state';
+import { ChangeDateModal } from './change-date-modal/change-date-modal';
 
 @Component({
   selector: 'app-release-page',
   standalone: true,
-  imports: [DatePipe, RouterLink, BugCard, ReleaseStatusBadge, EmptyState],
+  imports: [DatePipe, RouterLink, BugCard, ReleaseStatusBadge, EmptyState, ChangeDateModal],
   templateUrl: './release-page.html',
   styleUrl: './release-page.scss',
 })
@@ -32,6 +33,7 @@ export class ReleasePage implements OnInit {
   selected = signal<ReadonlySet<number>>(new Set());
   removing = signal(false);
   actionError = signal<string | null>(null);
+  dateOpen = signal(false);
 
   readonly isReleased = computed(() => this.release()?.status === 'RELEASED');
   readonly canEdit = computed(
@@ -93,7 +95,7 @@ export class ReleasePage implements OnInit {
     });
   }
 
-  private reloadRelease(): void {
+  reloadRelease(): void {
     this.releaseService.getRelease(this.releaseId).subscribe({
       next: (release) => {
         this.release.set(release);
