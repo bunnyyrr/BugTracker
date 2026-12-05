@@ -7,7 +7,7 @@ import { Component, input } from '@angular/core';
   styleUrl: './empty-state.scss',
 })
 export class EmptyState {
-  icon = input<'folder' | 'search'>('folder');
+  icon = input<'folder' | 'search' | 'release'>('folder');
   title = input.required<string>();
   text = input.required<string>();
 }
