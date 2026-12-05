@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
 import { AuthService } from '../../core/auth.service';
 import { UserService } from '../../core/user.service';
 import { ProjectService } from '../../core/project.service';
@@ -21,6 +22,7 @@ export class Header {
   private userService = inject(UserService);
   private projectService = inject(ProjectService);
   private router = inject(Router);
+  deleting = signal(false);
 
   isProfileOpen = signal(false);
   isDeleteConfirmOpen = signal(false);
@@ -46,27 +48,34 @@ export class Header {
   }
 
   onDeleteCanceled(): void {
+    if (this.deleting()) return;
     this.isDeleteConfirmOpen.set(false);
     this.isProfileOpen.set(true);
   }
 
   onDeleteConfirmed(): void {
-    this.userService.deleteProfile().subscribe({
-      next: () => {
-        this.isDeleteConfirmOpen.set(false);
-        this.auth.logout();
-        this.router.navigateByUrl('/login');
-      },
-      error: (err) => {
-        this.isDeleteConfirmOpen.set(false);
-        if (err.status === 409) {
-          this.projectService.getProjects().subscribe((projects) => {
-            const leads = projects.filter((p) => p.role === 'TEAM_LEAD');
-            this.blockedProjects.set(leads);
-            this.isDeleteBlocked.set(true);
-          });
-        }
-      },
-    });
+    if (this.deleting()) return;
+    this.deleting.set(true);
+
+    this.userService
+      .deleteProfile()
+      .pipe(finalize(() => this.deleting.set(false)))
+      .subscribe({
+        next: () => {
+          this.isDeleteConfirmOpen.set(false);
+          this.auth.logout();
+          this.router.navigateByUrl('/login');
+        },
+        error: (err) => {
+          if (err.status === 409) {
+            this.isDeleteConfirmOpen.set(false);
+            this.projectService.getProjects().subscribe((projects) => {
+              const leads = projects.filter((p) => p.role === 'TEAM_LEAD');
+              this.blockedProjects.set(leads);
+              this.isDeleteBlocked.set(true);
+            });
+          }
+        },
+      });
   }
 }

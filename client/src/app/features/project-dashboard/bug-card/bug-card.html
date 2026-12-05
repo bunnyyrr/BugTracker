@@ -1,0 +1,27 @@
+<article class="card">
+  <header class="header">
+    <div class="meta">
+      <span class="id">#{{ bug().id }}</span>
+      <app-priority-badge [priority]="bug().priority" />
+    </div>
+
+    <h3 class="title">{{ bug().title }}</h3>
+
+    <app-status-badge [status]="bug().status" />
+  </header>
+
+  <footer class="footer" [class.footer-filled]="hasFooter()">
+    @if (bug().assignee; as assignee) {
+      <div class="assignee">
+        <span class="avatar" [style.--avatar-hue]="assigneeHue()">
+          {{ assigneeInitials() }}
+        </span>
+        <span class="username">{{ assignee.username }}</span>
+      </div>
+    }
+
+    @if (formattedDeadline(); as deadline) {
+      <span class="deadline">{{ deadline }}</span>
+    }
+  </footer>
+</article>

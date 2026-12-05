@@ -18,4 +18,12 @@ export class ProjectService {
   getProject(id: number): Observable<Project> {
     return this.http.get<Project>(`/api/projects/${id}`);
   }
+
+  updateProject(id: number, data: CreateProjectRequest): Observable<Project> {
+    return this.http.put<Project>(`/api/projects/${id}`, data);
+  }
+
+  deleteProject(id: number): Observable<void> {
+    return this.http.delete<void>(`/api/projects/${id}`);
+  }
 }
