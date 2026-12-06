@@ -1,7 +1,7 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { switchMap } from 'rxjs';
+import { ActivatedRoute, RouterLink, Router } from '@angular/router';
+import { finalize, switchMap } from 'rxjs';
 import { ReleaseService } from '../../core/release.service';
 import { ProjectService } from '../../core/project.service';
 import { ReleaseDetails } from '../../core/models/release';
@@ -12,6 +12,8 @@ import { EmptyState } from '../../shared/empty-state/empty-state';
 import { ChangeDateModal } from './change-date-modal/change-date-modal';
 import { AddBugsModal } from './add-bugs-modal/add-bugs-modal';
 import { RemoveBugsModal } from './remove-bugs-modal/remove-bugs-modal';
+import { ConfirmModal } from '../../shared/confirm-modal/confirm-modal';
+import { PublishModal } from './publish-modal/publish-modal';
 
 @Component({
   selector: 'app-release-page',
@@ -25,12 +27,15 @@ import { RemoveBugsModal } from './remove-bugs-modal/remove-bugs-modal';
     ChangeDateModal,
     AddBugsModal,
     RemoveBugsModal,
+    ConfirmModal,
+    PublishModal
   ],
   templateUrl: './release-page.html',
   styleUrl: './release-page.scss',
 })
 export class ReleasePage implements OnInit {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private releaseService = inject(ReleaseService);
   private projectService = inject(ProjectService);
 
@@ -46,6 +51,9 @@ export class ReleasePage implements OnInit {
   dateOpen = signal(false);
   addOpen = signal(false);
   removeOpen = signal(false);
+  deleteOpen = signal(false);
+  deleting = signal(false);
+  publishOpen = signal(false);
 
   readonly selectedBugs = computed(() => this.bugs().filter((b) => this.selected().has(b.id)));
 
@@ -102,6 +110,40 @@ export class ReleasePage implements OnInit {
   }
 
   onRemoved(): void {
+    this.selected.set(new Set());
+    this.reloadRelease();
+  }
+
+  confirmDelete(): void {
+    const release = this.release();
+    if (!release || this.deleting()) return;
+
+    this.deleting.set(true);
+    this.actionError.set(null);
+
+    this.releaseService
+      .deleteRelease(release.id)
+      .pipe(finalize(() => this.deleting.set(false)))
+      .subscribe({
+        next: () => {
+          this.deleteOpen.set(false);
+          this.router.navigate(['/projects', release.projectId], {
+            queryParams: { tab: 'releases' },
+          });
+        },
+        error: (e) => {
+          this.deleteOpen.set(false);
+          this.actionError.set(e.error?.message ?? 'Не удалось удалить релиз');
+        },
+      });
+  }
+
+  closeDelete(): void {
+    if (this.deleting()) return;
+    this.deleteOpen.set(false);
+  }
+
+  onPublished(): void {
     this.selected.set(new Set());
     this.reloadRelease();
   }

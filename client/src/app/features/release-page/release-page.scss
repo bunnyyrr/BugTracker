@@ -208,6 +208,10 @@
   justify-content: center;
 }
 
+.action:disabled {
+  opacity: 0.5;
+}
+
 @media (max-width: 48rem) {
   .actions {
     flex-wrap: nowrap;
