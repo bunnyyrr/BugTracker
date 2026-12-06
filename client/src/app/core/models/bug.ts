@@ -34,3 +34,30 @@ export interface BugPage {
   pageSize: number;
   total: number;
 }
+
+export interface Bug {
+  id: number;
+  projectId: number;
+  title: string;
+  priority: BugPriority;
+  status: BugStatus;
+  description: string;
+  stepsToReproduce: string;
+  expectedResult?: string | null;
+  actualResult?: string | null;
+  createdAt: string;
+  author: User;
+  assignee?: User | null;
+  release?: { id: number; name: string; plannedDate: string } | null;
+  deadline?: string | null;
+}
+
+export interface CreateBugRequest {
+  title: string;
+  priority: BugPriority;
+  description: string;
+  stepsToReproduce: string;
+  expectedResult?: string;
+  actualResult?: string;
+  files: File[];
+}

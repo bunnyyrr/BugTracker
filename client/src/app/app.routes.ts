@@ -5,6 +5,7 @@ import { ProjectList } from './features/projects/project-list/project-list';
 import { Layout } from './shared/layout/layout';
 import { ProjectDashboard } from './features/project-dashboard/project-dashboard';
 import { ReleasePage } from './features/release-page/release-page';
+import { BugCreatePage } from './features/bug-create-page/bug-create-page';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -16,6 +17,7 @@ export const routes: Routes = [
     children: [
       { path: 'projects', component: ProjectList },
       { path: 'projects/:id', component: ProjectDashboard },
+      { path: 'projects/:id/bugs/new', component: BugCreatePage },
       { path: 'releases/:id', component: ReleasePage },
     ],
   },
