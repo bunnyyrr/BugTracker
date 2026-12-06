@@ -21,7 +21,15 @@ interface EmptyView {
 @Component({
   selector: 'app-project-dashboard',
   standalone: true,
-  imports: [RouterLink, BugCard, ConfirmModal, ProjectEditModal, EmptyState, MembersTable, ReleasesTable],
+  imports: [
+    RouterLink,
+    BugCard,
+    ConfirmModal,
+    ProjectEditModal,
+    EmptyState,
+    MembersTable,
+    ReleasesTable,
+  ],
   templateUrl: './project-dashboard.html',
   styleUrl: './project-dashboard.scss',
 })
@@ -118,6 +126,11 @@ export class ProjectDashboard implements OnInit, OnDestroy {
   );
 
   ngOnInit(): void {
+    const tab = this.route.snapshot.queryParamMap.get('tab');
+    if (tab === 'releases' || tab === 'members') {
+      this.activeTab.set(tab);
+    }
+
     this.projectService.getProject(this.projectId).subscribe({
       next: (project) => {
         this.project.set(project);

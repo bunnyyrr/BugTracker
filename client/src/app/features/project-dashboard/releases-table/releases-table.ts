@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { ReleaseService } from '../../../core/release.service';
 import { ReleaseSummary } from '../../../core/models/release';
 import { ReleaseStatusBadge } from '../../../shared/release-status-badge/release-status-badge';
@@ -9,7 +10,7 @@ import { CreateReleaseModal } from '../create-release-modal/create-release-modal
 @Component({
   selector: 'app-releases-table',
   standalone: true,
-  imports: [DatePipe, ReleaseStatusBadge, EmptyState, CreateReleaseModal],
+  imports: [DatePipe, RouterLink, ReleaseStatusBadge, EmptyState, CreateReleaseModal],
   templateUrl: './releases-table.html',
   styleUrl: './releases-table.scss',
 })

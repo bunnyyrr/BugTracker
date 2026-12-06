@@ -1,7 +1,18 @@
-<article class="card">
+<article class="card" [class.interactive]="interactive()" (click)="cardClick.emit()">
   <header class="header">
     <div class="meta">
-      <span class="id">#{{ bug().id }}</span>
+      <div class="lead">
+        @if (selectable()) {
+          <span class="checkbox" [class.checked]="selected()" aria-hidden="true">
+            @if (selected()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            }
+          </span>
+        }
+        <span class="id">#{{ bug().id }}</span>
+      </div>
       <app-priority-badge [priority]="bug().priority" />
     </div>
 

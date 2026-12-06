@@ -12,6 +12,9 @@ import { getHue, getInitials } from '../../../shared/avatar';
 })
 export class BugCard {
   bug = input.required<BugCardData>();
+  selectable = input(false);
+  selected = input(false);
+  interactive = input(true);
   cardClick = output<void>();
 
   readonly hasFooter = computed(() => !!this.bug().assignee || !!this.bug().deadline);
