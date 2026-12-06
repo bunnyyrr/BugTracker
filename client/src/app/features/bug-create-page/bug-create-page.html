@@ -1,7 +1,7 @@
 @if (loading()) {
 } @else if (loadError(); as message) {
   <p class="message">{{ message }}</p>
-} @else if (project(); as p) {
+} @else if (project()) {
   <h1 class="page-title">Создание бага</h1>
 
   <section class="card">
