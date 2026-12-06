@@ -136,7 +136,7 @@
       } @else if (bugs().length > 0) {
         <section class="bugs-grid">
           @for (bug of bugs(); track bug.id) {
-            <app-bug-card [bug]="bug" />
+            <app-bug-card [bug]="bug" (cardClick)="openBug(bug.id)"/>
           }
         </section>
       } @else if (isEmpty()) {

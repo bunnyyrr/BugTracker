@@ -1,0 +1,353 @@
+@if (loading()) {
+} @else if (error(); as message) {
+  <p class="message">{{ message }}</p>
+} @else if (bug(); as b) {
+  <section class="page">
+    <div class="breadcrumbs">
+      <a class="crumb-link" [routerLink]="['/projects', b.projectId]" [queryParams]="{ tab: 'bugs' }">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="crumb-icon" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        {{ project()?.name }} / Баги
+      </a>
+    </div>
+
+    <header class="header">
+      <h1 class="title">
+        <span class="number">#{{ b.id }}</span>
+        {{ b.title }}
+      </h1>
+    </header>
+    <ng-template #chips let-items>
+      <div class="chips">
+        @for (a of items; track a.id) {
+          <button class="file" type="button" (click)="download(a)">
+            <svg class="icon file-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+            </svg>
+            <span class="file-name">{{ a.fileName }}</span>
+            <span class="file-size">{{ formatSize(a.sizeBytes) }}</span>
+          </button>
+        }
+      </div>
+    </ng-template>
+
+    <ng-template #rocket>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+      </svg>
+    </ng-template>
+
+    @if (actionError(); as message) {
+      <p class="alert">{{ message }}</p>
+    }
+
+    <div class="layout">
+      <div class="main">
+        <section class="section">
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+              <path d="M14 3v5h5M9 13h6M9 17h6" />
+            </svg>
+            Описание
+          </h2>
+          <div class="card"><p class="text">{{ b.description }}</p></div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />
+            </svg>
+            Шаги воспроизведения
+          </h2>
+          <div class="card"><p class="text">{{ b.stepsToReproduce }}</p></div>
+        </section>
+
+        @if (b.expectedResult || b.actualResult) {
+          <div class="results">
+            @if (b.expectedResult) {
+              <section class="section">
+                <h2 class="section-title">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  Ожидаемый результат
+                </h2>
+                <div class="card result-ok"><p class="text">{{ b.expectedResult }}</p></div>
+              </section>
+            }
+            @if (b.actualResult) {
+              <section class="section">
+                <h2 class="section-title">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 8v4M12 16h.01" />
+                  </svg>
+                  Фактический результат
+                </h2>
+                <div class="card result-bad"><p class="text">{{ b.actualResult }}</p></div>
+              </section>
+            }
+          </div>
+        }
+
+        @if (b.attachments.length) {
+          <section class="section">
+            <h2 class="section-title">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+              </svg>
+              Вложения
+            </h2>
+            <div class="card">
+              <ng-container [ngTemplateOutlet]="chips" [ngTemplateOutletContext]="{ $implicit: b.attachments }" />
+            </div>
+          </section>
+        }
+
+        <section class="section">
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            Ссылки на исправление
+          </h2>
+          @if (b.links.length) {
+            <ul class="card links">
+              @for (l of b.links; track l.id) {
+                <li class="link-row">
+                  <span class="link-type">{{ linkLabels[l.type] }}</span>
+                  <a class="link-url" [href]="l.url" target="_blank" rel="noopener noreferrer">{{ l.url }}</a>
+                </li>
+              }
+            </ul>
+          } @else {
+            <div class="card"><p class="empty">Пока нет ссылок на исправление</p></div>
+          }
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5M12 7v5l4 2" />
+            </svg>
+            История
+          </h2>
+          <div class="card">
+            <ul class="scroll history-list" #historyList>
+              @for (item of b.history; track item.id) {
+                <li class="history-row">
+                  <span class="history-date">{{ item.changedAt | date: 'dd.MM.yyyy HH:mm' }}</span>
+                  <span class="history-text">
+                    @if (!isSystem(item)) {
+                      <strong>{{ name(item.actor) }}</strong>
+                    }
+                    {{ describe(item) }}
+                    @if (hasChange(item)) {
+                      <span class="history-change">
+                        @if (item.oldValue) {
+                          <span class="old">{{ item.oldValue }}</span>
+                        }
+                        @if (item.newValue) {
+                          <span class="new">{{ item.newValue }}</span>
+                        }
+                      </span>
+                    }
+                  </span>
+                </li>
+              }
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            Комментарии
+          </h2>
+
+          <div class="card">
+            @if (b.comments.length) {
+              <ul class="scroll comments-list" #commentsList>
+                @for (c of b.comments; track c.id) {
+                  <li class="comment">
+                    <span class="avatar avatar-lg" [style.--avatar-hue]="hue(c.author.username)">
+                      {{ initials(c.author.username) }}
+                    </span>
+                    <div class="comment-body">
+                      <div class="comment-head">
+                        <span class="comment-author">{{ c.author.username }}</span>
+                        <span class="comment-date">{{ c.createdAt | date: 'dd.MM.yyyy HH:mm' }}</span>
+                      </div>
+                      @if (c.text) {
+                        <p class="comment-text">{{ c.text }}</p>
+                      }
+                      @if (c.attachments.length) {
+                        <ng-container [ngTemplateOutlet]="chips" [ngTemplateOutletContext]="{ $implicit: c.attachments }" />
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="empty">Комментариев пока нет</p>
+            }
+          </div>
+
+          <div class="card comment-form">
+            <div class="field">
+              <textarea
+                rows="3"
+                placeholder="Напишите комментарий..."
+                [value]="commentText()"
+                (input)="onComment($event)"
+              ></textarea>
+            </div>
+
+            @if (commentFiles().length) {
+              <div class="chips">
+                @for (file of commentFiles(); track $index) {
+                  <span class="file">
+                    <svg class="icon file-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                    </svg>
+                    <span class="file-name">{{ file.name }}</span>
+                    <span class="file-size">{{ formatSize(file.size) }}</span>
+                    <button class="file-remove" type="button" aria-label="Убрать файл" (click)="removeFile($index)">
+                      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                        <path d="M3 3l12 12M15 3L3 15" />
+                      </svg>
+                    </button>
+                  </span>
+                }
+              </div>
+            }
+
+            <div class="form-actions">
+              <button class="attach" type="button" (click)="fileInput.click()">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                </svg>
+                Прикрепить файл
+              </button>
+              <input #fileInput type="file" multiple hidden (change)="onFiles($event)" />
+
+              <button class="btn-primary btn-sm send" type="button" [disabled]="!canSend()" (click)="sendComment()">
+                Отправить
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="side">
+        <aside class="card info">
+          <div class="row">
+            <span class="label">Статус</span>
+            <app-status-badge [status]="b.status" />
+          </div>
+          <div class="row">
+            <span class="label">Приоритет</span>
+            <app-priority-badge [priority]="b.priority" />
+          </div>
+          <div class="row">
+            <span class="label">Автор</span>
+            <span class="user">
+              <span class="avatar" [style.--avatar-hue]="hue(b.author.username)">{{ initials(b.author.username) }}</span>
+              <span class="username">{{ name(b.author) }}</span>
+            </span>
+          </div>
+          <div class="row">
+            <span class="label">Ответственный</span>
+            @if (b.assignee; as assignee) {
+              <span class="user">
+                <span class="avatar" [style.--avatar-hue]="hue(assignee.username)">{{ initials(assignee.username) }}</span>
+                <span class="username">{{ name(assignee) }}</span>
+              </span>
+            } @else {
+              <span class="empty">—</span>
+            }
+          </div>
+          <div class="row">
+            <span class="label">Релиз</span>
+            @if (b.release; as release) {
+              <a class="release-link" [routerLink]="['/releases', release.id]">{{ release.name }}</a>
+            } @else {
+              <span class="empty">—</span>
+            }
+          </div>
+          <div class="row">
+            <span class="label">Дедлайн</span>
+            @if (b.deadline) {
+              <span class="deadline">{{ b.deadline | date: 'dd.MM.yyyy' : 'UTC' }}</span>
+            } @else {
+              <span class="empty">—</span>
+            }
+          </div>
+          <div class="row">
+            <span class="label">Создан</span>
+            <span class="value">{{ b.createdAt | date: 'dd.MM.yyyy' }}</span>
+          </div>
+        </aside>
+
+        @if (actions(); as a) {
+          <div class="side-actions">
+            @if (a.take) {
+              <button class="btn-primary action-btn" type="button">
+                <ng-container [ngTemplateOutlet]="rocket" />
+                Взять в работу
+              </button>
+            }
+
+            @if (a.submit) {
+              <button class="btn-primary action-btn" type="button">
+                <ng-container [ngTemplateOutlet]="rocket" />
+                Передать на проверку
+              </button>
+            }
+
+            @if (a.decide) {
+              <button class="btn-primary action-btn" type="button">Принять решение</button>
+            }
+
+            @if (a.abandon) {
+              <button class="btn-secondary action-btn" type="button">Отказаться от бага</button>
+            }
+
+            @if (a.remove) {
+              <button class="btn-danger-outline action-btn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h18" />
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+                Удалить баг
+              </button>
+            }
+
+            @if (a.waitingForReview) {
+              <p class="waiting">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="9" cy="9" r="7.5" />
+                  <path d="M9 5v5" stroke-linecap="round" />
+                  <circle cx="9" cy="12.5" r="0.6" fill="currentColor" />
+                </svg>
+                Баг ожидает проверки тестировщиком
+              </p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}

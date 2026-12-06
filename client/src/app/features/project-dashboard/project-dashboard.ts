@@ -244,4 +244,8 @@ export class ProjectDashboard implements OnInit, OnDestroy {
   createBug(): void {
     this.router.navigate(['/projects', this.projectId, 'bugs', 'new']);
   }
+
+  openBug(bugId: number): void {
+    this.router.navigate(['/bugs', bugId]);
+  }
 }
