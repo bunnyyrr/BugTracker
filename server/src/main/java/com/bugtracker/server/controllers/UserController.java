@@ -1,6 +1,6 @@
 package com.bugtracker.server.controllers;
 
-import com.bugtracker.server.dto.UpdateProfileRequest;
+import com.bugtracker.server.api.user.UpdateProfileRequest;
 import com.bugtracker.server.dto.UserResponse;
 import com.bugtracker.server.service.i.IUserService;
 import lombok.RequiredArgsConstructor;

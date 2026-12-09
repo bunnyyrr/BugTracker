@@ -1,6 +1,8 @@
 package com.bugtracker.server.controllers;
 
 import com.bugtracker.server.api.bug.BugResponses;
+import com.bugtracker.server.api.bug.CommentRequest;
+import com.bugtracker.server.api.bug.SubmitRequest;
 import com.bugtracker.server.dto.*;
 import com.bugtracker.server.entity.enums.Priority;
 import com.bugtracker.server.service.i.IBugService;

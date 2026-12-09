@@ -1,8 +1,8 @@
 package com.bugtracker.server.controllers;
 
-import com.bugtracker.server.dto.LoginRequest;
-import com.bugtracker.server.dto.LoginResponse;
-import com.bugtracker.server.dto.RegisterRequest;
+import com.bugtracker.server.api.auth.LoginRequest;
+import com.bugtracker.server.api.auth.LoginResponse;
+import com.bugtracker.server.api.auth.RegisterRequest;
 import com.bugtracker.server.dto.UserResponse;
 import com.bugtracker.server.service.i.IAuthService;
 import org.springframework.http.HttpStatus;

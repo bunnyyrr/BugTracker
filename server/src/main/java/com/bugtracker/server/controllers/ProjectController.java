@@ -1,8 +1,8 @@
 package com.bugtracker.server.controllers;
 
 import com.bugtracker.server.api.project.ProjectSummaryResponse;
-import com.bugtracker.server.dto.CreateProjectRequest;
-import com.bugtracker.server.dto.ProjectResponse;
+import com.bugtracker.server.api.project.CreateProjectRequest;
+import com.bugtracker.server.api.project.ProjectResponse;
 import com.bugtracker.server.entity.Project;
 import com.bugtracker.server.entity.enums.Role;
 import com.bugtracker.server.service.i.IProjectService;

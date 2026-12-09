@@ -1,4 +1,4 @@
-package com.bugtracker.server.dto;
+package com.bugtracker.server.api.project;
 
 import com.bugtracker.server.entity.enums.Role;
 
