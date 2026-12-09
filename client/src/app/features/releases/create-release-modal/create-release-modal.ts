@@ -12,7 +12,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../shared/components/modal/modal';
 import { ReleaseService } from '../../../core/release.service';
 import { Release } from '../../../core/models/release';
-import {ApiError} from '../../../core/models/api';
+import { apiError, apiErrorMessage } from '../../../shared/utils/http';
 import { FormAlert} from '../../../shared/components/form-alert/form-alert';
 
 @Component({
@@ -75,12 +75,12 @@ export class CreateReleaseModal implements AfterViewInit {
       },
       error: (e: HttpErrorResponse) => {
         this.saving.set(false);
-        const api = e.error as ApiError | null;
+        const api = apiError(e);
         this.invalid.set({
           name: api?.field === 'name',
           plannedDate: api?.field === 'plannedDate',
         });
-        this.error.set(api?.message ?? 'Не удалось создать релиз');
+        this.error.set(apiErrorMessage(e, 'Не удалось создать релиз'));
       },
     });
   }

@@ -13,7 +13,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { ReleaseService } from '../../../../core/release.service';
 import { Release } from '../../../../core/models/release';
-import { ApiError } from '../../../../core/models/api';
+import { apiError, apiErrorMessage } from '../../../../shared/utils/http';
 import { FormAlert} from '../../../../shared/components/form-alert/form-alert';
 
 @Component({
@@ -80,9 +80,8 @@ export class ChangeDateModal implements OnInit, AfterViewInit {
       },
       error: (e: HttpErrorResponse) => {
         this.saving.set(false);
-        const api = e.error as ApiError | null;
-        this.invalid.set(api?.field === 'plannedDate');
-        this.error.set(api?.message ?? 'Не удалось изменить дату');
+        this.invalid.set(apiError(e)?.field === 'plannedDate');
+        this.error.set(apiErrorMessage(e, 'Не удалось изменить дату'));
       },
     });
   }

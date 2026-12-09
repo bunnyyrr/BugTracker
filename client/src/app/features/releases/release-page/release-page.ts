@@ -14,6 +14,8 @@ import { AddBugsModal } from './add-bugs-modal/add-bugs-modal';
 import { RemoveBugsModal } from './remove-bugs-modal/remove-bugs-modal';
 import { ConfirmModal } from '../../../shared/components/confirm-modal/confirm-modal';
 import { PublishModal } from './publish-modal/publish-modal';
+import { apiErrorMessage } from '../../../shared/utils/http';
+import { toggleInSet } from '../../../shared/utils/set';
 
 @Component({
   selector: 'app-release-page',
@@ -27,7 +29,7 @@ import { PublishModal } from './publish-modal/publish-modal';
     AddBugsModal,
     RemoveBugsModal,
     ConfirmModal,
-    PublishModal
+    PublishModal,
   ],
   templateUrl: './release-page.html',
   styleUrl: './release-page.scss',
@@ -82,7 +84,7 @@ export class ReleasePage implements OnInit {
           this.loading.set(false);
         },
         error: (e) => {
-          this.error.set(e.error?.message ?? 'Не удалось загрузить релиз');
+          this.error.set(apiErrorMessage(e, 'Не удалось загрузить релиз'));
           this.loading.set(false);
         },
       });
@@ -90,11 +92,7 @@ export class ReleasePage implements OnInit {
 
   toggle(bugId: number): void {
     if (!this.canEdit()) return;
-    this.selected.update((current) => {
-      const next = new Set(current);
-      if (!next.delete(bugId)) next.add(bugId);
-      return next;
-    });
+    this.selected.update((current) => toggleInSet(current, bugId));
   }
 
   reloadRelease(): void {
@@ -103,7 +101,7 @@ export class ReleasePage implements OnInit {
         this.release.set(release);
       },
       error: (e) => {
-        this.actionError.set(e.error?.message ?? 'Не удалось обновить релиз');
+        this.actionError.set(apiErrorMessage(e, 'Не удалось обновить релиз'));
       },
     });
   }
@@ -132,7 +130,7 @@ export class ReleasePage implements OnInit {
         },
         error: (e) => {
           this.deleteOpen.set(false);
-          this.actionError.set(e.error?.message ?? 'Не удалось удалить релиз');
+          this.actionError.set(apiErrorMessage(e, 'Не удалось удалить релиз'));
         },
       });
   }

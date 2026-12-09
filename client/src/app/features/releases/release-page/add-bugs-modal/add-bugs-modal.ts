@@ -5,7 +5,8 @@ import { EmptyState } from '../../../../shared/components/empty-state/empty-stat
 import { PriorityBadge } from '../../../../shared/components/priority-badge/priority-badge';
 import { ReleaseService } from '../../../../core/release.service';
 import { BugCard } from '../../../../core/models/bug';
-import { ApiError } from '../../../../core/models/api';
+import { apiErrorMessage } from '../../../../shared/utils/http';
+import { toggleInSet } from '../../../../shared/utils/set';
 import { FormAlert} from '../../../../shared/components/form-alert/form-alert';
 
 @Component({
@@ -35,11 +36,7 @@ export class AddBugsModal implements OnInit {
   }
 
   toggle(bugId: number): void {
-    this.selected.update((current) => {
-      const next = new Set(current);
-      if (!next.delete(bugId)) next.add(bugId);
-      return next;
-    });
+    this.selected.update((current) => toggleInSet(current, bugId));
     this.error.set(null);
   }
 
@@ -60,8 +57,7 @@ export class AddBugsModal implements OnInit {
       },
       error: (e: HttpErrorResponse) => {
         this.saving.set(false);
-        const api = e.error as ApiError | null;
-        this.error.set(api?.message ?? 'Не удалось добавить баги');
+        this.error.set(apiErrorMessage(e, 'Не удалось добавить баги'));
         this.load();
       },
     });
@@ -77,8 +73,7 @@ export class AddBugsModal implements OnInit {
         this.loading.set(false);
       },
       error: (e: HttpErrorResponse) => {
-        const api = e.error as ApiError | null;
-        this.loadError.set(api?.message ?? 'Не удалось загрузить баги');
+        this.loadError.set(apiErrorMessage(e, 'Не удалось загрузить баги'));
         this.loading.set(false);
       },
     });

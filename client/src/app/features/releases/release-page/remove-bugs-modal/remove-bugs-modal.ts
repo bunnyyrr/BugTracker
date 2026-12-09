@@ -5,7 +5,7 @@ import { PriorityBadge } from '../../../../shared/components/priority-badge/prio
 import { StatusBadge } from '../../../../shared/components/status-badge/status-badge';
 import { ReleaseService } from '../../../../core/release.service';
 import { BugCard } from '../../../../core/models/bug';
-import { ApiError } from '../../../../core/models/api';
+import { apiErrorMessage } from '../../../../shared/utils/http';
 import { FormAlert} from '../../../../shared/components/form-alert/form-alert';
 
 @Component({
@@ -44,8 +44,7 @@ export class RemoveBugsModal {
       },
       error: (e: HttpErrorResponse) => {
         this.saving.set(false);
-        const api = e.error as ApiError | null;
-        this.error.set(api?.message ?? 'Не удалось убрать баги из релиза');
+        this.error.set(apiErrorMessage(e, 'Не удалось убрать баги из релиза'));
       },
     });
   }

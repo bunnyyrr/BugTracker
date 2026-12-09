@@ -6,6 +6,7 @@ import { ReleaseSummary } from '../../../core/models/release';
 import { ReleaseStatusBadge } from '../../../shared/components/release-status-badge/release-status-badge';
 import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 import { CreateReleaseModal } from '../create-release-modal/create-release-modal';
+import { apiErrorMessage } from '../../../shared/utils/http';
 
 @Component({
   selector: 'app-releases-table',
@@ -27,22 +28,19 @@ export class ReleasesTable implements OnInit {
 
   reload(): void {
     this.releaseService.getReleases(this.projectId()).subscribe({
-      next: (releases) => this.releases.set(releases),
-      error: (e) => this.error.set(e.error?.message ?? 'Не удалось обновить список релизов'),
-    });
-  }
-
-  ngOnInit(): void {
-    this.releaseService.getReleases(this.projectId()).subscribe({
       next: (releases) => {
         this.releases.set(releases);
         this.loading.set(false);
       },
       error: (e) => {
-        this.error.set(e.error?.message ?? 'Не удалось загрузить релизы');
+        this.error.set(apiErrorMessage(e, 'Не удалось загрузить релизы'));
         this.loading.set(false);
       },
     });
+  }
+
+  ngOnInit(): void {
+    this.reload();
   }
 
   progress(release: ReleaseSummary): number {

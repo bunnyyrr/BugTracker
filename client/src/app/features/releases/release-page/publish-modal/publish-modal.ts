@@ -6,7 +6,7 @@ import { PriorityBadge } from '../../../../shared/components/priority-badge/prio
 import { StatusBadge } from '../../../../shared/components/status-badge/status-badge';
 import { ReleaseService } from '../../../../core/release.service';
 import { PublishPreview } from '../../../../core/models/release';
-import { ApiError } from '../../../../core/models/api';
+import { apiErrorMessage } from '../../../../shared/utils/http';
 import { FormAlert} from '../../../../shared/components/form-alert/form-alert';
 
 @Component({
@@ -32,8 +32,7 @@ export class PublishModal implements OnInit {
     this.releaseService.getPublishPreview(this.releaseId()).subscribe({
       next: (preview) => this.preview.set(preview),
       error: (e: HttpErrorResponse) => {
-        const api = e.error as ApiError | null;
-        this.loadError.set(api?.message ?? 'Не удалось загрузить данные для выпуска');
+        this.loadError.set(apiErrorMessage(e, 'Не удалось загрузить данные для выпуска'));
       },
     });
   }
@@ -57,8 +56,7 @@ export class PublishModal implements OnInit {
       },
       error: (e: HttpErrorResponse) => {
         this.publishing.set(false);
-        const api = e.error as ApiError | null;
-        this.error.set(api?.message ?? 'Не удалось выпустить релиз');
+        this.error.set(apiErrorMessage(e, 'Не удалось выпустить релиз'));
       },
     });
   }
