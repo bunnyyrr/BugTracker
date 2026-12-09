@@ -152,16 +152,20 @@ public class Bug {
         recordHistory(actor, HistoryEvent.SUBMITTED_FOR_REVIEW, null, null, null);
     }
 
-    public Comment returnToWork(User actor, String commentText) {
+    public Comment returnToWork(User actor, String commentText, boolean keepAssignee) {
         if (commentText == null || commentText.isBlank()) {
             throw new ValidationException("Комментарий обязателен при возврате на доработку", "comment");
         }
         if (status != BugStatus.IN_REVIEW) {
             throw new ConflictException("Вернуть на доработку можно только баг на проверке");
         }
-        this.status = BugStatus.IN_PROGRESS;
+        this.status = keepAssignee ? BugStatus.IN_PROGRESS : BugStatus.NEW;
         Comment comment = addComment(actor, commentText);
         recordHistory(actor, HistoryEvent.RETURNED_TO_WORK, null, null, null);
+        if (!keepAssignee && assignee != null) {
+            this.assignee = null;
+            recordHistory(actor, HistoryEvent.ASSIGNEE_RELEASED, null, null, null);
+        }
         return comment;
     }
 

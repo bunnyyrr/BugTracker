@@ -1,5 +1,6 @@
 package com.bugtracker.server.service.i;
 
+import com.bugtracker.server.dto.BugPage;
 import com.bugtracker.server.dto.BugQuery;
 import com.bugtracker.server.dto.FileDownload;
 import com.bugtracker.server.dto.FileUpload;
@@ -16,6 +17,8 @@ public interface IBugService {
     Bug getBug(Long actorId, Long bugId);
 
     List<Bug> searchBugs(Long actorId, Long projectId, BugQuery query);
+
+    BugPage searchBugPage(Long actorId, Long projectId, BugQuery query);
 
     Bug takeInWork(Long actorId, Long bugId);
 

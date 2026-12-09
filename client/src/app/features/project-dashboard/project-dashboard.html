@@ -1,0 +1,160 @@
+<div class="dashboard-container">
+  @if (loading()) {
+  } @else if (project(); as p) {
+    @if (isDeleteConfirmOpen()) {
+      <app-confirm-modal
+        icon="trash"
+        title="Удалить проект?"
+        text="Это действие отменить нельзя. Вместе с проектом"
+        [highlight]="p.name"
+        textAfter="будут удалены все баги, релизы и состав участников."
+        confirmText="Удалить проект"
+        [pending]="deleting()"
+        (confirmed)="confirmDelete()"
+        (canceled)="closeDeleteConfirm()"
+      />
+    }
+    @if (isEditOpen()) {
+      <app-project-edit-modal
+        [project]="p"
+        (closed)="closeEdit()"
+        (saved)="onProjectSaved($event)"
+      />
+    }
+
+    <div class="breadcrumbs">
+      <a routerLink="/projects" class="crumb-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="crumb-icon">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        Проекты
+      </a>
+    </div>
+
+    <header class="project-header">
+      <div class="info">
+        <h1 class="title">{{ p.name }}</h1>
+        @if (p.description) {
+          <p class="description">{{ p.description }}</p>
+        }
+      </div>
+
+      @if (isTeamLead()) {
+        <div class="actions">
+          <button class="btn-secondary btn-icon" type="button" aria-label="Редактировать" (click)="openEdit()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+            <span class="btn-text">Редактировать</span>
+          </button>
+          <button class="btn-danger-outline btn-icon" type="button" aria-label="Удалить проект" (click)="openDeleteConfirm()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+              <path d="M3 6h18" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <line x1="10" y1="11" x2="10" y2="17" />
+              <line x1="14" y1="11" x2="14" y2="17" />
+            </svg>
+            <span class="btn-text">Удалить проект</span>
+          </button>
+        </div>
+      }
+    </header>
+
+    <nav class="tabs">
+      <button
+        class="tab"
+        [class.active]="activeTab() === 'bugs'"
+        (click)="setTab('bugs')"
+      >Баги</button>
+      <button
+        class="tab"
+        [class.active]="activeTab() === 'members'"
+        (click)="setTab('members')"
+      >Участники</button>
+      <button
+        class="tab"
+        [class.active]="activeTab() === 'releases'"
+        (click)="setTab('releases')"
+      >Релизы</button>
+    </nav>
+
+    @if (activeTab() === 'bugs') {
+      <div class="toolbar">
+        <div class="filters">
+          <button
+            class="filter-btn"
+            [class.active]="activeFilter() === 'ACTUAL'"
+            (click)="setFilter('ACTUAL')"
+          >Актуальные</button>
+          <button
+            class="filter-btn"
+            [class.active]="activeFilter() === 'MINE'"
+            (click)="setFilter('MINE')"
+          >Мои баги</button>
+          <button
+            class="filter-btn"
+            [class.active]="activeFilter() === 'CLOSED'"
+            (click)="setFilter('CLOSED')"
+          >Закрытые</button>
+        </div>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="text"
+            placeholder="Поиск по названию или номеру"
+            [value]="searchText()"
+            (input)="onSearch($event)"
+          />
+        </div>
+
+        @if (canCreateBug() && !showEmptyCreate()) {
+          <button class="btn-primary create-btn" type="button" (click)="createBug()">
+            + Создать баг
+          </button>
+        }
+
+        @if (totalPages() > 1 || page() > 1) {
+          <div class="pagination">
+            <button class="page-btn" type="button" [disabled]="page() <= 1" (click)="prevPage()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="page-btn" type="button" [disabled]="page() >= totalPages()" (click)="nextPage()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        }
+      </div>
+
+      @if (bugsError(); as message) {
+        <p class="tab-placeholder">{{ message }}</p>
+      } @else if (bugs().length > 0) {
+        <section class="bugs-grid">
+          @for (bug of bugs(); track bug.id) {
+            <app-bug-card [bug]="bug" (cardClick)="openBug(bug.id)"/>
+          }
+        </section>
+      } @else if (isEmpty()) {
+        @let view = emptyView();
+        <app-empty-state [icon]="view.icon" [title]="view.title" [text]="view.text">
+          @if (showEmptyCreate()) {
+            <button class="btn-primary btn-sm" type="button" (click)="createBug()">+ Создать баг</button>
+          }
+        </app-empty-state>
+      }
+    }
+
+    @if (activeTab() === 'members') {
+      <app-members-table [projectId]="p.id" [canManage]="isTeamLead()" />
+    }
+
+    @if (activeTab() === 'releases') {
+      <app-releases-table [projectId]="p.id" [canManage]="isTeamLead()" />
+    }
+  }
+</div>

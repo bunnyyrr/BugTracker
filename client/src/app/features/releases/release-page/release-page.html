@@ -1,0 +1,174 @@
+@if (loading()) {
+} @else if (error(); as message) {
+  <p class="message">{{ message }}</p>
+} @else if (release(); as r) {
+  <section class="page">
+    @if (dateOpen()) {
+      <app-change-date-modal
+        [releaseId]="r.id"
+        [releaseName]="r.name"
+        [plannedDate]="r.plannedDate"
+        (closed)="dateOpen.set(false)"
+        (changed)="reloadRelease()"
+      />
+    }
+    @if (addOpen()) {
+      <app-add-bugs-modal
+        [releaseId]="r.id"
+        [releaseName]="r.name"
+        (closed)="addOpen.set(false)"
+        (added)="reloadRelease()"
+      />
+    }
+    @if (removeOpen()) {
+      <app-remove-bugs-modal
+        [releaseId]="r.id"
+        [releaseName]="r.name"
+        [bugs]="selectedBugs()"
+        (closed)="removeOpen.set(false)"
+        (removed)="onRemoved()"
+      />
+    }
+    @if (deleteOpen()) {
+      <app-confirm-modal
+        icon="trash"
+        title="Удалить релиз?"
+        [text]="'Релиз ещё не выпущен, поэтому его можно удалить. Все баги релиза (' + bugs().length + ') останутся в проекте без релиза, их дедлайн будет сброшен.'"
+        confirmText="Удалить релиз"
+        [pending]="deleting()"
+        (confirmed)="confirmDelete()"
+        (canceled)="closeDelete()"
+      />
+    }
+    @if (publishOpen()) {
+      <app-publish-modal
+        [releaseId]="r.id"
+        [releaseName]="r.name"
+        (closed)="publishOpen.set(false)"
+        (published)="onPublished()"
+      />
+    }
+    <div class="breadcrumbs">
+      <a class="crumb-link" [routerLink]="['/projects', r.projectId]" [queryParams]="{ tab: 'releases' }">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="crumb-icon" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        {{ project()?.name }} / Релизы
+      </a>
+    </div>
+
+    <header class="header">
+      <div class="info">
+        <div class="title-row">
+          <h1 class="title">Релиз {{ r.name }}</h1>
+          <app-release-status-badge [status]="r.status" />
+        </div>
+
+        <p class="meta">
+          <span>Плановая дата: {{ r.plannedDate | date: 'dd.MM.yyyy' : 'UTC' }}</span>
+          <span class="closed">
+            Багов закрыто: <strong>{{ closedCount() }}/{{ bugs().length }}</strong>
+            <span class="bar">
+              <span class="fill" [class.done]="isReleased()" [style.width.%]="progress()"></span>
+            </span>
+          </span>
+        </p>
+      </div>
+
+      @if (canEdit()) {
+        <div class="actions">
+          <button class="btn-secondary action" type="button" aria-label="Изменить дату" (click)="dateOpen.set(true)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            <span class="label">Дата</span>
+          </button>
+
+          <button class="btn-secondary action" type="button" aria-label="Добавить баг" (click)="addOpen.set(true)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span class="label">Добавить баг</span>
+          </button>
+
+          <button
+            class="btn-primary action"
+            type="button"
+            aria-label="Выпустить релиз"
+            [disabled]="closedCount() === 0"
+            [attr.title]="closedCount() === 0 ? 'Нельзя выпустить релиз без закрытых багов' : null"
+            (click)="publishOpen.set(true)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+            </svg>
+            <span class="label">Релиз</span>
+          </button>
+
+          <button class="btn-danger-outline action" type="button" aria-label="Удалить релиз" (click)="deleteOpen.set(true)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
+            <span class="label">Удалить</span>
+          </button>
+        </div>
+      } @else if (isReleased()) {
+        <p class="lock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          Выпущенный релиз нельзя изменить или удалить
+        </p>
+      }
+    </header>
+
+    <div class="tabs-row">
+      <h2 class="tab">
+        Баги релиза
+        <span class="tab-count">{{ bugs().length }}</span>
+      </h2>
+
+      @if (canEdit()) {
+        <button
+          class="btn-secondary remove-btn"
+          type="button"
+          [disabled]="selected().size === 0"
+          (click)="removeOpen.set(true)"
+        >
+          Убрать из релиза{{ selected().size ? ' (' + selected().size + ')' : '' }}
+        </button>
+      }
+    </div>
+
+    @if (actionError(); as message) {
+      <p class="alert">{{ message }}</p>
+    }
+
+    @if (bugs().length === 0) {
+      <app-empty-state
+        title="В релизе пока нет багов"
+        [text]="canEdit()
+          ? 'Добавьте незакрытые баги проекта - плановая дата релиза станет их дедлайном'
+          : 'В этот релиз не добавлено ни одного бага'"
+      />
+    } @else {
+      <div class="bugs-grid">
+        @for (bug of bugs(); track bug.id) {
+          <app-bug-card
+            [bug]="bug"
+            [selectable]="canEdit()"
+            [selected]="selected().has(bug.id)"
+            [interactive]="canEdit()"
+            (cardClick)="toggle(bug.id)"
+          />
+        }
+      </div>
+    }
+  </section>
+}

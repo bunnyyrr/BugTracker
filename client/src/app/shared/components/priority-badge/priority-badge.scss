@@ -1,0 +1,69 @@
+:host {
+  display: inline-block;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  border-radius: 6.25rem;
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.icon rect {
+  opacity: 0.3;
+}
+
+.badge[data-priority='LOW'] .bar1 {
+  opacity: 1;
+}
+
+.badge[data-priority='MEDIUM'] .bar1,
+.badge[data-priority='MEDIUM'] .bar2 {
+  opacity: 1;
+}
+
+.badge[data-priority='HIGH'] .bar1,
+.badge[data-priority='HIGH'] .bar2,
+.badge[data-priority='HIGH'] .bar3 {
+  opacity: 1;
+}
+
+.badge[data-priority='CRITICAL'] .bar1,
+.badge[data-priority='CRITICAL'] .bar2,
+.badge[data-priority='CRITICAL'] .bar3,
+.badge[data-priority='CRITICAL'] .bar4 {
+  opacity: 1;
+}
+
+.badge[data-priority='LOW'] {
+  color: var(--prio-low);
+  background-color: var(--prio-low-bg);
+  border: 1px solid var(--prio-low-border);
+}
+
+.badge[data-priority='MEDIUM'] {
+  color: var(--prio-medium);
+  background-color: var(--prio-medium-bg);
+  border: 1px solid var(--prio-medium-border);
+}
+
+.badge[data-priority='HIGH'] {
+  color: var(--prio-high);
+  background-color: var(--prio-high-bg);
+  border: 1px solid var(--prio-high-border);
+}
+
+.badge[data-priority='CRITICAL'] {
+  color: var(--prio-critical);
+  background-color: var(--prio-critical-bg);
+  border: 1px solid var(--prio-critical-border);
+}

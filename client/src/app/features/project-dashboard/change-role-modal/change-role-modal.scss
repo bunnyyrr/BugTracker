@@ -1,0 +1,36 @@
+@use '../../../shared/styles/controls' as *;
+
+@include radio;
+
+.roles {
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: 0.625rem;
+  background: linear-gradient(180deg, var(--card-bg-white-top), var(--card-bg-white-bottom));
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem clamp(1rem, 5vw, 2.25rem);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  & + & {
+    border-top: 1px solid var(--card-border);
+  }
+
+  &:hover {
+    background: var(--btn-secondary-bg);
+  }
+
+  &.selected {
+    background: var(--card-bg-white-top);
+  }
+}
+
+.role-name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}

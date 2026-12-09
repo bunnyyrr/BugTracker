@@ -1,0 +1,26 @@
+<app-modal title="Изменить роль" [subtitle]="member().username" (closed)="closed.emit()">
+  <form class="modal-form" (submit)="submit($event)" novalidate>
+
+    <div class="roles" role="radiogroup" aria-label="Роль в проекте">
+      @for (r of roles; track r) {
+        <label class="role-option" [class.selected]="selected() === r">
+          <input
+            class="radio"
+            type="radio"
+            name="role"
+            [value]="r"
+            [checked]="selected() === r"
+            (change)="pick(r)"
+          />
+          <span class="role-name">{{ labels[r] }}</span>
+        </label>
+      }
+    </div>
+
+    <app-form-alert [message]="error()" />
+
+    <button class="btn-primary align-right" type="submit" [disabled]="saving()">
+      Сохранить
+    </button>
+  </form>
+</app-modal>

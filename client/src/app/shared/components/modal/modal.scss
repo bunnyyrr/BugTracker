@@ -1,0 +1,67 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  align-content: start;
+  padding: max(1rem, 8vh) 1rem 1rem;
+  overflow-y: auto;
+  background: var(--overlay);
+  backdrop-filter: blur(5px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: min(100%, 36rem);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3rem);
+  background:
+    radial-gradient(172% 172% at 50% 0.08%, var(--modal-glow), transparent),
+    linear-gradient(322deg, var(--bg-accent) -179%, var(--bg-dark) 63%, var(--bg-accent) 305%);
+  border: 3px solid var(--card-border);
+  border-radius: 1.125rem;
+  box-shadow: 0 0.75rem 3.125rem 0 var(--modal-shadow);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-size: clamp(1.25rem, 5vw, 1.5rem);
+  line-height: 2rem;
+  color: var(--white);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.125rem;
+  height: 2.125rem;
+  padding: 0;
+  background: transparent;
+  border: 2px solid var(--close-border);
+  border-radius: 0.625rem;
+  color: var(--close-icon);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--field-bg-focus);
+}
+
+.close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.subtitle {
+  color: var(--button-from);
+  overflow-wrap: anywhere;
+}

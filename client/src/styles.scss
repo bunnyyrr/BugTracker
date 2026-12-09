@@ -27,17 +27,12 @@
   --danger: #FF5D7A;
   --danger-to: #E0284F;
   --danger-shadow: #FF4664CC;
-  --danger-text: #FF8FA5;
 
   --field-border: #A6A3C080;
   --field-bg-from: #FFFFFF09;
-  --field-bg-to: #FFFFFF04;
   --field-bg-focus: #7C5CFF12;
   --field-border-error: #FF5D7AB3;
   --field-bg-error: #FF5D7A1A;
-
-  --alert-bg: #FF5D7A26;
-  --alert-border: #FF5D7A99;
 
   --badge-tl: #B18CFF;
   --badge-tl-border: #B18CFF52;
@@ -70,6 +65,43 @@
 
   --btn-secondary-bg: #FFFFFF0B;
   --btn-secondary-border: #FFFFFF26;
+
+  --prio-low: #A6A3C0;
+  --prio-low-bg: #A6A3C026;
+  --prio-low-border: #A6A3C052;
+
+  --prio-medium: #4CC9F0;
+  --prio-medium-bg: #4CC9F026;
+  --prio-medium-border: #4CC9F052;
+
+  --prio-high: #F59E0B;
+  --prio-high-bg: #F59E0B26;
+  --prio-high-border: #F59E0B52;
+
+  --prio-critical: #FF5D7A;
+  --prio-critical-bg: #FF5D7A26;
+  --prio-critical-border: #FF5D7A52;
+
+  --status-new: #A78BFA;
+  --status-new-bg: #A78BFA26;
+  --status-new-border: #A78BFA52;
+
+  --status-in-progress: #FBBF24;
+  --status-in-progress-bg: #FBBF2426;
+  --status-in-progress-border: #FBBF2452;
+
+  --status-in-review: #F472B6;
+  --status-in-review-bg: #F472B626;
+  --status-in-review-border: #F472B652;
+
+  --status-closed: #10B981;
+  --status-closed-bg: #10B98126;
+  --status-closed-border: #10B98152;
+
+  --deadline: #FFB83D;
+
+  --select-bg: #17112c;
+  --select-hover: #281b4e;
 }
 
 * {
@@ -138,6 +170,21 @@ body {
   box-shadow: 0 0.25rem 1rem -0.5rem var(--danger-shadow), inset 0 1px 0 0 var(--button-shadow-inset);
   font-size: 1.0625rem;
   line-height: 1.25rem;
+}
+
+.btn-danger-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--field-bg-error);
+  border: 1px solid var(--field-border-error);
+  color: var(--danger);
+  border-radius: 0.625rem;
+  padding: 0.5rem 1.25rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  cursor: pointer;
 }
 
 .align-right {
@@ -232,15 +279,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.8rem;
   background: var(--field-bg-error);
   border: 3px solid var(--field-border-error);
   color: var(--danger);
 }
 
 .modal-icon-box svg {
-  width: 1.875rem;
-  height: 1.875rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }

@@ -1,30 +1,25 @@
 import { Component, OnInit, inject, output, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Modal } from '../../../shared/modal/modal';
+import { Modal } from '../../../shared/components/modal/modal';
 import { UserService } from '../../../core/user.service';
-import { ApiError } from '../../../core/models/auth';
+import { FormAlert } from '../../../shared/components/form-alert/form-alert';
+import { apiError, apiErrorMessage } from '../../../shared/utils/http';
 
 @Component({
   selector: 'app-profile-modal',
-  standalone: true,
-  imports: [ReactiveFormsModule, Modal],
+  imports: [Modal, FormAlert],
   templateUrl: './profile-modal.html',
   styleUrl: './profile-modal.scss',
 })
 export class ProfileModal implements OnInit {
-  private fb = inject(FormBuilder);
   private userService = inject(UserService);
 
   closed = output<void>();
   deleteRequested = output<void>();
 
-  form = this.fb.nonNullable.group({
-    username: ['', [Validators.required, Validators.pattern(/\S/)]],
-    email: ['', [Validators.required, Validators.pattern(/\S/)]],
-    newPassword: [''],
-  });
-
+  username = signal('');
+  email = signal('');
+  newPassword = signal('');
   loading = signal(true);
   saving = signal(false);
   error = signal<string | null>(null);
@@ -34,11 +29,9 @@ export class ProfileModal implements OnInit {
   ngOnInit(): void {
     this.userService.getMe().subscribe({
       next: (user) => {
-        this.form.patchValue({
-          username: user.username,
-          email: user.email ?? '',
-          newPassword: '',
-        });
+        this.username.set(user.username);
+        this.email.set(user.email ?? '');
+        this.newPassword.set('');
         this.loading.set(false);
       },
       error: () => {
@@ -48,8 +41,23 @@ export class ProfileModal implements OnInit {
     });
   }
 
-  isInvalid(name: 'username' | 'email' | 'newPassword'): boolean {
-    return (this.submitted() && this.form.controls[name].invalid) || this.fieldError() === name;
+  onUsernameInput(event: Event): void {
+    this.username.set((event.target as HTMLInputElement).value);
+    this.clearErrors();
+  }
+
+  onEmailInput(event: Event): void {
+    this.email.set((event.target as HTMLInputElement).value);
+    this.clearErrors();
+  }
+
+  onNewPasswordInput(event: Event): void {
+    this.newPassword.set((event.target as HTMLInputElement).value);
+  }
+
+  isInvalid(name: 'username' | 'email'): boolean {
+    const empty = this.submitted() && this[name]().trim().length === 0;
+    return empty || this.fieldError() === name;
   }
 
   clearErrors(): void {
@@ -58,22 +66,24 @@ export class ProfileModal implements OnInit {
     this.submitted.set(false);
   }
 
-  submit(): void {
+  submit(event: Event): void {
+    event.preventDefault();
+
     this.submitted.set(true);
-    if (this.form.invalid) {
+    if (!this.username().trim() || !this.email().trim()) {
       this.error.set('Заполните все обязательные поля');
       return;
     }
+
     this.saving.set(true);
     this.error.set(null);
     this.fieldError.set(null);
 
-    const raw = this.form.getRawValue();
     this.userService
       .updateProfile({
-        username: raw.username.trim(),
-        email: raw.email.trim(),
-        newPassword: raw.newPassword.trim() || undefined,
+        username: this.username().trim(),
+        email: this.email().trim(),
+        newPassword: this.newPassword().trim() || undefined,
       })
       .subscribe({
         next: () => {
@@ -82,9 +92,8 @@ export class ProfileModal implements OnInit {
         },
         error: (e: HttpErrorResponse) => {
           this.saving.set(false);
-          const api = e.error as ApiError | null;
-          this.error.set(api?.message ?? 'Не удалось сохранить изменения');
-          this.fieldError.set(api?.field ?? null);
+          this.error.set(apiErrorMessage(e, 'Не удалось сохранить изменения'));
+          this.fieldError.set(apiError(e)?.field ?? null);
         },
       });
   }

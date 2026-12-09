@@ -1,0 +1,23 @@
+<app-modal (closed)="closed.emit()">
+  <div class="alert-body">
+    <div class="icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </svg>
+    </div>
+
+    <h2 class="custom-title">{{ title() }}</h2>
+    <p class="text">
+      @if (highlight()) {
+        <b class="highlight">{{ highlight() }}</b>
+      }
+      <span>{{ text() }}</span>
+    </p>
+
+    <ng-content />
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" (click)="closed.emit()">{{ buttonText() }}</button>
+  </div>
+</app-modal>

@@ -1,0 +1,81 @@
+@if (loading()) {
+} @else if (error(); as message) {
+  <p class="message">{{ message }}</p>
+} @else {
+  @if (canManage()) {
+    <div class="toolbar">
+      <button class="btn-primary" type="button" (click)="createOpen.set(true)">+ Новый релиз</button>
+    </div>
+  }
+
+  @if (releases().length === 0) {
+    <app-empty-state
+      icon="release"
+      title="Релизов пока нет"
+      [text]="canManage()
+    ? 'Создайте первый релиз и укажите плановую дату - она станет дедлайном для включенных в него багов.'
+    : 'Тимлид ещё не создал ни одного релиза. Как только релиз появится, вы увидите его здесь.'"
+    />
+  } @else {
+    <div class="table-wrap">
+      <table class="releases">
+        <thead>
+        <tr>
+          <th scope="col" class="name-col">Название/Версия</th>
+          <th scope="col" class="date-col">Плановая дата</th>
+          <th scope="col" class="status-col">Статус</th>
+          <th scope="col" class="bugs-col">Баги<span class="th-hint"> (закрыто/всего)</span></th>
+          <th class="arrow-col"></th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (r of releases(); track r.id) {
+            <tr>
+              <td class="name-cell">
+                <div class="release-name">
+                  <span class="release-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="6" y1="3" x2="6" y2="15" />
+                      <circle cx="18" cy="6" r="3" />
+                      <circle cx="6" cy="18" r="3" />
+                      <path d="M18 9a9 9 0 0 1-9 9" />
+                    </svg>
+                  </span>
+                  <span class="name">{{ r.name }}</span>
+                </div>
+              </td>
+              <td class="date-cell" data-label="Плановая дата">{{ r.plannedDate | date: 'dd.MM.yyyy' }}</td>
+              <td class="status-cell">
+                <app-release-status-badge [status]="r.status" />
+              </td>
+              <td class="bugs-cell" data-label="Баги">
+                <div class="bugs">
+                  <span class="count">{{ r.closedBugCount }}/{{ r.bugCount }}</span>
+                  <span class="bar">
+                    <span class="fill" [class.done]="r.status === 'RELEASED'" [style.width.%]="progress(r)"></span>
+                  </span>
+                </div>
+              </td>
+              <td class="arrow-cell">
+                <a class="arrow-link" [routerLink]="['/releases', r.id]" [attr.aria-label]="'Открыть релиз ' + r.name">
+                  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+}
+
+@if (createOpen()) {
+  <app-create-release-modal
+    [projectId]="projectId()"
+    (closed)="createOpen.set(false)"
+    (created)="reload()"
+  />
+}

@@ -1,33 +1,38 @@
 import { Component, inject, output, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Modal } from '../../../shared/modal/modal';
+import { Modal } from '../../../shared/components/modal/modal';
 import { ProjectService } from '../../../core/project.service';
-import { ApiError } from '../../../core/models/auth';
+import { FormAlert } from '../../../shared/components/form-alert/form-alert';
+import { apiErrorMessage } from '../../../shared/utils/http';
 
 @Component({
   selector: 'app-project-create-modal',
-  imports: [ReactiveFormsModule, Modal],
-  templateUrl: './project-create-modal.html'
+  imports: [Modal, FormAlert],
+  templateUrl: './project-create-modal.html',
 })
 export class ProjectCreateModal {
-  private fb = inject(FormBuilder);
   private projectService = inject(ProjectService);
 
   closed = output<void>();
   created = output<void>();
 
-  form = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.pattern(/\S/)]],
-    description: [''],
-  });
-
-  error = signal<string | null>(null);
-  loading = signal(false);
+  name = signal('');
+  description = signal('');
   submitted = signal(false);
+  loading = signal(false);
+  error = signal<string | null>(null);
+
+  onNameInput(event: Event): void {
+    this.name.set((event.target as HTMLInputElement).value);
+    this.clearErrors();
+  }
+
+  onDescriptionInput(event: Event): void {
+    this.description.set((event.target as HTMLTextAreaElement).value);
+  }
 
   isInvalid(): boolean {
-    return this.submitted() && this.form.controls.name.invalid;
+    return this.submitted() && this.name().trim().length === 0;
   }
 
   clearErrors(): void {
@@ -35,9 +40,11 @@ export class ProjectCreateModal {
     this.submitted.set(false);
   }
 
-  submit(): void {
+  submit(event: Event): void {
+    event.preventDefault();
+
     this.submitted.set(true);
-    if (this.form.invalid) {
+    if (!this.name().trim()) {
       this.error.set('Введите название проекта');
       return;
     }
@@ -45,18 +52,16 @@ export class ProjectCreateModal {
     this.loading.set(true);
     this.error.set(null);
 
-    const raw = this.form.getRawValue();
     this.projectService
       .createProject({
-        name: raw.name.trim(),
-        description: raw.description.trim() || undefined,
+        name: this.name().trim(),
+        description: this.description().trim() || undefined,
       })
       .subscribe({
         next: () => this.created.emit(),
         error: (e: HttpErrorResponse) => {
           this.loading.set(false);
-          const api = e.error as ApiError | null;
-          this.error.set(api?.message ?? 'Не удалось связаться с сервером');
+          this.error.set(apiErrorMessage(e, 'Не удалось связаться с сервером'));
         },
       });
   }

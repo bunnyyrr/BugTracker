@@ -1,0 +1,21 @@
+@use '../../../../shared/styles/controls' as *;
+
+@include date-input;
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-left: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.hint-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}

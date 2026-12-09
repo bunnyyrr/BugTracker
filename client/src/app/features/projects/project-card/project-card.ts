@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { ProjectSummary } from '../../../core/models/project';
-import { RoleBadge } from '../../../shared/role-badge/role-badge';
+import { RoleBadge } from '../../../shared/components/role-badge/role-badge';
 
 @Component({
   selector: 'app-project-card',
