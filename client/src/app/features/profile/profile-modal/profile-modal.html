@@ -1,17 +1,17 @@
 <app-modal title="Профиль" (closed)="closed.emit()">
-  <form class="modal-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <form class="modal-form" (submit)="submit($event)" novalidate>
 
     <div class="field">
       <label for="username">Имя пользователя <span class="star" aria-hidden="true">*</span></label>
       <input
         id="username"
         type="text"
-        formControlName="username"
+        [value]="username()"
+        (input)="onUsernameInput($event)"
         required
         [disabled]="loading()"
         [class.invalid]="isInvalid('username')"
         [attr.aria-invalid]="isInvalid('username')"
-        (input)="clearErrors()"
       />
     </div>
 
@@ -20,12 +20,12 @@
       <input
         id="email"
         type="email"
-        formControlName="email"
+        [value]="email()"
+        (input)="onEmailInput($event)"
         required
         [disabled]="loading()"
         [class.invalid]="isInvalid('email')"
         [attr.aria-invalid]="isInvalid('email')"
-        (input)="clearErrors()"
       />
     </div>
 
@@ -34,7 +34,8 @@
       <input
         id="newPassword"
         type="password"
-        formControlName="newPassword"
+        [value]="newPassword()"
+        (input)="onNewPasswordInput($event)"
         placeholder="Оставьте пустым, чтобы не менять"
         [disabled]="loading()"
       />

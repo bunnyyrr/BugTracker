@@ -1,33 +1,39 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth.service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ApiError } from '../../../core/models/api';
+import { apiErrorMessage } from '../../../shared/utils/http';
 import { FormAlert } from '../../../shared/components/form-alert/form-alert';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, FormAlert],
+  imports: [RouterLink, FormAlert],
   selector: 'app-login',
   styleUrl: '../auth.scss',
   templateUrl: './login.html',
 })
 export class Login {
-  private fb = inject(FormBuilder);
   private auth = inject(AuthService);
   private router = inject(Router);
 
-  form = this.fb.nonNullable.group({
-    login: ['', [Validators.required, Validators.pattern(/\S/)]],
-    password: ['', Validators.required],
-  });
-
-  error = signal<string | null>(null);
-  loading = signal(false);
+  login = signal('');
+  password = signal('');
   submitted = signal(false);
+  loading = signal(false);
+  error = signal<string | null>(null);
+
+  onLoginInput(event: Event): void {
+    this.login.set((event.target as HTMLInputElement).value);
+    this.clearErrors();
+  }
+
+  onPasswordInput(event: Event): void {
+    this.password.set((event.target as HTMLInputElement).value);
+    this.clearErrors();
+  }
 
   isInvalid(name: 'login' | 'password'): boolean {
-    return this.submitted() && this.form.controls[name].invalid;
+    if (!this.submitted()) return false;
+    return name === 'login' ? this.login().trim().length === 0 : this.password().length === 0;
   }
 
   clearErrors(): void {
@@ -35,9 +41,11 @@ export class Login {
     this.submitted.set(false);
   }
 
-  submit(): void {
+  submit(event: Event): void {
+    event.preventDefault();
+
     this.submitted.set(true);
-    if (this.form.invalid) {
+    if (this.isInvalid('login') || this.isInvalid('password')) {
       this.error.set('Заполните все обязательные поля');
       return;
     }
@@ -45,13 +53,11 @@ export class Login {
     this.loading.set(true);
     this.error.set(null);
 
-    const raw = this.form.getRawValue();
-    this.auth.login({ login: raw.login.trim(), password: raw.password }).subscribe({
+    this.auth.login({ login: this.login().trim(), password: this.password() }).subscribe({
       next: () => this.router.navigateByUrl('/projects'),
       error: (e: HttpErrorResponse) => {
         this.loading.set(false);
-        const api = e.error as ApiError | null;
-        this.error.set(api?.message ?? 'Не удалось связаться с сервером');
+        this.error.set(apiErrorMessage(e, 'Не удалось связаться с сервером'));
       },
     });
   }

@@ -1,36 +1,48 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { AuthService } from '../../../core/auth.service';
-import { ApiError } from '../../../core/models/api';
-import { FormAlert} from '../../../shared/components/form-alert/form-alert';
+import { FormAlert } from '../../../shared/components/form-alert/form-alert';
+import { apiError, apiErrorMessage } from '../../../shared/utils/http';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, FormAlert],
+  imports: [RouterLink, FormAlert],
   selector: 'app-register',
   styleUrl: '../auth.scss',
   templateUrl: './register.html',
 })
 export class Register {
-  private fb = inject(FormBuilder);
   private auth = inject(AuthService);
   private router = inject(Router);
 
-  form = this.fb.nonNullable.group({
-    username: ['', [Validators.required, Validators.pattern(/\S/)]],
-    email: ['', [Validators.required, Validators.pattern(/\S/)]],
-    password: ['', Validators.required],
-  });
-
+  username = signal('');
+  email = signal('');
+  password = signal('');
+  submitted = signal(false);
+  loading = signal(false);
   error = signal<string | null>(null);
   fieldError = signal<string | null>(null);
-  loading = signal(false);
-  submitted = signal(false);
+
+  onUsernameInput(event: Event): void {
+    this.username.set((event.target as HTMLInputElement).value);
+    this.clearErrors();
+  }
+
+  onEmailInput(event: Event): void {
+    this.email.set((event.target as HTMLInputElement).value);
+    this.clearErrors();
+  }
+
+  onPasswordInput(event: Event): void {
+    this.password.set((event.target as HTMLInputElement).value);
+    this.clearErrors();
+  }
 
   isInvalid(name: 'username' | 'email' | 'password'): boolean {
-    const empty = this.submitted() && this.form.controls[name].invalid;
+    const value = this[name]();
+    const empty =
+      this.submitted() && (name === 'password' ? value.length === 0 : value.trim().length === 0);
     return empty || this.fieldError() === name;
   }
 
@@ -40,10 +52,12 @@ export class Register {
     this.submitted.set(false);
   }
 
-  submit(): void {
+  submit(event: Event): void {
+    event.preventDefault();
+
     this.submitted.set(true);
     this.fieldError.set(null);
-    if (this.form.invalid) {
+    if (!this.username().trim() || !this.email().trim() || !this.password()) {
       this.error.set('Заполните все обязательные поля');
       return;
     }
@@ -51,11 +65,10 @@ export class Register {
     this.loading.set(true);
     this.error.set(null);
 
-    const raw = this.form.getRawValue();
     const data = {
-      username: raw.username.trim(),
-      email: raw.email.trim(),
-      password: raw.password,
+      username: this.username().trim(),
+      email: this.email().trim(),
+      password: this.password(),
     };
 
     this.auth
@@ -65,9 +78,8 @@ export class Register {
         next: () => this.router.navigateByUrl('/projects'),
         error: (e: HttpErrorResponse) => {
           this.loading.set(false);
-          const api = e.error as ApiError | null;
-          this.error.set(api?.message ?? 'Не удалось связаться с сервером');
-          this.fieldError.set(api?.field ?? null);
+          this.error.set(apiErrorMessage(e, 'Не удалось связаться с сервером'));
+          this.fieldError.set(apiError(e)?.field ?? null);
         },
       });
   }

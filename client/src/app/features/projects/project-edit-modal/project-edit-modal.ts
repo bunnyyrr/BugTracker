@@ -1,44 +1,45 @@
 import { Component, OnInit, inject, input, output, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../shared/components/modal/modal';
 import { ProjectService } from '../../../core/project.service';
 import { Project } from '../../../core/models/project';
-import { ApiError } from '../../../core/models/api';
-import { FormAlert} from '../../../shared/components/form-alert/form-alert';
+import { FormAlert } from '../../../shared/components/form-alert/form-alert';
+import { apiErrorMessage } from '../../../shared/utils/http';
 
 @Component({
   selector: 'app-project-edit-modal',
-  imports: [ReactiveFormsModule, Modal, FormAlert],
+  imports: [Modal, FormAlert],
   templateUrl: './project-edit-modal.html',
 })
 export class ProjectEditModal implements OnInit {
-  private fb = inject(FormBuilder);
   private projectService = inject(ProjectService);
 
   project = input.required<Project>();
   closed = output<void>();
   saved = output<Project>();
 
-  form = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.pattern(/\S/)]],
-    description: [''],
-  });
-
-  error = signal<string | null>(null);
-  saving = signal(false);
+  name = signal('');
+  description = signal('');
   submitted = signal(false);
+  saving = signal(false);
+  error = signal<string | null>(null);
 
   ngOnInit(): void {
-    const p = this.project();
-    this.form.patchValue({
-      name: p.name,
-      description: p.description ?? '',
-    });
+    this.name.set(this.project().name);
+    this.description.set(this.project().description ?? '');
+  }
+
+  onNameInput(event: Event): void {
+    this.name.set((event.target as HTMLInputElement).value);
+    this.clearErrors();
+  }
+
+  onDescriptionInput(event: Event): void {
+    this.description.set((event.target as HTMLTextAreaElement).value);
   }
 
   isInvalid(): boolean {
-    return this.submitted() && this.form.controls.name.invalid;
+    return this.submitted() && this.name().trim().length === 0;
   }
 
   clearErrors(): void {
@@ -51,10 +52,12 @@ export class ProjectEditModal implements OnInit {
     this.closed.emit();
   }
 
-  submit(): void {
+  submit(event: Event): void {
+    event.preventDefault();
     if (this.saving()) return;
+
     this.submitted.set(true);
-    if (this.form.invalid) {
+    if (!this.name().trim()) {
       this.error.set('Введите название проекта');
       return;
     }
@@ -62,11 +65,10 @@ export class ProjectEditModal implements OnInit {
     this.saving.set(true);
     this.error.set(null);
 
-    const raw = this.form.getRawValue();
     this.projectService
       .updateProject(this.project().id, {
-        name: raw.name.trim(),
-        description: raw.description.trim() || undefined,
+        name: this.name().trim(),
+        description: this.description().trim() || undefined,
       })
       .subscribe({
         next: (updated) => {
@@ -75,8 +77,7 @@ export class ProjectEditModal implements OnInit {
         },
         error: (e: HttpErrorResponse) => {
           this.saving.set(false);
-          const api = e.error as ApiError | null;
-          this.error.set(api?.message ?? 'Не удалось сохранить изменения');
+          this.error.set(apiErrorMessage(e, 'Не удалось сохранить изменения'));
         },
       });
   }

@@ -5,19 +5,19 @@
   </header>
 
   <div class="content">
-    <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <form class="form" (submit)="submit($event)" novalidate>
       <div class="field">
         <label for="login">Имя пользователя или email <span class="star" aria-hidden="true">*</span></label>
         <input
           id="login"
           type="text"
-          formControlName="login"
+          [value]="login()"
+          (input)="onLoginInput($event)"
           placeholder="Введите имя пользователя или email..."
           autocomplete="username"
           required
           [class.invalid]="isInvalid('login')"
           [attr.aria-invalid]="isInvalid('login')"
-          (input)="clearErrors()"
         />
       </div>
 
@@ -26,13 +26,13 @@
         <input
           id="password"
           type="password"
-          formControlName="password"
           placeholder="Введите пароль..."
           autocomplete="current-password"
           required
+          [value]="password()"
+          (input)="onPasswordInput($event)"
           [class.invalid]="isInvalid('password')"
           [attr.aria-invalid]="isInvalid('password')"
-          (input)="clearErrors()"
         />
       </div>
 

@@ -1,17 +1,17 @@
 <app-modal title="Редактирование проекта" (closed)="onClosed()">
-  <form class="modal-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <form class="modal-form" (submit)="submit($event)" novalidate>
     <div class="field">
       <label for="edit-project-name">Название <span class="star" aria-hidden="true">*</span></label>
       <input
         id="edit-project-name"
         type="text"
-        formControlName="name"
         placeholder="Название проекта"
         autocomplete="off"
+        [value]="name()"
+        (input)="onNameInput($event)"
         required
         [class.invalid]="isInvalid()"
         [attr.aria-invalid]="isInvalid()"
-        (input)="clearErrors()"
       />
     </div>
 
@@ -19,9 +19,10 @@
       <label for="edit-project-description">Описание</label>
       <textarea
         id="edit-project-description"
-        formControlName="description"
         rows="3"
         placeholder="Необязательно"
+        [value]="description()"
+        (input)="onDescriptionInput($event)"
       ></textarea>
     </div>
 
