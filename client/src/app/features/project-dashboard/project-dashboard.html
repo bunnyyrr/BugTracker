@@ -114,7 +114,7 @@
         </div>
 
         @if (canCreateBug() && !showEmptyCreate()) {
-          <button class="btn-primary create-btn" type="button">
+          <button class="btn-primary create-btn" type="button" (click)="createBug()">
             + Создать баг
           </button>
         }
@@ -136,14 +136,14 @@
       } @else if (bugs().length > 0) {
         <section class="bugs-grid">
           @for (bug of bugs(); track bug.id) {
-            <app-bug-card [bug]="bug" />
+            <app-bug-card [bug]="bug" (cardClick)="openBug(bug.id)"/>
           }
         </section>
       } @else if (isEmpty()) {
         @let view = emptyView();
         <app-empty-state [icon]="view.icon" [title]="view.title" [text]="view.text">
           @if (showEmptyCreate()) {
-            <button class="btn-primary btn-sm" type="button">+ Создать баг</button>
+            <button class="btn-primary btn-sm" type="button" (click)="createBug()">+ Создать баг</button>
           }
         </app-empty-state>
       }
