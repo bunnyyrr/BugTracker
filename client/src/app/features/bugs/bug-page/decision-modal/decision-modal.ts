@@ -2,7 +2,7 @@ import { Component, inject, input, output, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { BugService } from '../../../../core/bug.service';
-import { ApiError } from '../../../../core/models/api';
+import { apiError, apiErrorMessage } from '../../../../shared/utils/http';
 import { FormAlert } from '../../../../shared/components/form-alert/form-alert';
 
 type Decision = 'close' | 'return';
@@ -23,20 +23,17 @@ export class DecisionModal {
   decision = signal<Decision>('close');
   comment = signal('');
   saving = signal(false);
-  invalid = signal(false);
   commentError = signal<string | null>(null);
   error = signal<string | null>(null);
 
   pick(decision: Decision): void {
     this.decision.set(decision);
-    this.invalid.set(false);
     this.commentError.set(null);
     this.error.set(null);
   }
 
   onComment(event: Event): void {
     this.comment.set((event.target as HTMLTextAreaElement).value);
-    this.invalid.set(false);
     this.commentError.set(null);
     this.error.set(null);
   }
@@ -54,7 +51,6 @@ export class DecisionModal {
     const comment = this.comment().trim();
 
     if (decision === 'return' && !comment) {
-      this.invalid.set(true);
       this.commentError.set('Комментарий обязателен при возврате на доработку');
       return;
     }
@@ -75,11 +71,8 @@ export class DecisionModal {
       },
       error: (e: HttpErrorResponse) => {
         this.saving.set(false);
-        const api = e.error as ApiError | null;
-        const message = api?.message ?? 'Не удалось принять решение';
-
-        if (api?.field === 'comment') {
-          this.invalid.set(true);
+        const message = apiErrorMessage(e, 'Не удалось принять решение');
+        if (apiError(e)?.field === 'comment') {
           this.commentError.set(message);
         } else {
           this.error.set(message);

@@ -110,7 +110,7 @@
             @for (file of files(); track $index) {
               <li class="file">
                 <span class="file-name">{{ file.name }}</span>
-                <span class="file-size">{{ formatSize(file.size) }}</span>
+                <span class="file-size">{{ formatFileSize(file.size) }}</span>
                 <button class="file-remove" type="button" aria-label="Убрать файл" (click)="removeFile($index)">
                   <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
                     <path d="M3 3l12 12M15 3L3 15" />

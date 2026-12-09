@@ -30,6 +30,8 @@ import { AbandonBugModal } from './abandon-bug-modal/abandon-bug-modal';
 import { SubmitReviewModal } from './submit-review-modal/submit-review-modal';
 import { DecisionModal } from './decision-modal/decision-modal';
 import { UserAvatar } from '../../../shared/components/user-avatar/user-avatar';
+import { apiErrorMessage } from '../../../shared/utils/http';
+import { formatFileSize, mergeFiles } from '../../../shared/utils/files';
 
 const EVENT_LABELS: Record<BugHistoryEvent, { other: string; self: string }> = {
   CREATED: { other: 'создал баг', self: 'создали баг' },
@@ -61,7 +63,7 @@ const LINK_LABELS: Record<BugLinkType, string> = {
     AbandonBugModal,
     SubmitReviewModal,
     DecisionModal,
-    UserAvatar
+    UserAvatar,
   ],
   selector: 'app-bug-page',
   styleUrl: './bug-page.scss',
@@ -154,7 +156,7 @@ export class BugPage implements OnInit {
           this.loading.set(false);
         },
         error: (e) => {
-          this.error.set(e.error?.message ?? 'Не удалось загрузить баг');
+          this.error.set(apiErrorMessage(e, 'Не удалось загрузить баг'));
           this.loading.set(false);
         },
       });
@@ -163,7 +165,7 @@ export class BugPage implements OnInit {
   reload(): void {
     this.bugService.getBug(this.bugId).subscribe({
       next: (bug) => this.bug.set(bug),
-      error: (e) => this.actionError.set(e.error?.message ?? 'Не удалось обновить баг'),
+      error: (e) => this.actionError.set(apiErrorMessage(e, 'Не удалось обновить баг')),
     });
   }
 
@@ -184,7 +186,7 @@ export class BugPage implements OnInit {
         },
         error: (e) => {
           this.deleteOpen.set(false);
-          this.actionError.set(e.error?.message ?? 'Не удалось удалить баг');
+          this.actionError.set(apiErrorMessage(e, 'Не удалось удалить баг'));
         },
       });
   }
@@ -208,11 +210,7 @@ export class BugPage implements OnInit {
     });
   }
 
-  formatSize(bytes: number): string {
-    if (bytes < 1024) return `${bytes} Б`;
-    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} КБ`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} МБ`;
-  }
+  readonly formatFileSize = formatFileSize;
 
   isMe(user: User): boolean {
     return user.id === this.me()?.id;
@@ -247,12 +245,9 @@ export class BugPage implements OnInit {
 
   onFiles(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (input.files?.length) {
-      const key = (f: File) => `${f.name}|${f.size}|${f.lastModified}`;
-      this.commentFiles.update((current) => {
-        const known = new Set(current.map(key));
-        return [...current, ...[...input.files!].filter((f) => !known.has(key(f)))];
-      });
+    const files = input.files;
+    if (files?.length) {
+      this.commentFiles.update((current) => mergeFiles(current, files));
     }
     input.value = '';
   }
@@ -278,7 +273,7 @@ export class BugPage implements OnInit {
         },
         error: (e) => {
           this.sending.set(false);
-          this.actionError.set(e.error?.message ?? 'Не удалось отправить комментарий');
+          this.actionError.set(apiErrorMessage(e, 'Не удалось отправить комментарий'));
         },
       });
   }
@@ -295,7 +290,7 @@ export class BugPage implements OnInit {
       .subscribe({
         next: () => this.reload(),
         error: (e) => {
-          this.actionError.set(e.error?.message ?? 'Не удалось взять баг в работу');
+          this.actionError.set(apiErrorMessage(e, 'Не удалось взять баг в работу'));
           if (e.status === 409) this.reload();
         },
       });

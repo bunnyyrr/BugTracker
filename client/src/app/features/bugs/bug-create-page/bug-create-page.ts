@@ -5,7 +5,8 @@ import { BugService } from '../../../core/bug.service';
 import { ProjectService } from '../../../core/project.service';
 import { BugPriority, PRIORITY_LABELS } from '../../../core/models/bug';
 import { Project } from '../../../core/models/project';
-import { ApiError } from '../../../core/models/api';
+import { apiError, apiErrorMessage } from '../../../shared/utils/http';
+import { formatFileSize, mergeFiles } from '../../../shared/utils/files';
 import { FormAlert} from '../../../shared/components/form-alert/form-alert';
 import { UiSelect } from '../../../shared/components/ui-select/ui-select';
 
@@ -98,11 +99,7 @@ export class BugCreatePage implements OnInit {
     this.files.update((list) => list.filter((_, i) => i !== index));
   }
 
-  formatSize(bytes: number): string {
-    if (bytes < 1024) return `${bytes} Б`;
-    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} КБ`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} МБ`;
-  }
+  readonly formatFileSize = formatFileSize;
 
   submit(event: Event): void {
     event.preventDefault();
@@ -139,10 +136,10 @@ export class BugCreatePage implements OnInit {
         },
         error: (e: HttpErrorResponse) => {
           this.saving.set(false);
-          const api = e.error as ApiError | null;
+          const api = apiError(e);
           const field = api?.field as Field | undefined;
           this.invalid.set(field && field in this.form() ? { [field]: true } : {});
-          this.error.set(api?.message ?? 'Не удалось создать баг');
+          this.error.set(apiErrorMessage(e, 'Не удалось создать баг'));
         },
       });
   }
@@ -153,12 +150,7 @@ export class BugCreatePage implements OnInit {
 
   private addFiles(list: FileList | null): void {
     if (!list?.length) return;
-    const key = (f: File) => `${f.name}|${f.size}|${f.lastModified}`;
-    this.files.update((current) => {
-      const known = new Set(current.map(key));
-      const added = [...list].filter((f) => !known.has(key(f)));
-      return [...current, ...added];
-    });
+    this.files.update((current) => mergeFiles(current, list));
     this.error.set(null);
   }
 }

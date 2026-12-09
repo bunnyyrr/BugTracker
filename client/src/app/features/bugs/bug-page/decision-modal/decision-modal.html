@@ -34,8 +34,8 @@
         rows="3"
         placeholder="Что именно не так..."
         [value]="comment()"
-        [class.invalid]="invalid()"
-        [attr.aria-invalid]="invalid()"
+        [class.invalid]="commentError()"
+        [attr.aria-invalid]="!!commentError()"
         (input)="onComment($event)"
       ></textarea>
       @if (commentError(); as message) {

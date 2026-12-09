@@ -2,7 +2,7 @@ import { Component, inject, input, output, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { BugService } from '../../../../core/bug.service';
-import { ApiError } from '../../../../core/models/api';
+import { apiErrorMessage } from '../../../../shared/utils/http';
 import { FormAlert} from '../../../../shared/components/form-alert/form-alert';
 
 @Component({
@@ -41,8 +41,7 @@ export class AbandonBugModal {
       },
       error: (e: HttpErrorResponse) => {
         this.saving.set(false);
-        const api = e.error as ApiError | null;
-        this.error.set(api?.message ?? 'Не удалось отказаться от бага');
+        this.error.set(apiErrorMessage(e, 'Не удалось отказаться от бага'));
       },
     });
   }
