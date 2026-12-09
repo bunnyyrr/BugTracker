@@ -10,13 +10,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Modal } from '../../../shared/modal/modal';
+import { Modal } from '../../../shared/components/modal/modal';
 import { MemberService } from '../../../core/member.service';
 import { Member } from '../../../core/models/member';
 import { User } from '../../../core/models/user';
 import { Role, ROLE_LABELS } from '../../../core/models/project';
 import { ApiError } from '../../../core/models/auth';
-import { getHue, getInitials } from '../../../shared/avatar';
+import { getHue, getInitials } from '../../../shared/utils/avatar';
 
 @Component({
   selector: 'app-add-member-modal',

@@ -1,7 +1,7 @@
 import { Component, inject, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Modal } from '../../../shared/modal/modal';
+import { Modal } from '../../../shared/components/modal/modal';
 import { ProjectService } from '../../../core/project.service';
 import { ApiError } from '../../../core/models/auth';
 

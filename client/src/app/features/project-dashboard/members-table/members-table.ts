@@ -3,12 +3,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { MemberService } from '../../../core/member.service';
 import { UserService } from '../../../core/user.service';
 import { Member } from '../../../core/models/member';
-import { RoleBadge } from '../../../shared/role-badge/role-badge';
-import { getHue, getInitials } from '../../../shared/avatar';
+import { RoleBadge } from '../../../shared/components/role-badge/role-badge';
+import { getHue, getInitials } from '../../../shared/utils/avatar';
 import { AddMemberModal } from '../add-member-modal/add-member-modal';
 import { ChangeRoleModal } from '../change-role-modal/change-role-modal';
-import { AlertModal } from '../../../shared/alert-modal/alert-modal';
-import { ConfirmModal } from '../../../shared/confirm-modal/confirm-modal';
+import { AlertModal } from '../../../shared/components/alert-modal/alert-modal';
+import { ConfirmModal } from '../../../shared/components/confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-members-table',

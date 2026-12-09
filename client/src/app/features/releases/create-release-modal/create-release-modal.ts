@@ -1,0 +1,87 @@
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Modal } from '../../../shared/components/modal/modal';
+import { ReleaseService } from '../../../core/release.service';
+import { Release } from '../../../core/models/release';
+import { ApiError } from '../../../core/models/auth';
+
+@Component({
+  selector: 'app-create-release-modal',
+  standalone: true,
+  imports: [Modal],
+  templateUrl: './create-release-modal.html',
+  styleUrl: './create-release-modal.scss',
+})
+export class CreateReleaseModal implements AfterViewInit {
+  private releaseService = inject(ReleaseService);
+
+  projectId = input.required<number>();
+  closed = output<void>();
+  created = output<Release>();
+
+  nameInput = viewChild<ElementRef<HTMLInputElement>>('nameInput');
+
+  name = signal('');
+  date = signal('');
+  saving = signal(false);
+  invalid = signal({ name: false, plannedDate: false });
+  error = signal<string | null>(null);
+
+  ngAfterViewInit(): void {
+    this.nameInput()?.nativeElement.focus();
+  }
+
+  onName(event: Event): void {
+    this.name.set((event.target as HTMLInputElement).value);
+    this.invalid.update((v) => ({ ...v, name: false }));
+    this.error.set(null);
+  }
+
+  onDate(event: Event): void {
+    this.date.set((event.target as HTMLInputElement).value);
+    this.invalid.update((v) => ({ ...v, plannedDate: false }));
+    this.error.set(null);
+  }
+
+  submit(event: Event): void {
+    event.preventDefault();
+
+    const name = this.name().trim();
+    const plannedDate = this.date();
+
+    const invalid = { name: !name, plannedDate: !plannedDate };
+    this.invalid.set(invalid);
+    if (invalid.name || invalid.plannedDate) {
+      this.error.set('Заполните все обязательные поля');
+      return;
+    }
+    this.error.set(null);
+
+    this.saving.set(true);
+    this.releaseService.createRelease(this.projectId(), { name, plannedDate }).subscribe({
+      next: (release) => {
+        this.saving.set(false);
+        this.created.emit(release);
+        this.closed.emit();
+      },
+      error: (e: HttpErrorResponse) => {
+        this.saving.set(false);
+        const api = e.error as ApiError | null;
+        this.invalid.set({
+          name: api?.field === 'name',
+          plannedDate: api?.field === 'plannedDate',
+        });
+        this.error.set(api?.message ?? 'Не удалось создать релиз');
+      },
+    });
+  }
+}

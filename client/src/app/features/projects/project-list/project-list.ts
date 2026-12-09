@@ -4,7 +4,7 @@ import { ProjectSummary } from '../../../core/models/project';
 import { ProjectCard } from '../project-card/project-card';
 import { ProjectCreateModal } from '../project-create-modal/project-create-modal';
 import { Router } from '@angular/router';
-import { EmptyState } from '../../../shared/empty-state/empty-state';
+import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 
 @Component({
   selector: 'app-project-list',

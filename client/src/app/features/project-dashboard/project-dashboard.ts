@@ -5,12 +5,12 @@ import { BugService } from '../../core/bug.service';
 import { BugFilter, BugCard as BugCardData } from '../../core/models/bug';
 import { ProjectService } from '../../core/project.service';
 import { Project } from '../../core/models/project';
-import { BugCard } from './bug-card/bug-card';
-import { ConfirmModal } from '../../shared/confirm-modal/confirm-modal';
-import { ProjectEditModal } from './project-edit-modal/project-edit-modal';
-import { EmptyState } from '../../shared/empty-state/empty-state';
+import { BugCard } from '../../shared/components/bug-card/bug-card';
+import { ConfirmModal } from '../../shared/components/confirm-modal/confirm-modal';
+import { ProjectEditModal } from '../projects/project-edit-modal/project-edit-modal';
+import { EmptyState } from '../../shared/components/empty-state/empty-state';
 import { MembersTable } from './members-table/members-table';
-import { ReleasesTable } from './releases-table/releases-table';
+import { ReleasesTable } from '../releases/releases-table/releases-table';
 
 interface EmptyView {
   icon: 'folder' | 'search';
