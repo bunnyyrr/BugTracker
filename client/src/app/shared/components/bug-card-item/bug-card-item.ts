@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { BugCard as BugCardData } from '../../../core/models/bug';
+import { BugCard } from '../../../core/models/bug';
 import { PriorityBadge } from '../priority-badge/priority-badge';
 import { StatusBadge } from '../status-badge/status-badge';
 import { getHue, getInitials } from '../../utils/avatar';
@@ -7,11 +7,11 @@ import { getHue, getInitials } from '../../utils/avatar';
 @Component({
   selector: 'app-bug-card',
   imports: [PriorityBadge, StatusBadge],
-  templateUrl: './bug-card.html',
-  styleUrl: './bug-card.scss',
+  templateUrl: './bug-card-item.html',
+  styleUrl: './bug-card-item.scss',
 })
-export class BugCard {
-  bug = input.required<BugCardData>();
+export class BugCardItem {
+  bug = input.required<BugCard>();
   selectable = input(false);
   selected = input(false);
   interactive = input(true);

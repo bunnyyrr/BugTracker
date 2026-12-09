@@ -6,7 +6,7 @@ import { ReleaseService } from '../../../core/release.service';
 import { ProjectService } from '../../../core/project.service';
 import { ReleaseDetails } from '../../../core/models/release';
 import { Project } from '../../../core/models/project';
-import { BugCard } from '../../../shared/components/bug-card/bug-card';
+import { BugCardItem } from '../../../shared/components/bug-card-item/bug-card-item';
 import { ReleaseStatusBadge } from '../../../shared/components/release-status-badge/release-status-badge';
 import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 import { ChangeDateModal } from './change-date-modal/change-date-modal';
@@ -21,7 +21,7 @@ import { PublishModal } from './publish-modal/publish-modal';
   imports: [
     DatePipe,
     RouterLink,
-    BugCard,
+    BugCardItem,
     ReleaseStatusBadge,
     EmptyState,
     ChangeDateModal,

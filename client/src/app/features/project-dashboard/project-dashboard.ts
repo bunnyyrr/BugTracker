@@ -2,10 +2,10 @@ import { Component, OnInit, OnDestroy, inject, signal, computed } from '@angular
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { Subscription, finalize } from 'rxjs';
 import { BugService } from '../../core/bug.service';
-import { BugFilter, BugCard as BugCardData } from '../../core/models/bug';
+import { BugFilter, BugCard } from '../../core/models/bug';
 import { ProjectService } from '../../core/project.service';
 import { Project } from '../../core/models/project';
-import { BugCard } from '../../shared/components/bug-card/bug-card';
+import { BugCardItem } from '../../shared/components/bug-card-item/bug-card-item';
 import { ConfirmModal } from '../../shared/components/confirm-modal/confirm-modal';
 import { ProjectEditModal } from '../projects/project-edit-modal/project-edit-modal';
 import { EmptyState } from '../../shared/components/empty-state/empty-state';
@@ -23,7 +23,7 @@ interface EmptyView {
   standalone: true,
   imports: [
     RouterLink,
-    BugCard,
+    BugCardItem,
     ConfirmModal,
     ProjectEditModal,
     EmptyState,
@@ -54,7 +54,7 @@ export class ProjectDashboard implements OnInit, OnDestroy {
     const role = this.project()?.myRole;
     return role === 'TEAM_LEAD' || role === 'TESTER';
   });
-  bugs = signal<BugCardData[]>([]);
+  bugs = signal<BugCard[]>([]);
   bugsLoading = signal(true);
   bugsError = signal<string | null>(null);
   page = signal(1);
