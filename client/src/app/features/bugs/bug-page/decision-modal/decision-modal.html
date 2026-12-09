@@ -50,16 +50,7 @@
       }
     </div>
 
-    @if (error()) {
-      <div class="alert" role="alert">
-        <svg class="alert-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="9" cy="9" r="7.5" />
-          <path d="M9 5v5" stroke-linecap="round" />
-          <circle cx="9" cy="12.5" r="0.6" fill="currentColor" />
-        </svg>
-        <span>{{ error() }}</span>
-      </div>
-    }
+    <app-form-alert [message]="error()" />
 
     <button class="btn-primary align-right" type="submit" [disabled]="saving()">
       Подтвердить

@@ -5,10 +5,11 @@ import { Modal } from '../../../shared/components/modal/modal';
 import { ProjectService } from '../../../core/project.service';
 import { Project } from '../../../core/models/project';
 import { ApiError } from '../../../core/models/api';
+import { FormAlert} from '../../../shared/components/form-alert/form-alert';
 
 @Component({
   selector: 'app-project-edit-modal',
-  imports: [ReactiveFormsModule, Modal],
+  imports: [ReactiveFormsModule, Modal, FormAlert],
   templateUrl: './project-edit-modal.html',
 })
 export class ProjectEditModal implements OnInit {

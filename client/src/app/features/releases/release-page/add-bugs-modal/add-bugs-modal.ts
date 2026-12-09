@@ -6,10 +6,11 @@ import { PriorityBadge } from '../../../../shared/components/priority-badge/prio
 import { ReleaseService } from '../../../../core/release.service';
 import { BugCard } from '../../../../core/models/bug';
 import { ApiError } from '../../../../core/models/api';
+import { FormAlert} from '../../../../shared/components/form-alert/form-alert';
 
 @Component({
   selector: 'app-add-bugs-modal',
-  imports: [Modal, EmptyState, PriorityBadge],
+  imports: [Modal, EmptyState, PriorityBadge, FormAlert],
   templateUrl: './add-bugs-modal.html',
   styleUrl: './add-bugs-modal.scss',
 })

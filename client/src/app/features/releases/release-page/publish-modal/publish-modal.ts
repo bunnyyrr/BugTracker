@@ -7,10 +7,11 @@ import { StatusBadge } from '../../../../shared/components/status-badge/status-b
 import { ReleaseService } from '../../../../core/release.service';
 import { PublishPreview } from '../../../../core/models/release';
 import { ApiError } from '../../../../core/models/api';
+import { FormAlert} from '../../../../shared/components/form-alert/form-alert';
 
 @Component({
   selector: 'app-publish-modal',
-  imports: [DatePipe, Modal, PriorityBadge, StatusBadge],
+  imports: [DatePipe, Modal, PriorityBadge, StatusBadge, FormAlert],
   templateUrl: './publish-modal.html',
   styleUrl: './publish-modal.scss',
 })

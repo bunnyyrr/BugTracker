@@ -17,10 +17,11 @@ import { User } from '../../../core/models/user';
 import { Role, ROLE_LABELS } from '../../../core/models/project';
 import { getHue, getInitials } from '../../../shared/utils/avatar';
 import { ApiError } from '../../../core/models/api';
+import { FormAlert} from '../../../shared/components/form-alert/form-alert';
 
 @Component({
   selector: 'app-add-member-modal',
-  imports: [Modal],
+  imports: [Modal, FormAlert],
   templateUrl: './add-member-modal.html',
   styleUrl: './add-member-modal.scss',
   host: { '(document:click)': 'onDocumentClick($event)' },

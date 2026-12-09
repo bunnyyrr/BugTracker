@@ -4,9 +4,10 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ApiError } from '../../../core/models/api';
+import { FormAlert } from '../../../shared/components/form-alert/form-alert';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, FormAlert],
   selector: 'app-login',
   styleUrl: '../auth.scss',
   templateUrl: './login.html',

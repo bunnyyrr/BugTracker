@@ -5,9 +5,10 @@ import { Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { AuthService } from '../../../core/auth.service';
 import { ApiError } from '../../../core/models/api';
+import { FormAlert} from '../../../shared/components/form-alert/form-alert';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, FormAlert],
   selector: 'app-register',
   styleUrl: '../auth.scss',
   templateUrl: './register.html',

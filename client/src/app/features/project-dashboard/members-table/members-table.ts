@@ -53,7 +53,7 @@ export class MembersTable implements OnInit {
           this.notice.set({
             title: 'Удалить участника нельзя',
             highlight: target.username,
-            text: '- единственный тимлид проекта. Сначала назначьте тимлидом другого участника.',
+            text: ' - единственный тимлид проекта. Сначала назначьте тимлидом другого участника.',
           });
         } else {
           this.notice.set({

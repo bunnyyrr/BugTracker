@@ -14,10 +14,11 @@ import { Modal } from '../../../../shared/components/modal/modal';
 import { ReleaseService } from '../../../../core/release.service';
 import { Release } from '../../../../core/models/release';
 import { ApiError } from '../../../../core/models/api';
+import { FormAlert} from '../../../../shared/components/form-alert/form-alert';
 
 @Component({
   selector: 'app-change-date-modal',
-  imports: [Modal],
+  imports: [Modal, FormAlert],
   templateUrl: './change-date-modal.html',
   styleUrl: './change-date-modal.scss',
 })

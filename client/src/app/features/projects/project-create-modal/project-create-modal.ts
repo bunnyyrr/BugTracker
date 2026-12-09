@@ -4,10 +4,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../shared/components/modal/modal';
 import { ProjectService } from '../../../core/project.service';
 import { ApiError } from '../../../core/models/api';
+import { FormAlert} from '../../../shared/components/form-alert/form-alert';
 
 @Component({
   selector: 'app-project-create-modal',
-  imports: [ReactiveFormsModule, Modal],
+  imports: [ReactiveFormsModule, Modal, FormAlert],
   templateUrl: './project-create-modal.html'
 })
 export class ProjectCreateModal {

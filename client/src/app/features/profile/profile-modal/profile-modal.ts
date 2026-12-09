@@ -4,10 +4,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../shared/components/modal/modal';
 import { UserService } from '../../../core/user.service';
 import { ApiError } from '../../../core/models/api';
+import { FormAlert} from '../../../shared/components/form-alert/form-alert';
 
 @Component({
   selector: 'app-profile-modal',
-  imports: [ReactiveFormsModule, Modal],
+  imports: [ReactiveFormsModule, Modal, FormAlert],
   templateUrl: './profile-modal.html',
   styleUrl: './profile-modal.scss',
 })

@@ -3,10 +3,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { BugService } from '../../../../core/bug.service';
 import { ApiError } from '../../../../core/models/api';
+import { FormAlert} from '../../../../shared/components/form-alert/form-alert';
 
 @Component({
   selector: 'app-abandon-bug-modal',
-  imports: [Modal],
+  imports: [Modal, FormAlert],
   templateUrl: './abandon-bug-modal.html',
   styleUrl: './abandon-bug-modal.scss',
 })

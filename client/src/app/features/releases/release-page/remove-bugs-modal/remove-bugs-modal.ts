@@ -6,10 +6,11 @@ import { StatusBadge } from '../../../../shared/components/status-badge/status-b
 import { ReleaseService } from '../../../../core/release.service';
 import { BugCard } from '../../../../core/models/bug';
 import { ApiError } from '../../../../core/models/api';
+import { FormAlert} from '../../../../shared/components/form-alert/form-alert';
 
 @Component({
   selector: 'app-remove-bugs-modal',
-  imports: [Modal, PriorityBadge, StatusBadge],
+  imports: [Modal, PriorityBadge, StatusBadge, FormAlert],
   templateUrl: './remove-bugs-modal.html',
   styleUrl: './remove-bugs-modal.scss',
 })

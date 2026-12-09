@@ -2,13 +2,14 @@ import { Component, inject, input, output, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { BugService } from '../../../../core/bug.service';
-import {ApiError} from '../../../../core/models/api';
+import { ApiError } from '../../../../core/models/api';
+import { FormAlert } from '../../../../shared/components/form-alert/form-alert';
 
 type Decision = 'close' | 'return';
 
 @Component({
   selector: 'app-decision-modal',
-  imports: [Modal],
+  imports: [Modal, FormAlert],
   templateUrl: './decision-modal.html',
   styleUrl: './decision-modal.scss',
 })

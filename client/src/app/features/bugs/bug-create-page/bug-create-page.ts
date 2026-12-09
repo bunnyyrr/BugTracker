@@ -6,6 +6,7 @@ import { ProjectService } from '../../../core/project.service';
 import { BugPriority, PRIORITY_LABELS } from '../../../core/models/bug';
 import { Project } from '../../../core/models/project';
 import { ApiError } from '../../../core/models/api';
+import { FormAlert} from '../../../shared/components/form-alert/form-alert';
 
 type Field =
   'title' | 'priority' | 'description' | 'stepsToReproduce' | 'expectedResult' | 'actualResult';
@@ -14,6 +15,7 @@ const REQUIRED: Field[] = ['title', 'priority', 'description', 'stepsToReproduce
 
 @Component({
   selector: 'app-bug-create-page',
+  imports: [FormAlert],
   templateUrl: './bug-create-page.html',
   styleUrl: './bug-create-page.scss',
   host: { '(document:click)': 'onDocumentClick($event)' },

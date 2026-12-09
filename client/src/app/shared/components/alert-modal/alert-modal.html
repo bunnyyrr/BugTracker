@@ -11,7 +11,7 @@
       @if (highlight()) {
         <b class="highlight">{{ highlight() }}</b>
       }
-      <span [innerHTML]="text()"></span>
+      <span>{{ text() }}</span>
     </p>
 
     <ng-content />
