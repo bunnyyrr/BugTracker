@@ -2,7 +2,6 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
-  computed,
   inject,
   input,
   output,
@@ -17,14 +16,14 @@ import { User } from '../../../core/models/user';
 import { Role, ROLE_LABELS } from '../../../core/models/project';
 import { ApiError } from '../../../core/models/api';
 import { FormAlert} from '../../../shared/components/form-alert/form-alert';
-import { UserAvatar} from '../../../shared/components/user-avatar/user-avatar';
+import { UserAvatar } from '../../../shared/components/user-avatar/user-avatar';
+import { UiSelect, UiSelectOption } from '../../../shared/components/ui-select/ui-select';
 
 @Component({
   selector: 'app-add-member-modal',
-  imports: [Modal, FormAlert, UserAvatar],
+  imports: [Modal, FormAlert, UserAvatar, UiSelect],
   templateUrl: './add-member-modal.html',
   styleUrl: './add-member-modal.scss',
-  host: { '(document:click)': 'onDocumentClick($event)' },
 })
 export class AddMemberModal implements AfterViewInit {
   private memberService = inject(MemberService);
@@ -34,18 +33,13 @@ export class AddMemberModal implements AfterViewInit {
   added = output<Member>();
 
   usernameInput = viewChild<ElementRef<HTMLInputElement>>('usernameInput');
-  selectBox = viewChild<ElementRef<HTMLElement>>('selectBox');
 
-  readonly roles: Role[] = ['TESTER', 'DEVELOPER', 'TEAM_LEAD'];
-  readonly labels = ROLE_LABELS;
+  readonly roleOptions: UiSelectOption<Role>[] = (
+    ['TESTER', 'DEVELOPER', 'TEAM_LEAD'] as const
+  ).map((value) => ({ value, label: ROLE_LABELS[value] }));
 
   username = signal('');
   role = signal<Role | null>(null);
-  open = signal(false);
-  roleLabel = computed(() => {
-    const role = this.role();
-    return role ? ROLE_LABELS[role] : null;
-  });
 
   candidate = signal<User | null>(null);
   finding = signal(false);
@@ -63,21 +57,9 @@ export class AddMemberModal implements AfterViewInit {
     this.clearError();
   }
 
-  toggle(): void {
-    this.open.update((v) => !v);
-  }
-
-  pick(value: Role): void {
-    this.role.set(value);
-    this.open.set(false);
+  onRolePicked(role: Role): void {
+    this.role.set(role);
     this.clearError();
-  }
-
-  onDocumentClick(event: MouseEvent): void {
-    const box = this.selectBox()?.nativeElement;
-    if (this.open() && box && !box.contains(event.target as Node)) {
-      this.open.set(false);
-    }
   }
 
   clearError(): void {

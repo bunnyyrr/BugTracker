@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { BugService } from '../../../core/bug.service';
@@ -7,6 +7,7 @@ import { BugPriority, PRIORITY_LABELS } from '../../../core/models/bug';
 import { Project } from '../../../core/models/project';
 import { ApiError } from '../../../core/models/api';
 import { FormAlert} from '../../../shared/components/form-alert/form-alert';
+import { UiSelect } from '../../../shared/components/ui-select/ui-select';
 
 type Field =
   'title' | 'priority' | 'description' | 'stepsToReproduce' | 'expectedResult' | 'actualResult';
@@ -15,10 +16,9 @@ const REQUIRED: Field[] = ['title', 'priority', 'description', 'stepsToReproduce
 
 @Component({
   selector: 'app-bug-create-page',
-  imports: [FormAlert],
+  imports: [FormAlert, UiSelect],
   templateUrl: './bug-create-page.html',
   styleUrl: './bug-create-page.scss',
-  host: { '(document:click)': 'onDocumentClick($event)' },
 })
 export class BugCreatePage implements OnInit {
   private route = inject(ActivatedRoute);
@@ -32,9 +32,6 @@ export class BugCreatePage implements OnInit {
     value,
     label: PRIORITY_LABELS[value],
   }));
-
-  selectBox = viewChild<ElementRef<HTMLElement>>('selectBox');
-  open = signal(false);
 
   project = signal<Project | null>(null);
   loading = signal(true);
@@ -54,9 +51,11 @@ export class BugCreatePage implements OnInit {
   saving = signal(false);
   error = signal<string | null>(null);
 
-  readonly selectedPriority = computed(
-    () => this.priorities.find((p) => p.value === this.form().priority) ?? null,
-  );
+  pickPriority(value: BugPriority): void {
+    this.form.update((f) => ({ ...f, priority: value }));
+    this.invalid.update((i) => ({ ...i, priority: false }));
+    this.error.set(null);
+  }
 
   ngOnInit(): void {
     this.projectService.getProject(this.projectId).subscribe({
@@ -76,24 +75,6 @@ export class BugCreatePage implements OnInit {
     this.form.update((f) => ({ ...f, [field]: value }));
     this.invalid.update((i) => ({ ...i, [field]: false }));
     this.error.set(null);
-  }
-
-  toggle(): void {
-    this.open.update((v) => !v);
-  }
-
-  pickPriority(value: BugPriority): void {
-    this.form.update((f) => ({ ...f, priority: value }));
-    this.invalid.update((i) => ({ ...i, priority: false }));
-    this.error.set(null);
-    this.open.set(false);
-  }
-
-  onDocumentClick(event: MouseEvent): void {
-    const box = this.selectBox()?.nativeElement;
-    if (this.open() && box && !box.contains(event.target as Node)) {
-      this.open.set(false);
-    }
   }
 
   onFiles(event: Event): void {

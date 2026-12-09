@@ -23,50 +23,15 @@
 
       <div class="field">
         <label id="priority-label">Приоритет <span class="star" aria-hidden="true">*</span></label>
-        <div class="select" #selectBox (keydown.escape)="open.set(false)">
-          <button
-            type="button"
-            class="select-trigger"
-            [class.open]="open()"
-            [class.invalid]="invalid().priority"
-            aria-haspopup="listbox"
-            aria-labelledby="priority-label"
-            [attr.aria-expanded]="open()"
-            (click)="toggle()"
-          >
-            <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 20v-4M10 20v-8M15 20V8M20 20V4" />
-            </svg>
-            <span class="select-value" [class.placeholder]="!selectedPriority()">
-              {{ selectedPriority()?.label ?? 'Выберите приоритет' }}
-            </span>
-            <svg class="select-chevron" [class.flip]="open()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 9l6 6 6-6" />
-            </svg>
-          </button>
-
-          @if (open()) {
-            <div class="select-list" role="listbox" aria-labelledby="priority-label">
-              @for (item of priorities; track item.value) {
-                <button
-                  type="button"
-                  class="select-option"
-                  role="option"
-                  [class.selected]="form().priority === item.value"
-                  [attr.aria-selected]="form().priority === item.value"
-                  (click)="pickPriority(item.value)"
-                >
-                  <span>{{ item.label }}</span>
-                  @if (form().priority === item.value) {
-                    <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M5 12l5 5L20 7" />
-                    </svg>
-                  }
-                </button>
-              }
-            </div>
-          }
-        </div>
+        <app-ui-select
+          [options]="priorities"
+          [value]="form().priority"
+          placeholder="Выберите приоритет"
+          icon="bars"
+          ariaLabel="Приоритет"
+          [invalid]="invalid().priority ?? false"
+          (valueChange)="pickPriority($any($event))"
+        />
       </div>
 
       <div class="field">
