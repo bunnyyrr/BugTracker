@@ -3,6 +3,38 @@
   <p class="message">{{ message }}</p>
 } @else if (bug(); as b) {
   <section class="page">
+    @if (abandonOpen()) {
+      <app-abandon-bug-modal
+        [bugId]="b.id"
+        (closed)="abandonOpen.set(false)"
+        (abandoned)="reload()"
+      />
+    }
+    @if (deleteOpen()) {
+      <app-confirm-modal
+        icon="trash"
+        [title]="'Удалить баг #' + b.id + '?'"
+        text="Баг будет удалён вместе с комментариями, вложениями и историей. Это действие нельзя отменить"
+        confirmText="Удалить"
+        [pending]="deleting()"
+        (confirmed)="confirmDelete()"
+        (canceled)="closeDelete()"
+      />
+    }
+    @if (submitOpen()) {
+      <app-submit-review-modal
+        [bugId]="b.id"
+        (closed)="submitOpen.set(false)"
+        (submitted)="reload()"
+      />
+    }
+    @if (decideOpen()) {
+      <app-decision-modal
+        [bugId]="b.id"
+        (closed)="decideOpen.set(false)"
+        (decided)="reload()"
+      />
+    }
     <div class="breadcrumbs">
       <a class="crumb-link" [routerLink]="['/projects', b.projectId]" [queryParams]="{ tab: 'bugs' }">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="crumb-icon" aria-hidden="true">
@@ -303,29 +335,29 @@
         @if (actions(); as a) {
           <div class="side-actions">
             @if (a.take) {
-              <button class="btn-primary action-btn" type="button">
+              <button class="btn-primary action-btn" type="button" [disabled]="taking()" (click)="takeInWork()">
                 <ng-container [ngTemplateOutlet]="rocket" />
                 Взять в работу
               </button>
             }
 
             @if (a.submit) {
-              <button class="btn-primary action-btn" type="button">
+              <button class="btn-primary action-btn" type="button" (click)="submitOpen.set(true)">
                 <ng-container [ngTemplateOutlet]="rocket" />
                 Передать на проверку
               </button>
             }
 
             @if (a.decide) {
-              <button class="btn-primary action-btn" type="button">Принять решение</button>
+              <button class="btn-primary action-btn" type="button" (click)="decideOpen.set(true)">Принять решение</button>
             }
 
             @if (a.abandon) {
-              <button class="btn-secondary action-btn" type="button">Отказаться от бага</button>
+              <button class="btn-secondary action-btn" type="button" (click)="abandonOpen.set(true)">Отказаться от бага</button>
             }
 
             @if (a.remove) {
-              <button class="btn-danger-outline action-btn" type="button">
+              <button class="btn-danger-outline action-btn" type="button" (click)="deleteOpen.set(true)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 6h18" />
                   <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />

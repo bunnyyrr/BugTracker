@@ -9,8 +9,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { forkJoin, switchMap } from 'rxjs';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { finalize, forkJoin, switchMap } from 'rxjs';
 import { BugService } from '../../core/bug.service';
 import { ProjectService } from '../../core/project.service';
 import { UserService } from '../../core/user.service';
@@ -25,7 +25,11 @@ import { Project } from '../../core/models/project';
 import { User } from '../../core/models/user';
 import { PriorityBadge } from '../../shared/priority-badge/priority-badge';
 import { StatusBadge } from '../../shared/status-badge/status-badge';
+import { ConfirmModal } from '../../shared/confirm-modal/confirm-modal';
 import { getHue, getInitials } from '../../shared/avatar';
+import { AbandonBugModal } from './abandon-bug-modal/abandon-bug-modal';
+import { SubmitReviewModal } from './submit-review-modal/submit-review-modal';
+import { DecisionModal } from './decision-modal/decision-modal';
 
 const EVENT_LABELS: Record<BugHistoryEvent, { other: string; self: string }> = {
   CREATED: { other: 'создал баг', self: 'создали баг' },
@@ -47,13 +51,24 @@ const LINK_LABELS: Record<BugLinkType, string> = {
 };
 
 @Component({
-  imports: [DatePipe, NgTemplateOutlet, RouterLink, PriorityBadge, StatusBadge],
+  imports: [
+    DatePipe,
+    NgTemplateOutlet,
+    RouterLink,
+    PriorityBadge,
+    StatusBadge,
+    ConfirmModal,
+    AbandonBugModal,
+    SubmitReviewModal,
+    DecisionModal,
+  ],
   selector: 'app-bug-page',
   styleUrl: './bug-page.scss',
   templateUrl: './bug-page.html',
 })
 export class BugPage implements OnInit {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private bugService = inject(BugService);
   private projectService = inject(ProjectService);
   private userService = inject(UserService);
@@ -66,6 +81,12 @@ export class BugPage implements OnInit {
   loading = signal(true);
   error = signal<string | null>(null);
   actionError = signal<string | null>(null);
+  abandonOpen = signal(false);
+  deleteOpen = signal(false);
+  deleting = signal(false);
+  submitOpen = signal(false);
+  decideOpen = signal(false);
+  taking = signal(false);
 
   readonly hue = getHue;
   readonly initials = getInitials;
@@ -138,6 +159,40 @@ export class BugPage implements OnInit {
           this.loading.set(false);
         },
       });
+  }
+
+  reload(): void {
+    this.bugService.getBug(this.bugId).subscribe({
+      next: (bug) => this.bug.set(bug),
+      error: (e) => this.actionError.set(e.error?.message ?? 'Не удалось обновить баг'),
+    });
+  }
+
+  confirmDelete(): void {
+    const bug = this.bug();
+    if (!bug || this.deleting()) return;
+
+    this.deleting.set(true);
+    this.actionError.set(null);
+
+    this.bugService
+      .deleteBug(this.bugId)
+      .pipe(finalize(() => this.deleting.set(false)))
+      .subscribe({
+        next: () => {
+          this.deleteOpen.set(false);
+          this.router.navigate(['/projects', bug.projectId]);
+        },
+        error: (e) => {
+          this.deleteOpen.set(false);
+          this.actionError.set(e.error?.message ?? 'Не удалось удалить баг');
+        },
+      });
+  }
+
+  closeDelete(): void {
+    if (this.deleting()) return;
+    this.deleteOpen.set(false);
   }
 
   download(attachment: Attachment): void {
@@ -225,6 +280,24 @@ export class BugPage implements OnInit {
         error: (e) => {
           this.sending.set(false);
           this.actionError.set(e.error?.message ?? 'Не удалось отправить комментарий');
+        },
+      });
+  }
+
+  takeInWork(): void {
+    if (this.taking()) return;
+
+    this.taking.set(true);
+    this.actionError.set(null);
+
+    this.bugService
+      .takeInWork(this.bugId)
+      .pipe(finalize(() => this.taking.set(false)))
+      .subscribe({
+        next: () => this.reload(),
+        error: (e) => {
+          this.actionError.set(e.error?.message ?? 'Не удалось взять баг в работу');
+          if (e.status === 409) this.reload();
         },
       });
   }

@@ -1,0 +1,77 @@
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 12rem;
+  overflow-y: auto;
+  border: 1px solid var(--card-border);
+  border-radius: 0.625rem;
+  background: linear-gradient(180deg, var(--card-bg-white-top), var(--card-bg-white-bottom));
+
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 0.5rem;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--card-border);
+    border-radius: 1rem;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.125rem 1.5rem;
+
+  & + & {
+    border-top: 1px solid var(--card-border);
+  }
+}
+
+.link-icon {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--text-muted);
+}
+
+.link-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.0625rem;
+  color: var(--white);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.link-remove {
+  flex-shrink: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  color: var(--text-muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--white);
+  }
+}
