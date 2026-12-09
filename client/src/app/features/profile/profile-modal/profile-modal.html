@@ -1,17 +1,17 @@
 <app-modal title="Профиль" (closed)="closed.emit()">
-  <form class="modal-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <form class="modal-form" (submit)="submit($event)" novalidate>
 
     <div class="field">
       <label for="username">Имя пользователя <span class="star" aria-hidden="true">*</span></label>
       <input
         id="username"
         type="text"
-        formControlName="username"
+        [value]="username()"
+        (input)="onUsernameInput($event)"
         required
         [disabled]="loading()"
         [class.invalid]="isInvalid('username')"
         [attr.aria-invalid]="isInvalid('username')"
-        (input)="clearErrors()"
       />
     </div>
 
@@ -20,12 +20,12 @@
       <input
         id="email"
         type="email"
-        formControlName="email"
+        [value]="email()"
+        (input)="onEmailInput($event)"
         required
         [disabled]="loading()"
         [class.invalid]="isInvalid('email')"
         [attr.aria-invalid]="isInvalid('email')"
-        (input)="clearErrors()"
       />
     </div>
 
@@ -34,22 +34,14 @@
       <input
         id="newPassword"
         type="password"
-        formControlName="newPassword"
+        [value]="newPassword()"
+        (input)="onNewPasswordInput($event)"
         placeholder="Оставьте пустым, чтобы не менять"
         [disabled]="loading()"
       />
     </div>
 
-    @if (error()) {
-      <div class="alert" role="alert">
-        <svg class="alert-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="9" cy="9" r="7.5" />
-          <path d="M9 5v5" stroke-linecap="round" />
-          <circle cx="9" cy="12.5" r="0.6" fill="currentColor" />
-        </svg>
-        <span>{{ error() }}</span>
-      </div>
-    }
+    <app-form-alert [message]="error()" />
 
     <div class="footer-actions">
       <button type="button" class="btn-delete-text" (click)="openDeleteConfirm()" [disabled]="loading()">

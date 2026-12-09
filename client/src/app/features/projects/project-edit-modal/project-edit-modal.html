@@ -1,0 +1,33 @@
+<app-modal title="Редактирование проекта" (closed)="onClosed()">
+  <form class="modal-form" (submit)="submit($event)" novalidate>
+    <div class="field">
+      <label for="edit-project-name">Название <span class="star" aria-hidden="true">*</span></label>
+      <input
+        id="edit-project-name"
+        type="text"
+        placeholder="Название проекта"
+        autocomplete="off"
+        [value]="name()"
+        (input)="onNameInput($event)"
+        required
+        [class.invalid]="isInvalid()"
+        [attr.aria-invalid]="isInvalid()"
+      />
+    </div>
+
+    <div class="field">
+      <label for="edit-project-description">Описание</label>
+      <textarea
+        id="edit-project-description"
+        rows="3"
+        placeholder="Необязательно"
+        [value]="description()"
+        (input)="onDescriptionInput($event)"
+      ></textarea>
+    </div>
+
+    <app-form-alert [message]="error()" />
+
+    <button class="btn-primary align-right" type="submit" [disabled]="saving()">Сохранить</button>
+  </form>
+</app-modal>

@@ -23,69 +23,25 @@
 
     @if (candidate(); as user) {
       <div class="candidate" aria-live="polite">
-        <span class="avatar" [style.--hue]="hue(user.username)" aria-hidden="true">{{ initials(user.username) }}</span>
+        <app-user-avatar [username]="user.username" />
         <span class="candidate-name">{{ user.username }}</span>
       </div>
     }
 
     <div class="field">
       <label id="role-label">Роль в проекте <span class="star" aria-hidden="true">*</span></label>
-      <div class="select" #selectBox (keydown.escape)="open.set(false)">
-        <button
-          type="button"
-          class="select-trigger"
-          [class.open]="open()"
-          [class.invalid]="errorField() === 'role'"
-          aria-haspopup="listbox"
-          aria-labelledby="role-label"
-          [attr.aria-expanded]="open()"
-          (click)="toggle()"
-        >
-          <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="7" r="3.5" />
-            <path d="M3 20c0-3.5 2.7-6 6-6" />
-            <path d="M16 8l-3 3 3 3" />
-          </svg>
-          <span class="select-value" [class.placeholder]="!role()">{{ roleLabel() ?? 'Выберите роль' }}</span>
-          <svg class="select-chevron" [class.flip]="open()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </button>
-
-        @if (open()) {
-          <div class="select-list" role="listbox" aria-labelledby="role-label">
-            @for (r of roles; track r) {
-              <button
-                type="button"
-                class="select-option"
-                role="option"
-                [class.selected]="role() === r"
-                [attr.aria-selected]="role() === r"
-                (click)="pick(r)"
-              >
-                <span>{{ labels[r] }}</span>
-                @if (role() === r) {
-                  <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12l5 5L20 7" />
-                  </svg>
-                }
-              </button>
-            }
-          </div>
-        }
-      </div>
+      <app-ui-select
+        [options]="roleOptions"
+        [value]="role()"
+        placeholder="Выберите роль"
+        icon="user"
+        ariaLabel="Роль в проекте"
+        [invalid]="errorField() === 'role'"
+        (valueChange)="onRolePicked($event)"
+      />
     </div>
 
-    @if (error()) {
-      <div class="alert" role="alert">
-        <svg class="alert-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="9" cy="9" r="7.5" />
-          <path d="M9 5v5" stroke-linecap="round" />
-          <circle cx="9" cy="12.5" r="0.6" fill="currentColor" />
-        </svg>
-        <span>{{ error() }}</span>
-      </div>
-    }
+    <app-form-alert [message]="error()" />
 
     <button class="btn-primary align-right" type="submit" [disabled]="!candidate() || saving()">
       Добавить

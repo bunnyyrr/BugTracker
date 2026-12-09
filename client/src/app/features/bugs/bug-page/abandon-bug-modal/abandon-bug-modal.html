@@ -1,0 +1,15 @@
+<app-modal title="Отказаться от бага" [subtitle]="'#' + bugId()" (closed)="close()">
+  <form class="modal-form" (submit)="submit($event)" novalidate>
+
+    <p class="text">
+      Багу будет присвоен статус «Новый», он будет доступен для взятия в работу другим
+      разработчикам. Вы перестанете быть ответственным. История сохранится.
+    </p>
+
+    <app-form-alert [message]="error()" />
+
+    <button class="btn-primary align-right" type="submit" [disabled]="saving()">
+      Отказаться
+    </button>
+  </form>
+</app-modal>

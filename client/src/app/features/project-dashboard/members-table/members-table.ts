@@ -3,17 +3,16 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { MemberService } from '../../../core/member.service';
 import { UserService } from '../../../core/user.service';
 import { Member } from '../../../core/models/member';
-import { RoleBadge } from '../../../shared/role-badge/role-badge';
-import { getHue, getInitials } from '../../../shared/avatar';
+import { RoleBadge } from '../../../shared/components/role-badge/role-badge';
+import { UserAvatar} from '../../../shared/components/user-avatar/user-avatar';
 import { AddMemberModal } from '../add-member-modal/add-member-modal';
 import { ChangeRoleModal } from '../change-role-modal/change-role-modal';
-import { AlertModal } from '../../../shared/alert-modal/alert-modal';
-import { ConfirmModal } from '../../../shared/confirm-modal/confirm-modal';
+import { AlertModal } from '../../../shared/components/alert-modal/alert-modal';
+import { ConfirmModal } from '../../../shared/components/confirm-modal/confirm-modal';
 
 @Component({
   selector: 'app-members-table',
-  standalone: true,
-  imports: [RoleBadge, AddMemberModal, ChangeRoleModal, AlertModal, ConfirmModal],
+  imports: [RoleBadge, AddMemberModal, ChangeRoleModal, AlertModal, ConfirmModal, UserAvatar],
   templateUrl: './members-table.html',
   styleUrl: './members-table.scss',
 })
@@ -54,7 +53,7 @@ export class MembersTable implements OnInit {
           this.notice.set({
             title: 'Удалить участника нельзя',
             highlight: target.username,
-            text: '- единственный тимлид проекта. Сначала назначьте тимлидом другого участника.',
+            text: ' - единственный тимлид проекта. Сначала назначьте тимлидом другого участника.',
           });
         } else {
           this.notice.set({
@@ -91,7 +90,4 @@ export class MembersTable implements OnInit {
       error: () => {},
     });
   }
-
-  readonly initials = getInitials;
-  readonly hue = getHue;
 }

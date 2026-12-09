@@ -23,7 +23,7 @@
           <tr>
             <td class="name-cell">
               <div class="user">
-                <span class="avatar" [style.--hue]="hue(m.username)" aria-hidden="true">{{ initials(m.username) }}</span>
+                <app-user-avatar [username]="m.username" size="md" />
                 <div class="user-info">
                   <div class="user-line">
                     <span class="username">{{ m.username }}</span>
