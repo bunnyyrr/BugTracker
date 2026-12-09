@@ -1,0 +1,55 @@
+@use 'scrollbar' as *;
+
+@mixin picker-list($max-height: min(24rem, 50vh)) {
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--btn-secondary-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 0.75rem;
+    max-height: $max-height;
+    @include scrollbar;
+  }
+}
+
+@mixin picker-cell {
+  .id {
+    flex-shrink: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .title {
+    flex: 1 1 8rem;
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.375rem;
+    font-weight: 700;
+    color: var(--white);
+    overflow-wrap: anywhere;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@mixin picker-row {
+  .item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 2px solid var(--card-border);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  @include picker-cell;
+}

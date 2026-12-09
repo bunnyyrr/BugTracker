@@ -9,7 +9,7 @@
       </svg>
     </div>
 
-    <h2 class="title">Выпустить релиз {{ releaseName() }}?</h2>
+    <h2 class="modal-title">Выпустить релиз {{ releaseName() }}?</h2>
 
     @if (loadError(); as message) {
       <p class="text">{{ message }}</p>
@@ -39,7 +39,7 @@
           @for (bug of p.unclosedBugs; track bug.id) {
             <li class="item">
               <span class="id">#{{ bug.id }}</span>
-              <span class="bug-title">{{ bug.title }}</span>
+              <span class="title">{{ bug.title }}</span>
               <span class="badges">
                 <app-priority-badge [priority]="bug.priority" />
                 <app-status-badge [status]="bug.status" />

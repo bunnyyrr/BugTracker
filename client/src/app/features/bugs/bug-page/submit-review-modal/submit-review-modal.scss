@@ -1,3 +1,5 @@
+@use '../../../../shared/styles/scrollbar' as *;
+
 .link-row {
   display: flex;
   align-items: center;
@@ -14,24 +16,11 @@
   margin: 0;
   padding: 0;
   max-height: 12rem;
-  overflow-y: auto;
   border: 1px solid var(--card-border);
   border-radius: 0.625rem;
   background: linear-gradient(180deg, var(--card-bg-white-top), var(--card-bg-white-bottom));
 
-  &::-webkit-scrollbar {
-    width: 0.5rem;
-  }
-  &::-webkit-scrollbar-track {
-    background: transparent;
-    margin-block: 0.5rem;
-  }
-  &::-webkit-scrollbar-thumb {
-    background-color: var(--card-border);
-    border-radius: 1rem;
-    border: 2px solid transparent;
-    background-clip: padding-box;
-  }
+  @include scrollbar;
 }
 
 .link-item {

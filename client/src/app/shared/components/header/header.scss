@@ -1,3 +1,5 @@
+@use '../../styles/scrollbar' as *;
+
 :host {
   display: block;
 }
@@ -77,24 +79,7 @@ svg {
   margin-top: 0.5rem;
 
   max-height: 12.2rem;
-  overflow-y: auto;
-
-  &::-webkit-scrollbar {
-    width: 0.5rem;
-  }
-  &::-webkit-scrollbar-track {
-    background: transparent;
-    margin-block: 0.5rem;
-  }
-  &::-webkit-scrollbar-thumb {
-    background-color: var(--card-border);
-    border-radius: 1rem;
-    border: 2px solid transparent;
-    background-clip: padding-box;
-  }
-  &::-webkit-scrollbar-thumb:hover {
-    background-color: var(--text-muted);
-  }
+  @include scrollbar;
 }
 
 .blocked-project-item {

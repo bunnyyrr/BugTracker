@@ -1,3 +1,7 @@
+@use '../../../../shared/styles/controls' as *;
+
+@include radio;
+
 .options {
   overflow: hidden;
   border: 1px solid var(--card-border);
@@ -37,41 +41,6 @@
 
 .option.back .option-name {
   color: var(--deadline);
-}
-
-.radio {
-  appearance: none;
-  position: relative;
-  flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin: 0;
-  border: 2px solid var(--button-from);
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--button-from), var(--button-to));
-    transform: translate(-50%, -50%) scale(0);
-    transition: transform 0.15s ease;
-  }
-
-  &:checked::before {
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
 }
 
 .field-error {

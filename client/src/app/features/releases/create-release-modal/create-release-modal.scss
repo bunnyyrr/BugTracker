@@ -1,7 +1,2 @@
-input.empty[type='date'] {
-  color: var(--placeholder);
-}
-
-input[type='date']::-webkit-calendar-picker-indicator {
-  cursor: pointer;
-}
+@use '../../../shared/styles/controls' as *;
+@include date-input;
