@@ -74,6 +74,7 @@ tbody td {
   background: var(--btn-secondary-bg);
   border: 1px solid var(--card-border);
   border-radius: 999px;
+  flex-shrink: 0;
 }
 
 .row-actions {
@@ -110,10 +111,6 @@ tbody td {
   align-items: center;
   gap: 0.75rem;
   min-width: 0;
-}
-
-.me {
-  flex-shrink: 0;
 }
 
 .role-inline {
