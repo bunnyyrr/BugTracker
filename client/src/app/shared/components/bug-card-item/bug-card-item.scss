@@ -105,19 +105,6 @@
   min-width: 0;
 }
 
-.avatar {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  flex-shrink: 0;
-  border-radius: 50%;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: var(--white);
-  background: hsl(var(--avatar-hue, 260), 55%, 45%);
-}
-
 .username {
   font-size: 0.9375rem;
   color: var(--text-muted);

@@ -4,7 +4,7 @@ import { MemberService } from '../../../core/member.service';
 import { UserService } from '../../../core/user.service';
 import { Member } from '../../../core/models/member';
 import { RoleBadge } from '../../../shared/components/role-badge/role-badge';
-import { getHue, getInitials } from '../../../shared/utils/avatar';
+import { UserAvatar} from '../../../shared/components/user-avatar/user-avatar';
 import { AddMemberModal } from '../add-member-modal/add-member-modal';
 import { ChangeRoleModal } from '../change-role-modal/change-role-modal';
 import { AlertModal } from '../../../shared/components/alert-modal/alert-modal';
@@ -12,7 +12,7 @@ import { ConfirmModal } from '../../../shared/components/confirm-modal/confirm-m
 
 @Component({
   selector: 'app-members-table',
-  imports: [RoleBadge, AddMemberModal, ChangeRoleModal, AlertModal, ConfirmModal],
+  imports: [RoleBadge, AddMemberModal, ChangeRoleModal, AlertModal, ConfirmModal, UserAvatar],
   templateUrl: './members-table.html',
   styleUrl: './members-table.scss',
 })
@@ -90,7 +90,4 @@ export class MembersTable implements OnInit {
       error: () => {},
     });
   }
-
-  readonly initials = getInitials;
-  readonly hue = getHue;
 }

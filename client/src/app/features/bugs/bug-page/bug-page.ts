@@ -26,10 +26,10 @@ import { User } from '../../../core/models/user';
 import { PriorityBadge } from '../../../shared/components/priority-badge/priority-badge';
 import { StatusBadge } from '../../../shared/components/status-badge/status-badge';
 import { ConfirmModal } from '../../../shared/components/confirm-modal/confirm-modal';
-import { getHue, getInitials } from '../../../shared/utils/avatar';
 import { AbandonBugModal } from './abandon-bug-modal/abandon-bug-modal';
 import { SubmitReviewModal } from './submit-review-modal/submit-review-modal';
 import { DecisionModal } from './decision-modal/decision-modal';
+import { UserAvatar } from '../../../shared/components/user-avatar/user-avatar';
 
 const EVENT_LABELS: Record<BugHistoryEvent, { other: string; self: string }> = {
   CREATED: { other: 'создал баг', self: 'создали баг' },
@@ -61,6 +61,7 @@ const LINK_LABELS: Record<BugLinkType, string> = {
     AbandonBugModal,
     SubmitReviewModal,
     DecisionModal,
+    UserAvatar
   ],
   selector: 'app-bug-page',
   styleUrl: './bug-page.scss',
@@ -88,8 +89,6 @@ export class BugPage implements OnInit {
   decideOpen = signal(false);
   taking = signal(false);
 
-  readonly hue = getHue;
-  readonly initials = getInitials;
   readonly linkLabels = LINK_LABELS;
   readonly isSystem = (item: BugHistoryItem) => item.event === 'ASSIGNEE_RELEASED';
 

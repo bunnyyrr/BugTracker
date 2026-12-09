@@ -2,11 +2,11 @@ import { Component, computed, input, output } from '@angular/core';
 import { BugCard } from '../../../core/models/bug';
 import { PriorityBadge } from '../priority-badge/priority-badge';
 import { StatusBadge } from '../status-badge/status-badge';
-import { getHue, getInitials } from '../../utils/avatar';
+import { UserAvatar} from '../user-avatar/user-avatar';
 
 @Component({
   selector: 'app-bug-card',
-  imports: [PriorityBadge, StatusBadge],
+  imports: [PriorityBadge, StatusBadge, UserAvatar],
   templateUrl: './bug-card-item.html',
   styleUrl: './bug-card-item.scss',
 })
@@ -18,9 +18,6 @@ export class BugCardItem {
   cardClick = output<void>();
 
   readonly hasFooter = computed(() => !!this.bug().assignee || !!this.bug().deadline);
-
-  readonly assigneeInitials = computed(() => getInitials(this.bug().assignee?.username ?? ''));
-  readonly assigneeHue = computed(() => getHue(this.bug().assignee?.username ?? ''));
 
   readonly formattedDeadline = computed(() => {
     const deadline = this.bug().deadline;

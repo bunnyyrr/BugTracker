@@ -15,13 +15,13 @@ import { MemberService } from '../../../core/member.service';
 import { Member } from '../../../core/models/member';
 import { User } from '../../../core/models/user';
 import { Role, ROLE_LABELS } from '../../../core/models/project';
-import { getHue, getInitials } from '../../../shared/utils/avatar';
 import { ApiError } from '../../../core/models/api';
 import { FormAlert} from '../../../shared/components/form-alert/form-alert';
+import { UserAvatar} from '../../../shared/components/user-avatar/user-avatar';
 
 @Component({
   selector: 'app-add-member-modal',
-  imports: [Modal, FormAlert],
+  imports: [Modal, FormAlert, UserAvatar],
   templateUrl: './add-member-modal.html',
   styleUrl: './add-member-modal.scss',
   host: { '(document:click)': 'onDocumentClick($event)' },
@@ -52,9 +52,6 @@ export class AddMemberModal implements AfterViewInit {
   saving = signal(false);
   error = signal<string | null>(null);
   errorField = signal<'username' | 'role' | null>(null);
-
-  readonly initials = getInitials;
-  readonly hue = getHue;
 
   ngAfterViewInit(): void {
     this.usernameInput()?.nativeElement.focus();

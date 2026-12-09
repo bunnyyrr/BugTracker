@@ -213,9 +213,7 @@
               <ul class="scroll comments-list" #commentsList>
                 @for (c of b.comments; track c.id) {
                   <li class="comment">
-                    <span class="avatar avatar-lg" [style.--avatar-hue]="hue(c.author.username)">
-                      {{ initials(c.author.username) }}
-                    </span>
+                    <app-user-avatar [username]="c.author.username" size="lg" />
                     <div class="comment-body">
                       <div class="comment-head">
                         <span class="comment-author">{{ c.author.username }}</span>
@@ -295,7 +293,7 @@
           <div class="row">
             <span class="label">Автор</span>
             <span class="user">
-              <span class="avatar" [style.--avatar-hue]="hue(b.author.username)">{{ initials(b.author.username) }}</span>
+              <app-user-avatar [username]="b.author.username" />
               <span class="username">{{ name(b.author) }}</span>
             </span>
           </div>
@@ -303,7 +301,7 @@
             <span class="label">Ответственный</span>
             @if (b.assignee; as assignee) {
               <span class="user">
-                <span class="avatar" [style.--avatar-hue]="hue(assignee.username)">{{ initials(assignee.username) }}</span>
+                <app-user-avatar [username]="assignee.username" />
                 <span class="username">{{ name(assignee) }}</span>
               </span>
             } @else {

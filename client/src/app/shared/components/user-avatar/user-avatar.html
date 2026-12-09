@@ -1,0 +1,7 @@
+<span
+  class="avatar"
+  [class.avatar-md]="size() === 'md'"
+  [class.avatar-lg]="size() === 'lg'"
+  [style.--avatar-hue]="hue()"
+  aria-hidden="true"
+>{{ initials() }}</span>

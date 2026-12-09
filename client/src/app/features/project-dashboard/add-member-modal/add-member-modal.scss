@@ -27,19 +27,6 @@
   background: linear-gradient(180deg, var(--card-bg-white-top), var(--card-bg-white-bottom));
 }
 
-.avatar {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--white);
-  background: hsl(var(--hue), 65%, 50%);
-}
-
 .candidate-name {
   font-size: 1.0625rem;
   font-weight: 700;

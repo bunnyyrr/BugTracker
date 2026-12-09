@@ -24,9 +24,7 @@
   <footer class="footer" [class.footer-filled]="hasFooter()">
     @if (bug().assignee; as assignee) {
       <div class="assignee">
-        <span class="avatar" [style.--avatar-hue]="assigneeHue()">
-          {{ assigneeInitials() }}
-        </span>
+        <app-user-avatar [username]="assignee.username" />
         <span class="username">{{ assignee.username }}</span>
       </div>
     }

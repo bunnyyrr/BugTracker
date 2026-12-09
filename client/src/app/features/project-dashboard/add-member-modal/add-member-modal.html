@@ -23,7 +23,7 @@
 
     @if (candidate(); as user) {
       <div class="candidate" aria-live="polite">
-        <span class="avatar" [style.--hue]="hue(user.username)" aria-hidden="true">{{ initials(user.username) }}</span>
+        <app-user-avatar [username]="user.username" />
         <span class="candidate-name">{{ user.username }}</span>
       </div>
     }
