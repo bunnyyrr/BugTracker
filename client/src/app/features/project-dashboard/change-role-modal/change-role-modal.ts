@@ -4,7 +4,7 @@ import { Modal } from '../../../shared/components/modal/modal';
 import { MemberService } from '../../../core/member.service';
 import { Member } from '../../../core/models/member';
 import { Role, ROLE_LABELS } from '../../../core/models/project';
-import { ApiError } from '../../../core/models/auth';
+import { ApiError } from '../../../core/models/api';
 
 @Component({
   selector: 'app-change-role-modal',

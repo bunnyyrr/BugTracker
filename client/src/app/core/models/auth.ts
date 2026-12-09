@@ -12,9 +12,3 @@ export interface RegisterRequest {
   email: string;
   password: string;
 }
-
-export interface ApiError {
-  code: string;
-  message: string;
-  field: string | null;
-}

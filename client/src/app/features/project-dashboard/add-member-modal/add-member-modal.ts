@@ -15,8 +15,8 @@ import { MemberService } from '../../../core/member.service';
 import { Member } from '../../../core/models/member';
 import { User } from '../../../core/models/user';
 import { Role, ROLE_LABELS } from '../../../core/models/project';
-import { ApiError } from '../../../core/models/auth';
 import { getHue, getInitials } from '../../../shared/utils/avatar';
+import { ApiError } from '../../../core/models/api';
 
 @Component({
   selector: 'app-add-member-modal',

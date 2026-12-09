@@ -1,12 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { ReleaseSummary } from '../../../core/models/release';
-
-type ReleaseStatus = ReleaseSummary['status'];
-
-const STATUS_LABELS: Record<ReleaseStatus, string> = {
-  PLANNED: 'Запланирован',
-  RELEASED: 'Выпущен',
-};
+import { ReleaseStatus, RELEASE_STATUS_LABELS } from '../../../core/models/release';
 
 @Component({
   selector: 'app-release-status-badge',
@@ -15,5 +8,5 @@ const STATUS_LABELS: Record<ReleaseStatus, string> = {
 })
 export class ReleaseStatusBadge {
   status = input.required<ReleaseStatus>();
-  label = computed(() => STATUS_LABELS[this.status()]);
+  label = computed(() => RELEASE_STATUS_LABELS[this.status()]);
 }

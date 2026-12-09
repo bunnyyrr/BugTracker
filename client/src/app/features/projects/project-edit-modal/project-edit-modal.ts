@@ -4,7 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../shared/components/modal/modal';
 import { ProjectService } from '../../../core/project.service';
 import { Project } from '../../../core/models/project';
-import { ApiError } from '../../../core/models/auth';
+import { ApiError } from '../../../core/models/api';
 
 @Component({
   selector: 'app-project-edit-modal',

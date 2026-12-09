@@ -13,7 +13,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { ReleaseService } from '../../../../core/release.service';
 import { Release } from '../../../../core/models/release';
-import { ApiError } from '../../../../core/models/auth';
+import { ApiError } from '../../../../core/models/api';
 
 @Component({
   selector: 'app-change-date-modal',

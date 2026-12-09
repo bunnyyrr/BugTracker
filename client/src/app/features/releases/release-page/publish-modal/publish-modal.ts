@@ -6,7 +6,7 @@ import { PriorityBadge } from '../../../../shared/components/priority-badge/prio
 import { StatusBadge } from '../../../../shared/components/status-badge/status-badge';
 import { ReleaseService } from '../../../../core/release.service';
 import { PublishPreview } from '../../../../core/models/release';
-import { ApiError } from '../../../../core/models/auth';
+import { ApiError } from '../../../../core/models/api';
 
 @Component({
   selector: 'app-publish-modal',

@@ -5,7 +5,7 @@ import { PriorityBadge } from '../../../../shared/components/priority-badge/prio
 import { StatusBadge } from '../../../../shared/components/status-badge/status-badge';
 import { ReleaseService } from '../../../../core/release.service';
 import { BugCard } from '../../../../core/models/bug';
-import { ApiError } from '../../../../core/models/auth';
+import { ApiError } from '../../../../core/models/api';
 
 @Component({
   selector: 'app-remove-bugs-modal',

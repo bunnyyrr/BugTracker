@@ -2,6 +2,11 @@ import { BugCard } from './bug';
 
 export type ReleaseStatus = 'PLANNED' | 'RELEASED';
 
+export const RELEASE_STATUS_LABELS: Record<ReleaseStatus, string> = {
+  PLANNED: 'Запланирован',
+  RELEASED: 'Выпущен',
+};
+
 export interface Release {
   id: number;
   projectId: number;

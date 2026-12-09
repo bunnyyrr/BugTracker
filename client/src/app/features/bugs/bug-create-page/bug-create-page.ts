@@ -5,7 +5,7 @@ import { BugService } from '../../../core/bug.service';
 import { ProjectService } from '../../../core/project.service';
 import { BugPriority, PRIORITY_LABELS } from '../../../core/models/bug';
 import { Project } from '../../../core/models/project';
-import { ApiError } from '../../../core/models/auth';
+import { ApiError } from '../../../core/models/api';
 
 type Field =
   'title' | 'priority' | 'description' | 'stepsToReproduce' | 'expectedResult' | 'actualResult';

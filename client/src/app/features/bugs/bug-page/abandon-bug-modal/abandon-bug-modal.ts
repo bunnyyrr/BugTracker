@@ -2,7 +2,7 @@ import { Component, inject, input, output, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../../shared/components/modal/modal';
 import { BugService } from '../../../../core/bug.service';
-import { ApiError } from '../../../../core/models/auth';
+import { ApiError } from '../../../../core/models/api';
 
 @Component({
   selector: 'app-abandon-bug-modal',

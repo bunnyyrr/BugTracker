@@ -5,7 +5,7 @@ import { EmptyState } from '../../../../shared/components/empty-state/empty-stat
 import { PriorityBadge } from '../../../../shared/components/priority-badge/priority-badge';
 import { ReleaseService } from '../../../../core/release.service';
 import { BugCard } from '../../../../core/models/bug';
-import { ApiError } from '../../../../core/models/auth';
+import { ApiError } from '../../../../core/models/api';
 
 @Component({
   selector: 'app-add-bugs-modal',
