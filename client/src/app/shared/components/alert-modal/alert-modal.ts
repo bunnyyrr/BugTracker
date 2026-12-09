@@ -3,7 +3,6 @@ import { Modal } from '../modal/modal';
 
 @Component({
   selector: 'app-alert-modal',
-  standalone: true,
   imports: [Modal],
   templateUrl: './alert-modal.html',
   styleUrl: './alert-modal.scss',

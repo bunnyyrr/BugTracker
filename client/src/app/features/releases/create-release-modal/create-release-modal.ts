@@ -16,7 +16,6 @@ import { ApiError } from '../../../core/models/auth';
 
 @Component({
   selector: 'app-create-release-modal',
-  standalone: true,
   imports: [Modal],
   templateUrl: './create-release-modal.html',
   styleUrl: './create-release-modal.scss',

@@ -3,7 +3,6 @@ import { BugPriority, PRIORITY_LABELS } from '../../../core/models/bug';
 
 @Component({
   selector: 'app-priority-badge',
-  standalone: true,
   templateUrl: './priority-badge.html',
   styleUrl: './priority-badge.scss',
 })

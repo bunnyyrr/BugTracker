@@ -17,7 +17,6 @@ import { ApiError } from '../../../../core/models/auth';
 
 @Component({
   selector: 'app-change-date-modal',
-  standalone: true,
   imports: [Modal],
   templateUrl: './change-date-modal.html',
   styleUrl: './change-date-modal.scss',

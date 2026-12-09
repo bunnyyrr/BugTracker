@@ -7,7 +7,6 @@ import { ApiError } from '../../../core/models/auth';
 
 @Component({
   selector: 'app-profile-modal',
-  standalone: true,
   imports: [ReactiveFormsModule, Modal],
   templateUrl: './profile-modal.html',
   styleUrl: './profile-modal.scss',

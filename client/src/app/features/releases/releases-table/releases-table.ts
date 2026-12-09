@@ -9,7 +9,6 @@ import { CreateReleaseModal } from '../create-release-modal/create-release-modal
 
 @Component({
   selector: 'app-releases-table',
-  standalone: true,
   imports: [DatePipe, RouterLink, ReleaseStatusBadge, EmptyState, CreateReleaseModal],
   templateUrl: './releases-table.html',
   styleUrl: './releases-table.scss',

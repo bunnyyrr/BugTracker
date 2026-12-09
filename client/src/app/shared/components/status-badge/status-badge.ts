@@ -3,7 +3,6 @@ import { BugStatus, STATUS_LABELS } from '../../../core/models/bug';
 
 @Component({
   selector: 'app-status-badge',
-  standalone: true,
   templateUrl: './status-badge.html',
   styleUrl: './status-badge.scss',
 })

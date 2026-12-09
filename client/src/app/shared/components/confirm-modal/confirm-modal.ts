@@ -3,7 +3,6 @@ import { Modal } from '../modal/modal';
 
 @Component({
   selector: 'app-confirm-modal',
-  standalone: true,
   imports: [Modal],
   templateUrl: './confirm-modal.html',
   styleUrl: './confirm-modal.scss',

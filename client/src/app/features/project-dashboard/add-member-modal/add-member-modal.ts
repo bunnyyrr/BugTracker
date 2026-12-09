@@ -20,7 +20,6 @@ import { getHue, getInitials } from '../../../shared/utils/avatar';
 
 @Component({
   selector: 'app-add-member-modal',
-  standalone: true,
   imports: [Modal],
   templateUrl: './add-member-modal.html',
   styleUrl: './add-member-modal.scss',

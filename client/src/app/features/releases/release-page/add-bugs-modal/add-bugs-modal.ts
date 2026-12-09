@@ -9,7 +9,6 @@ import { ApiError } from '../../../../core/models/auth';
 
 @Component({
   selector: 'app-add-bugs-modal',
-  standalone: true,
   imports: [Modal, EmptyState, PriorityBadge],
   templateUrl: './add-bugs-modal.html',
   styleUrl: './add-bugs-modal.scss',

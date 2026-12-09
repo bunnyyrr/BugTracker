@@ -12,7 +12,6 @@ import { ConfirmModal } from '../../../shared/components/confirm-modal/confirm-m
 
 @Component({
   selector: 'app-members-table',
-  standalone: true,
   imports: [RoleBadge, AddMemberModal, ChangeRoleModal, AlertModal, ConfirmModal],
   templateUrl: './members-table.html',
   styleUrl: './members-table.scss',

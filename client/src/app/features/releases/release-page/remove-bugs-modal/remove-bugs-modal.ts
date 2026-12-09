@@ -9,7 +9,6 @@ import { ApiError } from '../../../../core/models/auth';
 
 @Component({
   selector: 'app-remove-bugs-modal',
-  standalone: true,
   imports: [Modal, PriorityBadge, StatusBadge],
   templateUrl: './remove-bugs-modal.html',
   styleUrl: './remove-bugs-modal.scss',

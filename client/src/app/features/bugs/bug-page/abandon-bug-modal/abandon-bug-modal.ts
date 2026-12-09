@@ -6,7 +6,6 @@ import { ApiError } from '../../../../core/models/auth';
 
 @Component({
   selector: 'app-abandon-bug-modal',
-  standalone: true,
   imports: [Modal],
   templateUrl: './abandon-bug-modal.html',
   styleUrl: './abandon-bug-modal.scss',

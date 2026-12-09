@@ -20,7 +20,6 @@ interface EmptyView {
 
 @Component({
   selector: 'app-project-dashboard',
-  standalone: true,
   imports: [
     RouterLink,
     BugCardItem,

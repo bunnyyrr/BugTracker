@@ -15,7 +15,6 @@ import { ApiError } from '../../../../core/models/auth';
 
 @Component({
   selector: 'app-submit-review-modal',
-  standalone: true,
   imports: [Modal],
   templateUrl: './submit-review-modal.html',
   styleUrl: './submit-review-modal.scss',

@@ -8,7 +8,6 @@ type Decision = 'close' | 'return';
 
 @Component({
   selector: 'app-decision-modal',
-  standalone: true,
   imports: [Modal],
   templateUrl: './decision-modal.html',
   styleUrl: './decision-modal.scss',

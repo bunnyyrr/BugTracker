@@ -14,7 +14,6 @@ const REQUIRED: Field[] = ['title', 'priority', 'description', 'stepsToReproduce
 
 @Component({
   selector: 'app-bug-create-page',
-  standalone: true,
   templateUrl: './bug-create-page.html',
   styleUrl: './bug-create-page.scss',
   host: { '(document:click)': 'onDocumentClick($event)' },

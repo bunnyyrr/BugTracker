@@ -17,7 +17,6 @@ import { PublishModal } from './publish-modal/publish-modal';
 
 @Component({
   selector: 'app-release-page',
-  standalone: true,
   imports: [
     DatePipe,
     RouterLink,

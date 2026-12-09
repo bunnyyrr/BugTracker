@@ -8,7 +8,6 @@ import { ApiError } from '../../../core/models/auth';
 
 @Component({
   selector: 'app-change-role-modal',
-  standalone: true,
   imports: [Modal],
   templateUrl: './change-role-modal.html',
   styleUrl: './change-role-modal.scss',

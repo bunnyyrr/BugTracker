@@ -10,7 +10,6 @@ import { ApiError } from '../../../../core/models/auth';
 
 @Component({
   selector: 'app-publish-modal',
-  standalone: true,
   imports: [DatePipe, Modal, PriorityBadge, StatusBadge],
   templateUrl: './publish-modal.html',
   styleUrl: './publish-modal.scss',

@@ -12,7 +12,6 @@ import { RoleBadge } from '../role-badge/role-badge';
 
 @Component({
   selector: 'app-header',
-  standalone: true,
   imports: [RouterLink, ProfileModal, ConfirmModal, AlertModal, RoleBadge],
   templateUrl: './header.html',
   styleUrl: './header.scss',
