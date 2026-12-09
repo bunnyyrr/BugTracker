@@ -1,16 +1,12 @@
 package com.bugtracker.server.controllers;
 
-import com.bugtracker.server.dto.AddMemberRequest;
-import com.bugtracker.server.dto.ChangeRoleRequest;
-import com.bugtracker.server.dto.MemberResponse;
+import com.bugtracker.server.api.member.AddMemberRequest;
+import com.bugtracker.server.api.member.ChangeRoleRequest;
+import com.bugtracker.server.api.member.MemberResponse;
 import com.bugtracker.server.dto.UserResponse;
-import com.bugtracker.server.entity.Membership;
-import com.bugtracker.server.entity.enums.Role;
 import com.bugtracker.server.exception.ValidationException;
 import com.bugtracker.server.service.i.IMemberService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

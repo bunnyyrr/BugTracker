@@ -1,4 +1,4 @@
-package com.bugtracker.server.dto;
+package com.bugtracker.server.api.bug;
 
 public record CommentRequest(String comment) {
 }
