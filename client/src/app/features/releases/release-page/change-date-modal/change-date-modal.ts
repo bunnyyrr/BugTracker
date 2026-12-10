@@ -14,7 +14,8 @@ import { Modal } from '../../../../shared/components/modal/modal';
 import { ReleaseService } from '../../../../core/release.service';
 import { Release } from '../../../../core/models/release';
 import { apiError, apiErrorMessage } from '../../../../shared/utils/http';
-import { FormAlert} from '../../../../shared/components/form-alert/form-alert';
+import { FormAlert } from '../../../../shared/components/form-alert/form-alert';
+import { todayIso } from '../../../../shared/utils/date';
 
 @Component({
   selector: 'app-change-date-modal',
@@ -37,6 +38,8 @@ export class ChangeDateModal implements OnInit, AfterViewInit {
   saving = signal(false);
   invalid = signal(false);
   error = signal<string | null>(null);
+
+  readonly today = todayIso();
 
   ngOnInit(): void {
     this.date.set(this.plannedDate().slice(0, 10));
@@ -66,6 +69,12 @@ export class ChangeDateModal implements OnInit, AfterViewInit {
 
     if (plannedDate === this.plannedDate().slice(0, 10)) {
       this.closed.emit();
+      return;
+    }
+
+    if (plannedDate < this.today) {
+      this.invalid.set(true);
+      this.error.set('Дата не может быть раньше сегодняшней');
       return;
     }
 
