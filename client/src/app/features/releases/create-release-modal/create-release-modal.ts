@@ -13,7 +13,8 @@ import { Modal } from '../../../shared/components/modal/modal';
 import { ReleaseService } from '../../../core/release.service';
 import { Release } from '../../../core/models/release';
 import { apiError, apiErrorMessage } from '../../../shared/utils/http';
-import { FormAlert} from '../../../shared/components/form-alert/form-alert';
+import { FormAlert } from '../../../shared/components/form-alert/form-alert';
+import { todayIso } from '../../../shared/utils/date';
 
 @Component({
   selector: 'app-create-release-modal',
@@ -36,6 +37,8 @@ export class CreateReleaseModal implements AfterViewInit {
   invalid = signal({ name: false, plannedDate: false });
   error = signal<string | null>(null);
 
+  readonly today = todayIso();
+
   ngAfterViewInit(): void {
     this.nameInput()?.nativeElement.focus();
   }
@@ -57,11 +60,16 @@ export class CreateReleaseModal implements AfterViewInit {
 
     const name = this.name().trim();
     const plannedDate = this.date();
+    const past = !!plannedDate && plannedDate < this.today;
 
-    const invalid = { name: !name, plannedDate: !plannedDate };
-    this.invalid.set(invalid);
-    if (invalid.name || invalid.plannedDate) {
+    this.invalid.set({ name: !name, plannedDate: !plannedDate || past });
+
+    if (!name || !plannedDate) {
       this.error.set('Заполните все обязательные поля');
+      return;
+    }
+    if (past) {
+      this.error.set('Дата не может быть раньше сегодняшней');
       return;
     }
     this.error.set(null);

@@ -20,6 +20,7 @@
       <input
         id="release-date"
         type="date"
+        [min]="today"
         [class.empty]="!date()"
         [class.invalid]="invalid().plannedDate"
         [attr.aria-invalid]="invalid().plannedDate"
