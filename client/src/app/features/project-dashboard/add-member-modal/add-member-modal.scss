@@ -22,9 +22,8 @@
   align-items: center;
   gap: 0.75rem;
   padding: 1rem 1.5rem;
-  border: 1px solid var(--card-border);
-  border-radius: 0.625rem;
-  background: linear-gradient(180deg, var(--card-bg-white-top), var(--card-bg-white-bottom));
+  border-radius: 0.2rem;
+  background: linear-gradient(180deg, var(--pb-card-from), var(--pb-card-to));
 }
 
 .candidate-name {

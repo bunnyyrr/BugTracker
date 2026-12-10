@@ -4,9 +4,8 @@
 
 .roles {
   overflow: hidden;
-  border: 1px solid var(--card-border);
-  border-radius: 0.625rem;
-  background: linear-gradient(180deg, var(--card-bg-white-top), var(--card-bg-white-bottom));
+  border-radius: 0.2rem;
+  background: linear-gradient(180deg, var(--pb-card-from), var(--pb-card-to));
 }
 
 .role-option {
@@ -22,11 +21,11 @@
   }
 
   &:hover {
-    background: var(--btn-secondary-bg);
+    background: var(--radio-hover);
   }
 
   &.selected {
-    background: var(--card-bg-white-top);
+    background: var(--radio-selected);
   }
 }
 

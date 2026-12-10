@@ -99,9 +99,8 @@
 
 .filters {
   display: flex;
-  background: var(--btn-secondary-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 0.75rem;
+  background: var(--filter-bg);
+  border-radius: 0.2rem;
   overflow: hidden;
   max-width: 100%;
 }
@@ -149,7 +148,7 @@
   width: 100%;
   background: var(--btn-secondary-bg);
   border: 1px solid var(--field-border);
-  border-radius: 0.5rem;
+  border-radius: 0.2rem;
   padding: 0.75rem 1rem 0.75rem 2.75rem;
   color: var(--white);
   font-family: inherit;
@@ -200,7 +199,7 @@
 
 .bugs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 23.5rem));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 25rem));
   grid-auto-rows: 1fr;
   gap: 2rem 2.2rem;
   justify-content: center;
@@ -228,7 +227,6 @@
 }
 
 @media (max-width: 40rem) {
-
   .project-header {
     flex-wrap: nowrap;
     gap: 0.75rem;
