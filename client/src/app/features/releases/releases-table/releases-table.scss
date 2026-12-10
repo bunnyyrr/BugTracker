@@ -5,10 +5,10 @@
 }
 
 .table-wrap {
+  margin-top: 2.5rem;
   overflow-x: auto;
-  border: 1px solid var(--card-border);
-  border-radius: 1rem;
-  background: linear-gradient(180deg, var(--card-bg-white-top), var(--card-bg-white-bottom));
+  border-radius: 0.2rem;
+  background: linear-gradient(180deg, var(--pb-card-from), var(--pb-card-to));
 }
 
 .releases {

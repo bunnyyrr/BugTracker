@@ -9,10 +9,9 @@
   gap: 2rem;
   padding: 3rem;
   text-align: center;
-  background: linear-gradient(180deg, var(--pb-card-from), transparent);
+  background: linear-gradient(180deg, var(--pb-card-from), var(--pb-card-to));
   box-shadow: 0 1.25rem 3rem 0 var(--shadow);
-  border: 3px solid var(--card-border);
-  border-radius: 1.125rem;
+  border-radius: 0.2rem;
 }
 
 .empty-icon {

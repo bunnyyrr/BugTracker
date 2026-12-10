@@ -137,31 +137,20 @@
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.75rem 1.75rem;
-  font-size: 1.125rem;
+  padding: 0.75rem 0.55rem;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.05rem;
   color: var(--white);
 }
 
 .tab-count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 1.75rem;
-  height: 1.75rem;
-  padding: 0 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--text-muted);
-  background: var(--card-bg-white-top);
-  border: 1px solid var(--card-border);
-  border-radius: 999px;
+  font-size: 1.5rem;
 }
 
 .remove-btn:disabled {
   color: var(--text-muted);
-  opacity: 0.5;
+  opacity: 0.8;
   background: var(--card-bg-white-bottom);
   border-color: var(--card-border);
   cursor: not-allowed;
@@ -173,7 +162,7 @@
 
 .bugs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 23.5rem));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 25rem));
   grid-auto-rows: 1fr;
   gap: 2rem 2.2rem;
   justify-content: center;

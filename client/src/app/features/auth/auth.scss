@@ -11,9 +11,8 @@
   gap: 2.25rem;
   width: min(100%, 33rem);
   padding: 2.5rem clamp(1.25rem, 6vw, 3.25rem);
-  background: linear-gradient(180deg, var(--card-bg-white-top), var(--card-bg-white-bottom));
-  border-radius: 1.25rem;
-  border: 1px solid var(--card-border);
+  background: linear-gradient(180deg, var(--pb-card-from), var(--pb-card-to));
+  border-radius: 0.2rem;
   box-shadow: 0 1.25rem 3rem 0 var(--shadow), inset 0 1px 0 0 var(--shadow-inset);
 }
 

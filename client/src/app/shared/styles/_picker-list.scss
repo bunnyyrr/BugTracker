@@ -6,8 +6,7 @@
     margin: 0;
     padding: 0;
     background: var(--btn-secondary-bg);
-    border: 2px solid var(--card-border);
-    border-radius: 0.75rem;
+    border-radius: 0.2rem;
     max-height: $max-height;
     @include scrollbar;
   }

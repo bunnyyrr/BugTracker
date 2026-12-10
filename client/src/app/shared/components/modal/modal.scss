@@ -16,12 +16,11 @@
   gap: 1.5rem;
   width: min(100%, 36rem);
   margin: 0 auto;
-  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 2vw, 2.5rem) clamp(1.25rem, 4vw, 3rem);
   background:
-    radial-gradient(172% 172% at 50% 0.08%, var(--modal-glow), transparent),
+    radial-gradient(162% 172% at 50% 30%, var(--modal-glow), transparent),
     linear-gradient(322deg, var(--bg-accent) -179%, var(--bg-dark) 63%, var(--bg-accent) 305%);
-  border: 3px solid var(--card-border);
-  border-radius: 1.125rem;
+  border-radius: 0.2rem;
   box-shadow: 0 0.75rem 3.125rem 0 var(--modal-shadow);
 }
 
@@ -46,8 +45,8 @@
   height: 2.125rem;
   padding: 0;
   background: transparent;
-  border: 2px solid var(--close-border);
-  border-radius: 0.625rem;
+  border: none;
+  border-radius: 0.2rem;
   color: var(--close-icon);
   cursor: pointer;
 }
@@ -64,4 +63,10 @@
 .subtitle {
   color: var(--button-from);
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  .card {
+    padding: 2rem 2.5rem;
+  }
 }
