@@ -18,7 +18,7 @@
 .card {
   padding: 2rem clamp(1.25rem, 4vw, 2.75rem);
   background: linear-gradient(180deg, var(--pb-card-from), var(--pb-card-to));
-  border-radius: 0.2rem;
+  border-radius: 0.4rem;
   box-shadow: 0 1.25rem 3rem 0 var(--shadow), inset 0 1px 0 0 var(--shadow-inset);
 }
 
@@ -41,7 +41,7 @@
   color: var(--text-muted);
   background: var(--empty-icon-bg);
   border: 2px solid var(--empty-icon-border);
-  border-radius: 0.2rem;
+  border-radius: 0.4rem;
   cursor: pointer;
   outline: none;
   transition: border-color 0.2s, background-color 0.2s;
@@ -83,7 +83,7 @@
   padding: 0.625rem 0.875rem;
   background: var(--btn-secondary-bg);
   border: 1px solid var(--card-border);
-  border-radius: 0.2rem;
+  border-radius: 0.4rem;
 }
 
 .file-name {
@@ -110,7 +110,7 @@
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 0.2rem;
+  border-radius: 0.4rem;
   color: var(--text-muted);
   cursor: pointer;
 

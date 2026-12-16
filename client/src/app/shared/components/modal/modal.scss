@@ -20,7 +20,7 @@
   background:
     radial-gradient(162% 172% at 50% 30%, var(--modal-glow), transparent),
     linear-gradient(322deg, var(--bg-accent) -179%, var(--bg-dark) 63%, var(--bg-accent) 305%);
-  border-radius: 0.2rem;
+  border-radius: 0.5rem;
   box-shadow: 0 0.75rem 3.125rem 0 var(--modal-shadow);
 }
 
@@ -46,7 +46,7 @@
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 0.2rem;
+  border-radius: 0.5rem;
   color: var(--close-icon);
   cursor: pointer;
 }
