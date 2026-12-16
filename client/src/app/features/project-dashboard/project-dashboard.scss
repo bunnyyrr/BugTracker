@@ -100,7 +100,7 @@
 .filters {
   display: flex;
   background: var(--filter-bg);
-  border-radius: 0.2rem;
+  border-radius: 0.4rem;
   overflow: hidden;
   max-width: 100%;
 }
@@ -124,7 +124,7 @@
 }
 
 .filter-btn.active {
-  background: var(--button-from);
+  background: linear-gradient(93deg, var(--button-from), var(--button-to));
 }
 
 .search-box {
@@ -148,7 +148,7 @@
   width: 100%;
   background: var(--btn-secondary-bg);
   border: 1px solid var(--field-border);
-  border-radius: 0.2rem;
+  border-radius: 0.4rem;
   padding: 0.75rem 1rem 0.75rem 2.75rem;
   color: var(--white);
   font-family: inherit;

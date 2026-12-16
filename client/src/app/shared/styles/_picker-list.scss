@@ -6,7 +6,7 @@
     margin: 0;
     padding: 0;
     background: var(--btn-secondary-bg);
-    border-radius: 0.2rem;
+    border-radius: 0.5rem;
     max-height: $max-height;
     @include scrollbar;
   }

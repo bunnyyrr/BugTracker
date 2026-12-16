@@ -85,7 +85,7 @@
 .card {
   padding: 0.9rem 1rem;
   background: linear-gradient(180deg, var(--pb-card-from), var(--pb-card-to));
-  border-radius: 0.2rem;
+  border-radius: 0.4rem;
 }
 
 .card + .card {
@@ -132,7 +132,7 @@
   padding: 0.625rem 0.875rem;
   background: var(--btn-secondary-bg);
   border: 1px solid var(--card-border);
-  border-radius: 0.2rem;
+  border-radius: 0.4rem;
   font-family: inherit;
   font-size: 1rem;
   color: var(--white);
@@ -174,7 +174,7 @@ button.file:hover {
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 0.2rem;
+  border-radius: 0.4rem;
   color: var(--text-muted);
   cursor: pointer;
 
