@@ -41,6 +41,16 @@ public class UserService implements IUserService {
         if (email == null || email.isBlank()) {
             throw new ValidationException("Введите email", "email");
         }
+        if (!username.equals(user.getUsername())) {
+            AccountInputValidator.validateUsername(username);
+        }
+        if (!email.equals(user.getEmail())) {
+            AccountInputValidator.validateEmail(email);
+        }
+        boolean changePassword = newPassword != null && !newPassword.isBlank();
+        if (changePassword) {
+            AccountInputValidator.validatePassword(newPassword, "newPassword");
+        }
         userRepository.findByUsername(username)
                 .filter(other -> !other.getId().equals(userId))
                 .ifPresent(other -> {
@@ -53,7 +63,7 @@ public class UserService implements IUserService {
                 });
         user.changeUsername(username);
         user.changeEmail(email);
-        if (newPassword != null && !newPassword.isBlank()) {
+        if (changePassword) {
             user.changePassword(passwordHasher.hash(newPassword));
         }
         return userRepository.save(user);

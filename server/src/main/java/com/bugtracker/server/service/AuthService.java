@@ -31,6 +31,9 @@ public class AuthService implements IAuthService {
         if (password == null || password.isBlank()) {
             throw new ValidationException("Введите пароль", "password");
         }
+        AccountInputValidator.validateUsername(username);
+        AccountInputValidator.validateEmail(email);
+        AccountInputValidator.validatePassword(password, "password");
         if (userRepository.findByUsername(username).isPresent()) {
             throw new ValidationException("Имя пользователя уже занято", "username");
         }
