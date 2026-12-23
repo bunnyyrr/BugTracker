@@ -38,6 +38,8 @@
         (input)="onNewPasswordInput($event)"
         placeholder="Оставьте пустым, чтобы не менять"
         [disabled]="loading()"
+        [class.invalid]="isInvalid('newPassword')"
+        [attr.aria-invalid]="isInvalid('newPassword')"
       />
     </div>
 

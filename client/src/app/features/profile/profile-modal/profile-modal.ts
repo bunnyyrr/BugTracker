@@ -53,10 +53,12 @@ export class ProfileModal implements OnInit {
 
   onNewPasswordInput(event: Event): void {
     this.newPassword.set((event.target as HTMLInputElement).value);
+    this.clearErrors();
   }
 
-  isInvalid(name: 'username' | 'email'): boolean {
-    const empty = this.submitted() && this[name]().trim().length === 0;
+  isInvalid(name: 'username' | 'email' | 'newPassword'): boolean {
+    const value = this[name]();
+    const empty = this.submitted() && name !== 'newPassword' && value.trim().length === 0;
     return empty || this.fieldError() === name;
   }
 
