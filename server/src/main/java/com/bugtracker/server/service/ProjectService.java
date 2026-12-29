@@ -27,6 +27,8 @@ import java.util.stream.Stream;
 @RequiredArgsConstructor
 public class ProjectService implements IProjectService {
 
+    private static final int MAX_DESCRIPTION_LENGTH = 2_000;
+
     private final ProjectRepository projectRepository;
     private final UserRepository userRepository;
     private final BugRepository bugRepository;
@@ -39,6 +41,7 @@ public class ProjectService implements IProjectService {
         if (name == null || name.isBlank()) {
             throw new ValidationException("Введите название проекта", "name");
         }
+        validateDescriptionLength(description);
         User creator = userRepository.findById(creatorId)
                 .orElseThrow(() -> new NotFoundException("Пользователь не найден"));
         Project project = new Project(name, description);
@@ -72,10 +75,21 @@ public class ProjectService implements IProjectService {
         if (name == null || name.isBlank()) {
             throw new ValidationException("Введите название проекта", "name");
         }
+        validateDescriptionLength(description);
         Project project = projectRepository.findById(projectId)
                 .orElseThrow(() -> new NotFoundException("Проект не найден"));
         project.update(name, description);
         return projectRepository.save(project);
+    }
+
+    private static void validateDescriptionLength(String description) {
+        if (description != null
+                && description.codePointCount(0, description.length()) > MAX_DESCRIPTION_LENGTH) {
+            throw new ValidationException(
+                    "Описание проекта должно содержать не более "
+                            + MAX_DESCRIPTION_LENGTH + " символов",
+                    "description");
+        }
     }
 
     @Override
