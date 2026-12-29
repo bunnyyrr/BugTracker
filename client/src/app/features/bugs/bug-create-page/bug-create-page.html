@@ -68,6 +68,8 @@
           placeholder="Что должно происходить..."
           [value]="form().expectedResult"
           (input)="onField('expectedResult', $event)"
+          [class.invalid]="invalid().expectedResult"
+          [attr.aria-invalid]="invalid().expectedResult"
         ></textarea>
       </div>
 
@@ -79,6 +81,8 @@
           placeholder="Что происходит на самом деле..."
           [value]="form().actualResult"
           (input)="onField('actualResult', $event)"
+          [class.invalid]="invalid().actualResult"
+          [attr.aria-invalid]="invalid().actualResult"
         ></textarea>
       </div>
 

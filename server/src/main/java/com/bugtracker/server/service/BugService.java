@@ -31,6 +31,7 @@ import java.util.stream.Stream;
 @RequiredArgsConstructor
 public class BugService implements IBugService {
 
+    private static final int MAX_BUG_TEXT_LENGTH = 10_000;
     private static final Set<String> ALLOWED_CONTENT_TYPES = Set.of("image/png", "image/jpeg", "image/gif", "image/webp", "text/plain", "application/pdf");
 
     private final BugRepository bugRepository;
@@ -57,6 +58,9 @@ public class BugService implements IBugService {
         if (stepsToReproduce == null || stepsToReproduce.isBlank()) {
             throw new ValidationException("Введите шаги воспроизведения", "stepsToReproduce");
         }
+        validateBugTextLength(stepsToReproduce, "stepsToReproduce", "Шаги воспроизведения");
+        validateBugTextLength(expectedResult, "expectedResult", "Ожидаемый результат");
+        validateBugTextLength(actualResult, "actualResult", "Фактический результат");
         List<FileUpload> uploads = files == null ? List.of() : files;
         for (FileUpload file : uploads) {
             if (!ALLOWED_CONTENT_TYPES.contains(file.contentType())) {
@@ -70,6 +74,13 @@ public class BugService implements IBugService {
             bug.addAttachment(new Attachment(file.fileName(), file.contentType(), file.getSize(), storageKey));
         }
         return bugRepository.save(bug);
+    }
+
+    private static void validateBugTextLength(String text, String field, String label) {
+        if (text != null && text.codePointCount(0, text.length()) > MAX_BUG_TEXT_LENGTH) {
+            throw new ValidationException(
+                    label + ": максимум " + MAX_BUG_TEXT_LENGTH + " символов", field);
+        }
     }
 
     @Override
