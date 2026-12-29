@@ -23,6 +23,8 @@
         placeholder="Необязательно"
         [value]="description()"
         (input)="onDescriptionInput($event)"
+        [class.invalid]="invalidField() === 'description'"
+        [attr.aria-invalid]="invalidField() === 'description'"
       ></textarea>
     </div>
 
