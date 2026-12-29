@@ -26,4 +26,6 @@
 
 .project-name {
   color: var(--white);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }

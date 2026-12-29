@@ -3,7 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Modal } from '../../../shared/components/modal/modal';
 import { ProjectService } from '../../../core/project.service';
 import { FormAlert } from '../../../shared/components/form-alert/form-alert';
-import { apiErrorMessage } from '../../../shared/utils/http';
+import { apiError, apiErrorMessage } from '../../../shared/utils/http';
 
 @Component({
   selector: 'app-project-create-modal',
@@ -22,6 +22,8 @@ export class ProjectCreateModal {
   loading = signal(false);
   error = signal<string | null>(null);
 
+  invalidField = signal<'name' | 'description' | null>(null);
+
   onNameInput(event: Event): void {
     this.name.set((event.target as HTMLInputElement).value);
     this.clearErrors();
@@ -29,20 +31,25 @@ export class ProjectCreateModal {
 
   onDescriptionInput(event: Event): void {
     this.description.set((event.target as HTMLTextAreaElement).value);
+
+    if (this.invalidField() === 'description') {
+      this.clearErrors();
+    }
   }
 
   isInvalid(): boolean {
-    return this.submitted() && this.name().trim().length === 0;
+    return (this.submitted() && this.name().trim().length === 0) || this.invalidField() === 'name';
   }
 
   clearErrors(): void {
     this.error.set(null);
     this.submitted.set(false);
+    this.invalidField.set(null);
   }
 
   submit(event: Event): void {
     event.preventDefault();
-
+    this.invalidField.set(null);
     this.submitted.set(true);
     if (!this.name().trim()) {
       this.error.set('Введите название проекта');
@@ -61,6 +68,8 @@ export class ProjectCreateModal {
         next: () => this.created.emit(),
         error: (e: HttpErrorResponse) => {
           this.loading.set(false);
+          const field = apiError(e)?.field;
+          this.invalidField.set(field === 'name' || field === 'description' ? field : null);
           this.error.set(apiErrorMessage(e, 'Не удалось связаться с сервером'));
         },
       });
