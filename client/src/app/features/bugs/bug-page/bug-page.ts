@@ -32,6 +32,7 @@ import { DecisionModal } from './decision-modal/decision-modal';
 import { UserAvatar } from '../../../shared/components/user-avatar/user-avatar';
 import { apiErrorMessage } from '../../../shared/utils/http';
 import { formatFileSize, mergeFiles } from '../../../shared/utils/files';
+import { FormAlert } from '../../../shared/components/form-alert/form-alert';
 
 const EVENT_LABELS: Record<BugHistoryEvent, { other: string; self: string }> = {
   CREATED: { other: 'создал баг', self: 'создали баг' },
@@ -64,6 +65,7 @@ const LINK_LABELS: Record<BugLinkType, string> = {
     SubmitReviewModal,
     DecisionModal,
     UserAvatar,
+    FormAlert,
   ],
   selector: 'app-bug-page',
   styleUrl: './bug-page.scss',
@@ -121,6 +123,7 @@ export class BugPage implements OnInit {
   historyList = viewChild<ElementRef<HTMLElement>>('historyList');
   commentText = signal('');
   commentFiles = signal<File[]>([]);
+  commentError = signal<string | null>(null);
   sending = signal(false);
   readonly canSend = computed(() => !!this.commentText().trim() && !this.sending());
 
@@ -248,19 +251,21 @@ export class BugPage implements OnInit {
     const files = input.files;
     if (files?.length) {
       this.commentFiles.update((current) => mergeFiles(current, files));
+      this.commentError.set(null);
     }
     input.value = '';
   }
 
   removeFile(index: number): void {
     this.commentFiles.update((list) => list.filter((_, i) => i !== index));
+    this.commentError.set(null);
   }
 
   sendComment(): void {
     if (!this.canSend()) return;
 
     this.sending.set(true);
-    this.actionError.set(null);
+    this.commentError.set(null);
 
     this.bugService
       .addComment(this.bugId, this.commentText().trim(), this.commentFiles())
@@ -273,7 +278,14 @@ export class BugPage implements OnInit {
         },
         error: (e) => {
           this.sending.set(false);
-          this.actionError.set(apiErrorMessage(e, 'Не удалось отправить комментарий'));
+          this.commentError.set(
+            apiErrorMessage(
+              e,
+              e.status === 413
+                ? 'Файл слишком большой или превышен общий размер загрузки. Лимит запроса - 10 МБ.'
+                : 'Не удалось отправить комментарий',
+            ),
+          );
         },
       });
   }
